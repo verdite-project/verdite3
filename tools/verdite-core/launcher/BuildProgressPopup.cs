@@ -63,9 +63,8 @@ sealed class BuildProgressPopup : Popup
     static string Dots() => new('.', 1 + (int)(ImGui.GetTime() * 2.0) % 3);
 
     /// <summary>
-    /// The three languages the runtime ships. A new key has to supply all of them,
-    /// unlike an override of an existing one, or the missing ones fall back to the
-    /// key itself and the popup shows "verdite.build.title" to those players.
+    /// The launcher's languages. One that a key leaves out shows the English, which
+    /// is what French does here. The Japanese and Chinese are machine-written.
     /// </summary>
     public const string Strings = """
     {
@@ -73,37 +72,51 @@ sealed class BuildProgressPopup : Popup
         "verdite.build.title": {
           "en": "Preparing %GAME%",
           "pt-BR": "Preparando %GAME%",
-          "es-419": "Preparando %GAME%"
+          "es-419": "Preparando %GAME%",
+          "ja-JP": "%GAME%を準備しています",
+          "zh-CN": "正在准备%GAME%"
         },
         "verdite.build.explain": {
           "en": "%NAME% is building the game from your disc. This happens once; later launches start straight away.",
           "pt-BR": "O %NAME% está construindo o jogo a partir do seu disco. Isso acontece uma vez; as próximas execuções iniciam direto.",
-          "es-419": "%NAME% está construyendo el juego desde tu disco. Esto ocurre una sola vez; los próximos inicios serán directos."
+          "es-419": "%NAME% está construyendo el juego desde tu disco. Esto ocurre una sola vez; los próximos inicios serán directos.",
+          "ja-JP": "%NAME%がディスクからゲームを構築しています。この作業は一度だけで、次回からはすぐに起動します。",
+          "zh-CN": "%NAME%正在用您的光盘构建游戏。此过程只需进行一次，以后会直接启动。"
         },
         "verdite.build.reading": {
           "en": "Reading the disc",
           "pt-BR": "Lendo o disco",
-          "es-419": "Leyendo el disco"
+          "es-419": "Leyendo el disco",
+          "ja-JP": "ディスクを読み込んでいます",
+          "zh-CN": "正在读取光盘"
         },
         "verdite.build.translating": {
           "en": "Translating the game code",
           "pt-BR": "Traduzindo o código do jogo",
-          "es-419": "Traduciendo el código del juego"
+          "es-419": "Traduciendo el código del juego",
+          "ja-JP": "ゲームのコードを変換しています",
+          "zh-CN": "正在转换游戏代码"
         },
         "verdite.build.compiling": {
           "en": "Compiling",
           "pt-BR": "Compilando",
-          "es-419": "Compilando"
+          "es-419": "Compilando",
+          "ja-JP": "コンパイルしています",
+          "zh-CN": "正在编译"
         },
         "verdite.build.failed": {
           "en": "The game could not be built.",
           "pt-BR": "Não foi possível construir o jogo.",
-          "es-419": "No se pudo construir el juego."
+          "es-419": "No se pudo construir el juego.",
+          "ja-JP": "ゲームを構築できませんでした。",
+          "zh-CN": "无法构建游戏。"
         },
         "verdite.build.log": {
           "en": "The full report was written to build.log in the %NAME% data folder.",
           "pt-BR": "O relatório completo foi salvo em build.log na pasta de dados do %NAME%.",
-          "es-419": "El informe completo se guardó en build.log en la carpeta de datos de %NAME%."
+          "es-419": "El informe completo se guardó en build.log en la carpeta de datos de %NAME%.",
+          "ja-JP": "詳しい記録は、%NAME%のデータフォルダーのbuild.logに保存されました。",
+          "zh-CN": "完整报告已保存到%NAME%数据文件夹中的build.log。"
         }
       }
     }

@@ -140,7 +140,8 @@ public static class Launcher
 
     /// <summary>
     /// The disc picker's title and text for a first run, in the launcher's voice.
-    /// Overrides of existing keys, so all three languages are the override's own.
+    /// Overrides of existing keys, so a language left out here would
+    /// show the runtime's "not found" text instead; French still does.
     /// </summary>
     const string DiscStrings = """
     {
@@ -148,12 +149,16 @@ public static class Launcher
         "disc.title": {
           "en": "Choose your disc",
           "pt-BR": "Escolha seu disco",
-          "es-419": "Elige tu disco"
+          "es-419": "Elige tu disco",
+          "ja-JP": "ディスクを選択",
+          "zh-CN": "选择光盘"
         },
         "disc.description": {
           "en": "Choose the disc image (.cue or .chd) of %GAME% (%SERIAL%) to begin. %NAME% builds the game from your own copy, and the first launch takes a moment while it does.",
           "pt-BR": "Escolha a imagem do disco (.cue ou .chd) de %GAME% (%SERIAL%) para começar. O %NAME% constrói o jogo a partir da sua própria cópia, e o primeiro início leva um momento enquanto isso acontece.",
-          "es-419": "Elige la imagen del disco (.cue o .chd) de %GAME% (%SERIAL%) para comenzar. %NAME% construye el juego a partir de tu propia copia, y el primer inicio tarda un momento mientras lo hace."
+          "es-419": "Elige la imagen del disco (.cue o .chd) de %GAME% (%SERIAL%) para comenzar. %NAME% construye el juego a partir de tu propia copia, y el primer inicio tarda un momento mientras lo hace.",
+          "ja-JP": "%GAME%（%SERIAL%）\nディスクイメージ（CUEまたはCHD）を選択してください。\n%NAME%はお持ちのディスクからゲームを構築するため、初回の起動には少し時間がかかります。",
+          "zh-CN": "%GAME%（%SERIAL%）\n请选择光盘镜像（CUE或CHD）。\n%NAME%会用您自己的光盘构建游戏，因此首次启动需要稍等片刻。"
         }
       }
     }

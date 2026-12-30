@@ -101,69 +101,93 @@ static class UpdateBadge
         if (ImGui.IsItemHovered()) ImGui.SetTooltip(Localization.T("verdite.update.setting_hint"));
     }
 
-    /// <summary>All three of the runtime's languages, as for BuildProgressPopup.</summary>
+    /// <summary>The launcher's languages, as for BuildProgressPopup.</summary>
     public const string Strings = """
     {
       "strings": {
         "verdite.update.badge": {
           "en": "Update available!",
           "pt-BR": "Atualização disponível!",
-          "es-419": "¡Actualización disponible!"
+          "es-419": "¡Actualización disponible!",
+          "ja-JP": "アップデートがあります",
+          "zh-CN": "有可用更新"
         },
         "verdite.update.title": {
           "en": "Update available",
           "pt-BR": "Atualização disponível",
-          "es-419": "Actualización disponible"
+          "es-419": "Actualización disponible",
+          "ja-JP": "アップデートのお知らせ",
+          "zh-CN": "有可用更新"
         },
         "verdite.update.available": {
           "en": "%NAME% {0} is available.",
           "pt-BR": "O %NAME% {0} está disponível.",
-          "es-419": "%NAME% {0} está disponible."
+          "es-419": "%NAME% {0} está disponible.",
+          "ja-JP": "%NAME% {0}が公開されています。",
+          "zh-CN": "%NAME% {0}现已发布。"
         },
         "verdite.update.running": {
           "en": "You have {0}.",
           "pt-BR": "Você tem a versão {0}.",
-          "es-419": "Tienes la versión {0}."
+          "es-419": "Tienes la versión {0}.",
+          "ja-JP": "現在のバージョンは{0}です。",
+          "zh-CN": "当前版本为{0}。"
         },
         "verdite.update.download": {
           "en": "Download page",
           "pt-BR": "Página de download",
-          "es-419": "Página de descarga"
+          "es-419": "Página de descarga",
+          "ja-JP": "ダウンロードページ",
+          "zh-CN": "下载页面"
         },
         "verdite.update.later": {
           "en": "Later",
           "pt-BR": "Mais tarde",
-          "es-419": "Más tarde"
+          "es-419": "Más tarde",
+          "ja-JP": "後で",
+          "zh-CN": "稍后"
         },
         "verdite.update.versions": {
           "en": "%NAME% {0} (you have {1})",
           "pt-BR": "%NAME% {0} (você tem a {1})",
-          "es-419": "%NAME% {0} (tienes la {1})"
+          "es-419": "%NAME% {0} (tienes la {1})",
+          "ja-JP": "%NAME% {0}（現在は{1}）",
+          "zh-CN": "%NAME% {0}（当前为{1}）"
         },
         "verdite.update.open": {
           "en": "Open download page",
           "pt-BR": "Abrir página de download",
-          "es-419": "Abrir página de descarga"
+          "es-419": "Abrir página de descarga",
+          "ja-JP": "ダウンロードページを開く",
+          "zh-CN": "打开下载页面"
         },
         "verdite.update.skip": {
           "en": "Skip this version",
           "pt-BR": "Pular esta versão",
-          "es-419": "Omitir esta versión"
+          "es-419": "Omitir esta versión",
+          "ja-JP": "このバージョンをスキップ",
+          "zh-CN": "跳过此版本"
         },
         "verdite.update.hide": {
           "en": "Hide until next launch",
           "pt-BR": "Ocultar até a próxima execução",
-          "es-419": "Ocultar hasta el próximo inicio"
+          "es-419": "Ocultar hasta el próximo inicio",
+          "ja-JP": "次回の起動まで表示しない",
+          "zh-CN": "下次启动前不再显示"
         },
         "verdite.update.setting": {
           "en": "Check for updates at launch",
           "pt-BR": "Procurar atualizações ao iniciar",
-          "es-419": "Buscar actualizaciones al iniciar"
+          "es-419": "Buscar actualizaciones al iniciar",
+          "ja-JP": "起動時にアップデートを確認する",
+          "zh-CN": "启动时检查更新"
         },
         "verdite.update.setting_hint": {
           "en": "Asks GitHub for the latest release at most once an hour. Nothing is downloaded.",
           "pt-BR": "Consulta o GitHub pela versão mais recente no máximo uma vez por hora. Nada é baixado.",
-          "es-419": "Consulta a GitHub por la versión más reciente como máximo una vez por hora. No se descarga nada."
+          "es-419": "Consulta a GitHub por la versión más reciente como máximo una vez por hora. No se descarga nada.",
+          "ja-JP": "最新版の有無をGitHubに問い合わせます（最大で1時間に1回）。ダウンロードは行いません。",
+          "zh-CN": "最多每小时向GitHub查询一次最新版本，不会下载任何内容。"
         }
       }
     }
