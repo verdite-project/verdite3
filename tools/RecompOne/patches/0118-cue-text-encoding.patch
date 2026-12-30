@@ -1,0 +1,125 @@
+diff --git a/RecompOne.Runtime/Cdrom/Disc/CueBinImage.cs b/RecompOne.Runtime/Cdrom/Disc/CueBinImage.cs
+index 7642f62..4f80408 100644
+--- a/RecompOne.Runtime/Cdrom/Disc/CueBinImage.cs
++++ b/RecompOne.Runtime/Cdrom/Disc/CueBinImage.cs
+@@ -25,6 +25,12 @@ public sealed class CueBinImage : IDiscImage
+     {
+         var image = new CueBinImage();
+         image.Parse(cuePath);
++
++        //0118. Said here, by name: every read of a missing file threw, and the
++        //callers took that for a disc without the game on it.
++        if (image._tracks.Find(t => KindOf(t.Mode) == DiscTrackKind.Data) is { } data && !File.Exists(data.BinPath))
++            throw new FileNotFoundException(
++                $"the cue names \"{Path.GetFileName(data.BinPath)}\", which is not in its folder", data.BinPath);
+         return image;
+     }
+ 
+@@ -134,22 +140,20 @@ public sealed class CueBinImage : IDiscImage
+     
+     private void Parse(string cuePath)
+     {
+-        var dir = Path.GetDirectoryName(Path.GetFullPath(cuePath)) ?? "";
++        var dir = CueText.Folder(cuePath);
+         string? currentFile = null;
+         var trackNum = 0;
+         var mode = "MODE2/2352";
+         long fileBaseSectors = 0;
+         long? indexZero = null;
+ 
+-        foreach (var raw in File.ReadLines(cuePath))
++        foreach (var raw in CueText.ReadLines(cuePath))
+         {
+             var line = raw.Trim();
+-            if (line.StartsWith("FILE ", StringComparison.OrdinalIgnoreCase))
++            if (CueText.FileName(line) is { } name)
+             {
+-                var a = line.IndexOf('"') + 1;
+-                var b = line.LastIndexOf('"');
+                 if (currentFile != null && File.Exists(currentFile)) fileBaseSectors += FileLength(currentFile) / 2352;
+-                currentFile = Path.Combine(dir, line[a..b]);
++                currentFile = Path.Combine(dir, name);
+                 indexZero = null;
+             }
+             else if (line.StartsWith("TRACK ", StringComparison.OrdinalIgnoreCase))
+diff --git a/RecompOne.Runtime/Cdrom/Disc/CueText.cs b/RecompOne.Runtime/Cdrom/Disc/CueText.cs
+new file mode 100644
+index 0000000..d19b1b0
+--- /dev/null
++++ b/RecompOne.Runtime/Cdrom/Disc/CueText.cs
+@@ -0,0 +1,75 @@
++using System.Text;
++
++namespace RecompOne.Runtime.Cdrom;
++
++/// <summary>
++/// 0118. A cue sheet's text. The format has no encoding of its own: most are ASCII
++/// or UTF-8, but a ripper on a Japanese or Chinese Windows wrote the system's code
++/// page (Shift-JIS, GBK), and read as UTF-8 such a cue names a .bin that is not there.
++///
++/// So a cue without a byte order mark is read as UTF-8, then in the system's code
++/// page, then in the usual ones, and the first reading whose files all exist is the
++/// one. A code page accepts another's bytes more often than not, and the files on
++/// the disk are what tells them apart.
++/// </summary>
++internal static class CueText
++{
++    private const int Utf8 = 65001;
++
++    //Shift-JIS, GBK, Big5, Korean, Western European.
++    private static readonly int[] CodePages = [932, 936, 950, 949, 1252];
++
++    public static string[] ReadLines(string cuePath)
++    {
++        var bytes = File.ReadAllBytes(cuePath);
++        if (HasMark(bytes)) return File.ReadAllLines(cuePath);
++
++        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
++        var folder = Folder(cuePath);
++
++        string[]? first = null;
++        foreach (var page in new[] { Utf8, Encoding.GetEncoding(0).CodePage }.Concat(CodePages).Distinct())
++        {
++            string text;
++            try
++            {
++                text = Encoding.GetEncoding(page, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback)
++                    .GetString(bytes);
++            }
++            catch (DecoderFallbackException)
++            {
++                continue;
++            }
++
++            var lines = text.Split('\n');
++            if (lines.All(line => FileName(line) is not { } name || File.Exists(Path.Combine(folder, name))))
++            {
++                if (page != Utf8) Console.WriteLine($"[DiscImage] {Path.GetFileName(cuePath)} read in code page {page}");
++                return lines;
++            }
++
++            first ??= lines;
++        }
++
++        return first ?? File.ReadAllLines(cuePath);
++    }
++
++    public static string Folder(string cuePath)
++    {
++        return Path.GetDirectoryName(Path.GetFullPath(cuePath)) ?? "";
++    }
++
++    /// <summary>The name in a FILE line, null for any other line.</summary>
++    public static string? FileName(string line)
++    {
++        if (!line.TrimStart().StartsWith("FILE ", StringComparison.OrdinalIgnoreCase)) return null;
++        var a = line.IndexOf('"');
++        var b = line.LastIndexOf('"');
++        return a >= 0 && b > a ? line[(a + 1)..b] : null;
++    }
++
++    private static bool HasMark(byte[] bytes)
++    {
++        return bytes is [0xEF, 0xBB, 0xBF, ..] or [0xFF, 0xFE, ..] or [0xFE, 0xFF, ..];
++    }
++}

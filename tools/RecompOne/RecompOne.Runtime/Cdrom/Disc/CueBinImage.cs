@@ -25,6 +25,12 @@ public sealed class CueBinImage : IDiscImage
     {
         var image = new CueBinImage();
         image.Parse(cuePath);
+
+        //0118. Said here, by name: every read of a missing file threw, and the
+        //callers took that for a disc without the game on it.
+        if (image._tracks.Find(t => KindOf(t.Mode) == DiscTrackKind.Data) is { } data && !File.Exists(data.BinPath))
+            throw new FileNotFoundException(
+                $"the cue names \"{Path.GetFileName(data.BinPath)}\", which is not in its folder", data.BinPath);
         return image;
     }
 
@@ -134,22 +140,20 @@ public sealed class CueBinImage : IDiscImage
     
     private void Parse(string cuePath)
     {
-        var dir = Path.GetDirectoryName(Path.GetFullPath(cuePath)) ?? "";
+        var dir = CueText.Folder(cuePath);
         string? currentFile = null;
         var trackNum = 0;
         var mode = "MODE2/2352";
         long fileBaseSectors = 0;
         long? indexZero = null;
 
-        foreach (var raw in File.ReadLines(cuePath))
+        foreach (var raw in CueText.ReadLines(cuePath))
         {
             var line = raw.Trim();
-            if (line.StartsWith("FILE ", StringComparison.OrdinalIgnoreCase))
+            if (CueText.FileName(line) is { } name)
             {
-                var a = line.IndexOf('"') + 1;
-                var b = line.LastIndexOf('"');
                 if (currentFile != null && File.Exists(currentFile)) fileBaseSectors += FileLength(currentFile) / 2352;
-                currentFile = Path.Combine(dir, line[a..b]);
+                currentFile = Path.Combine(dir, name);
                 indexZero = null;
             }
             else if (line.StartsWith("TRACK ", StringComparison.OrdinalIgnoreCase))
