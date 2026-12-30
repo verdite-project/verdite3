@@ -34,6 +34,7 @@ public sealed class CrashPopup : Popup
         {
             UiText.CenteredWrapped(Localization.T("crash.saved"));
             ImGui.Spacing();
+            FontSet.Need(_report);
             ImGui.TextWrapped(_report);
         }
         else

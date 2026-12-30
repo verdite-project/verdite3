@@ -19,8 +19,9 @@
         <EmbeddedResource Include="Host\Window\Assets\fa-solid-900.ttf"/>
         <EmbeddedResource Include="Host\Window\Assets\NotoSans-Regular.ttf"/>
         <!-- Upstream also embeds NotoSansCJK-Regular.otf. Deliberately not
-             carried: a second 16.5 MB resource in every release artifact, to
-             render strings none of the runtime's three languages contain. -->
+             carried, being a second 16.5 MB resource in every release artifact:
+             Japanese and Chinese are drawn with the system's own fonts
+             (Host/Window/SystemFonts.cs, 0117). -->
         <EmbeddedResource Include="Host\Window\Assets\languages.json"/>
     </ItemGroup>
 

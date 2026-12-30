@@ -36,7 +36,10 @@ internal sealed class PathsSettingsSection : ISettingsSection
         }
 
         if (_discError.Length > 0)
+        {
+            FontSet.Need(_discError);
             ImGuiEx.TextWrappedColored(new Vector4(1f, 0.38f, 0.38f, 1f), _discError);
+        }
 
         ImGui.Spacing();
         ImGui.SeparatorText(Localization.T("settings.paths.memory_cards"));
@@ -82,6 +85,8 @@ internal sealed class PathsSettingsSection : ISettingsSection
             result = buffer.Trim();
             changed = true;
         }
+
+        FontSet.Need(buffer);
 
         ImGui.SameLine();
         if (ImGui.Button($"{Localization.T("common.browse")}{id}", new Vector2(browse, 0f)))

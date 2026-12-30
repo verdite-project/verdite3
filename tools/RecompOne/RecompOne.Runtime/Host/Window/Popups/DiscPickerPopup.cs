@@ -28,12 +28,14 @@ public sealed class DiscPickerPopup : Popup
         var spacing = ImGui.GetStyle().ItemSpacing.X;
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - browse - spacing);
         ImGui.InputText("##disc-path", ref _path, 1024);
+        FontSet.Need(_path);
         ImGui.SameLine();
         if (ImGui.Button(Localization.T("common.browse"), new Vector2(browse, 0f))) Browse();
 
         if (_error.Length > 0)
         {
             ImGui.Spacing();
+            FontSet.Need(_error);
             ImGuiEx.TextWrappedColored(new Vector4(1f, 0.38f, 0.38f, 1f), _error);
         }
 
