@@ -17,6 +17,11 @@ recompiled and running, following Verdite2's method but applied to this disc.
 
 ## Next
 
+- **The Japanese and Chinese strings of the launcher** (2026-12-29: the language
+  step, the disc welcome, the build and update popups) are machine-written and want
+  a native reader. The setup, `kf3.*` and 28 (ja) to 51 (zh) of the runtime's 167
+  strings are still English there. Also to try on a Japanese Windows: typing with
+  the IME into a path box, and the game's keys with the IME left on.
 - ~~**The port settings page in the game's menu** (PORT SETTINGS, under SYSTEM).~~ Built and measured
   2026-10-06 (`docs/SETTINGS.md`, "The page in the game's menu"). Judged by the
   user. Open: a hint for L1/R1.
