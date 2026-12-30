@@ -86,36 +86,45 @@ static class LanguageStep
     }
 
     /// <summary>
-    /// The three languages the runtime ships: a key missing one shows as the key.
+    /// A language that a key leaves out shows the English. The Japanese and Chinese
+    /// are machine-written.
     /// </summary>
     const string Strings = """
     {
       "strings": {
-        "verdite3.language.title": { "en": "Language", "pt-BR": "Idioma", "es-419": "Idioma" },
-        "verdite3.language.english": { "en": "English only", "pt-BR": "Somente inglês", "es-419": "Solo inglés" },
-        "verdite3.language.both": { "en": "English + Japanese", "pt-BR": "Inglês + japonês", "es-419": "Inglés + japonés" },
+        "verdite3.language.title": { "en": "Language", "pt-BR": "Idioma", "es-419": "Idioma", "ja-JP": "言語", "zh-CN": "语言" },
+        "verdite3.language.english": { "en": "English only", "pt-BR": "Somente inglês", "es-419": "Solo inglés", "ja-JP": "英語のみ", "zh-CN": "仅英语" },
+        "verdite3.language.both": { "en": "English + Japanese", "pt-BR": "Inglês + japonês", "es-419": "Inglés + japonés", "ja-JP": "英語＋日本語", "zh-CN": "英语＋日语" },
         "verdite3.language.note": {
           "en": "Verdite3 optionally supports Japanese language by patching the US disc from the Japanese disc, you can change your language option any time in the settings.",
           "pt-BR": "O Verdite3 oferece suporte opcional ao idioma japonês, aplicando ao disco americano um patch a partir do disco japonês. Você pode mudar a opção de idioma a qualquer momento nas configurações.",
-          "es-419": "Verdite3 admite de forma opcional el idioma japonés, parcheando el disco estadounidense a partir del disco japonés. Puedes cambiar la opción de idioma en cualquier momento en la configuración."
+          "es-419": "Verdite3 admite de forma opcional el idioma japonés, parcheando el disco estadounidense a partir del disco japonés. Puedes cambiar la opción de idioma en cualquier momento en la configuración.",
+          "ja-JP": "Verdite3では、日本版ディスクのデータを北米版ディスクに適用して、ゲームを日本語で表示できます（任意）。言語は設定からいつでも変更できます。",
+          "zh-CN": "Verdite3可以用日版光盘的数据为美版光盘打补丁，让游戏显示日语（可选）。您可以随时在设置中更改语言。"
         },
-        "verdite3.language.next": { "en": "Next", "pt-BR": "Avançar", "es-419": "Siguiente" },
-        "verdite3.language.back": { "en": "Back", "pt-BR": "Voltar", "es-419": "Atrás" },
-        "verdite3.jpdisc.title": { "en": "Choose your Japanese disc", "pt-BR": "Escolha seu disco japonês", "es-419": "Elige tu disco japonés" },
+        "verdite3.language.next": { "en": "Next", "pt-BR": "Avançar", "es-419": "Siguiente", "ja-JP": "次へ", "zh-CN": "下一步" },
+        "verdite3.language.back": { "en": "Back", "pt-BR": "Voltar", "es-419": "Atrás", "ja-JP": "戻る", "zh-CN": "返回" },
+        "verdite3.jpdisc.title": { "en": "Choose your Japanese disc", "pt-BR": "Escolha seu disco japonês", "es-419": "Elige tu disco japonés", "ja-JP": "日本版ディスクを選択", "zh-CN": "选择日版光盘" },
         "verdite3.jpdisc.description": {
           "en": "Choose the disc image (.cue or .chd) of the Japanese King's Field III (SLPS-00377). You will choose the US disc next.",
           "pt-BR": "Escolha a imagem do disco (.cue ou .chd) do King's Field III japonês (SLPS-00377). Em seguida, você escolherá o disco americano.",
-          "es-419": "Elige la imagen del disco (.cue o .chd) del King's Field III japonés (SLPS-00377). A continuación elegirás el disco estadounidense."
+          "es-419": "Elige la imagen del disco (.cue o .chd) del King's Field III japonés (SLPS-00377). A continuación elegirás el disco estadounidense.",
+          "ja-JP": "日本版「キングスフィールドIII」（SLPS-00377）のディスクイメージ（CUEまたはCHD）を選択してください。北米版ディスクは次の画面で選択します。",
+          "zh-CN": "请选择日版《King's Field III》（SLPS-00377）的光盘镜像（CUE或CHD）。下一步再选择美版光盘。"
         },
         "verdite3.jpdisc.wrong": {
           "en": "This is not the Japanese King's Field III (SLPS-00377).",
           "pt-BR": "Este não é o King's Field III japonês (SLPS-00377).",
-          "es-419": "Este no es el King's Field III japonés (SLPS-00377)."
+          "es-419": "Este no es el King's Field III japonés (SLPS-00377).",
+          "ja-JP": "これは日本版「キングスフィールドIII」（SLPS-00377）ではありません。",
+          "zh-CN": "这不是日版《King's Field III》（SLPS-00377）。"
         },
         "verdite3.jpdisc.unreadable": {
           "en": "This file could not be read as a cue/bin pair or a CHD.",
           "pt-BR": "Este arquivo não pôde ser lido como um par cue/bin ou um CHD.",
-          "es-419": "Este archivo no se pudo leer como un par cue/bin o un CHD."
+          "es-419": "Este archivo no se pudo leer como un par cue/bin o un CHD.",
+          "ja-JP": "このファイルはcue/binまたはCHDとして読み込めませんでした。",
+          "zh-CN": "无法将此文件作为cue/bin或CHD读取。"
         }
       }
     }
@@ -170,6 +179,7 @@ sealed class LanguagePopup : Popup
         float spacing = ImGui.GetStyle().ItemSpacing.X;
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - BrowseWidth - spacing);
         ImGui.InputText("##jp-disc-path", ref _path, 1024);
+        FontSet.Need(_path);
         ImGui.SameLine();
         if (ImGui.Button(Localization.T("common.browse"), new Vector2(BrowseWidth, 0f))) Browse();
 

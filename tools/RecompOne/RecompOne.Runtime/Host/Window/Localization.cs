@@ -27,12 +27,44 @@ public static class Localization
 
     public static string CurrentCode { get; private set; } = FallbackCode;
 
+    /// <summary>0117. Goes up when the strings in use change, for the fonts to follow.</summary>
+    internal static int Version { get; private set; }
+
+    /// <summary>The strings in use, or before any language is set those that will be.</summary>
+    internal static IEnumerable<string> Texts =>
+        (_active.Count > 0 ? _active : _tables.GetValueOrDefault(Wanted) ?? []).Values;
+
+    internal static IEnumerable<string> Names
+    {
+        get
+        {
+            EnsureBase();
+            return _names.Values;
+        }
+    }
+
+    internal static bool InNames(char c) => _names.Values.Any(name => name.Contains(c));
+
+    /// <summary>
+    /// The language the settings and the system ask for, before it is known whether
+    /// the fonts can draw it: what <see cref="FontSet.Load"/> builds its atlas for.
+    /// </summary>
+    internal static string Wanted
+    {
+        get
+        {
+            EnsureBase();
+            return Pick(Config.ConfigManager.View.Language, _codes);
+        }
+    }
+
+    /// <summary>The languages that can be chosen: those whose name the fonts can draw.</summary>
     public static IReadOnlyList<Language> Languages
     {
         get
         {
             var list = new List<Language>(_codes.Count);
-            foreach (var code in _codes)
+            foreach (var code in Drawable())
                 list.Add(new Language(code, _names.TryGetValue(code, out var name) ? name : code));
             return list;
         }
@@ -98,7 +130,9 @@ public static class Localization
 
     public static void SetLanguage(string? code)
     {
-        var resolved = Resolve(code) ?? Resolve(CultureInfo.CurrentUICulture.Name) ?? FallbackCode;
+        var resolved = Pick(code, Drawable());
+        if (Pick(code, _codes) is var wanted && wanted != resolved)
+            Console.Error.WriteLine($"[Localization] no font on this system draws {wanted}, using {resolved}");
         if (resolved == CurrentCode && _active.Count > 0) return;
 
         CurrentCode = resolved;
@@ -162,17 +196,28 @@ public static class Localization
         _active = _tables.TryGetValue(CurrentCode, out var active) ? active : [];
         _fallback = _tables.TryGetValue(FallbackCode, out var fallback) ? fallback : [];
         _warned.Clear();
+        Version++;
     }
 
-    private static string? Resolve(string? code)
+    private static List<string> Drawable()
+    {
+        return _codes.FindAll(code => !_names.TryGetValue(code, out var name) || FontSet.Draws(name));
+    }
+
+    private static string Pick(string? code, List<string> codes)
+    {
+        return Resolve(code, codes) ?? Resolve(CultureInfo.CurrentUICulture.Name, codes) ?? FallbackCode;
+    }
+
+    private static string? Resolve(string? code, List<string> codes)
     {
         if (string.IsNullOrWhiteSpace(code)) return null;
-        foreach (var known in _codes)
+        foreach (var known in codes)
             if (string.Equals(known, code, StringComparison.OrdinalIgnoreCase))
                 return known;
 
         var prefix = code.Split('-')[0];
-        foreach (var known in _codes)
+        foreach (var known in codes)
             if (string.Equals(known.Split('-')[0], prefix, StringComparison.OrdinalIgnoreCase))
                 return known;
 

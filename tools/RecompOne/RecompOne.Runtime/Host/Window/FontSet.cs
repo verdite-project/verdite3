@@ -6,26 +6,33 @@ namespace RecompOne.Runtime.Host.Window;
 
 /// <summary>
 /// The interface's fonts: a scalable sans for the text, Font Awesome merged over
-/// it for the icons.
+/// it for the icons, and the system's own Japanese and Chinese faces merged under
+/// both (<see cref="SystemFonts"/>).
 ///
-/// One deviation from upstream, and it is in the csproj rather than here: **the
-/// CJK resource is not embedded.** NotoSansCJK-Regular.otf is 16.5 MB, and every
-/// string in the runtime's three languages (en, pt-BR, es-419) is Latin, so it
-/// would cost 16 MB in the assembly and in every release artifact to render
-/// nothing anyone can select. The load below is left exactly as upstream wrote
-/// it -- LoadResource returns null for a resource that is not embedded, so the
-/// block is inert -- which keeps this file identical to upstream and so out of
-/// every future merge. Re-embedding the .otf in the csproj is the whole of
-/// turning it back on. Cyrillic, Greek and Vietnamese are kept, being Noto
-/// Sans's own coverage and only atlas space.
+/// 0117. **Upstream's CJK resource is not embedded**: NotoSansCJK-Regular.otf is
+/// 16.5 MB in the assembly and in every release artifact, and every system set to
+/// Japanese or Chinese has a face already. Without one, a language is not offered
+/// and never chosen automatically (<see cref="Draws"/>).
+///
+/// The atlas holds the common characters of the language in use, the names of the
+/// others, and whatever else was asked for with <see cref="Need"/>: a file name can
+/// hold any of the 21,000 kanji and only the few in it are added, by a rebuild
+/// between two frames (<see cref="Refresh"/>). Cyrillic, Greek and Vietnamese are
+/// always in, being Noto Sans's own coverage and only atlas space.
 /// </summary>
 public static class FontSet
 {
     private const string IconResource = "RecompOne.Runtime.Host.Window.Assets.fa-solid-900.ttf";
     private const string BaseFontResource = "RecompOne.Runtime.Host.Window.Assets.NotoSans-Regular.ttf";
-    private const string CjkFontResource = "RecompOne.Runtime.Host.Window.Assets.NotoSansCJK-Regular.otf";
     private const ushort RangeMin = 0xE005;
     private const ushort RangeMax = 0xF8FF;
+
+    //Noto Sans covers what is below this. Private-use codes are the icons'.
+    private const char CjkMin = '\u2000';
+
+    //A kanji is denser than a Latin letter, so its em is a little larger than the
+    //11.75 pixels Noto Sans has at 16.
+    private const float CjkEm = 14f / 16f;
 
     public const string Gear = "";
     public const string Ellipsis = "";
@@ -43,60 +50,108 @@ public static class FontSet
     public const string Download = "";
     public const string Info = ""; //need to pull the rest later?
 
-    private static readonly List<GCHandle> _pinned = [];
-    private static readonly List<IntPtr> _unmanaged = [];
+    private static readonly List<GCHandle> _ranges = [];
+    private static readonly Dictionary<string, (IntPtr Data, int Length)> _resources = [];
+
+    private static readonly SortedSet<char> _extra = [];
+    private static readonly System.Collections.BitArray _asked = new(0x10000);
+
+    private static float _size;
+    private static string _language = "";
+    private static int _textVersion = -1;
+    private static bool _stale;
+    private static bool _announce = true;
 
     public static bool Loaded { get; private set; }
 
-    public static unsafe void Load(float sizePixels)
+    public static void Load(float sizePixels)
+    {
+        _size = sizePixels;
+        _language = Localization.Wanted;
+        foreach (var text in Localization.Texts) Ask(text);
+        foreach (var name in Localization.Names) Ask(name);
+        _stale = false;
+        Build();
+    }
+
+    /// <summary>
+    /// Have these characters in the atlas from the next frame on. For text that is
+    /// not the interface's own: a path, a mod's name. Costs a scan of the string, so
+    /// it can be called every frame beside the widget that draws it.
+    /// </summary>
+    public static void Need(string? text)
+    {
+        if (Loaded && text != null) Ask(text);
+    }
+
+    /// <summary>Whether every character of this text has a glyph.</summary>
+    public static unsafe bool Draws(string text)
+    {
+        foreach (var c in text)
+        {
+            if (!IsCjk(c)) continue;
+            if (!Loaded || ImGui.GetIO().Fonts.Fonts[0].FindGlyphNoFallback(c).NativePtr == null) return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Between two frames: rebuild the atlas if the language changed or a character
+    /// it lacks was asked for. True when it was rebuilt, and its texture is out of date.
+    /// </summary>
+    public static bool Refresh()
+    {
+        if (!Loaded || ImGui.GetIO().Fonts.Locked) return false;
+
+        if (_language != Localization.CurrentCode)
+        {
+            _language = Localization.CurrentCode;
+            _stale = _announce = true;
+        }
+
+        //The common ranges are not all a translation uses, and a port merges its
+        //own strings after the first build.
+        if (_textVersion != Localization.Version)
+        {
+            _textVersion = Localization.Version;
+            foreach (var text in Localization.Texts) Ask(text);
+        }
+
+        if (!_stale) return false;
+        _stale = false;
+        Build();
+        return true;
+    }
+
+    private static bool IsCjk(char c)
+    {
+        return c >= CjkMin && !char.IsSurrogate(c) && c is < '\uE000' or > '\uF8FF';
+    }
+
+    private static void Ask(string text)
+    {
+        foreach (var c in text)
+        {
+            if (!IsCjk(c) || _asked[c]) continue;
+            _asked[c] = true;
+            if (Loaded && Draws(c.ToString())) continue;
+            _extra.Add(c);
+            _stale = true;
+        }
+    }
+
+    private static void Build()
     {
         try
         {
-            var io = ImGui.GetIO();
-
-            var baseCfg = ImGuiNative.ImFontConfig_ImFontConfig();
-            baseCfg->SizePixels = sizePixels;
-            baseCfg->FontDataOwnedByAtlas = 0;
-
-            var baseRange = BuildRange(io.Fonts.GetGlyphRangesDefault(), io.Fonts.GetGlyphRangesCyrillic(),
-                io.Fonts.GetGlyphRangesGreek(), io.Fonts.GetGlyphRangesVietnamese());
-            var baseData = LoadResource(BaseFontResource);
-            if (baseData != null)
-                io.Fonts.AddFontFromMemoryTTF(Pin(baseData), baseData.Length, sizePixels, baseCfg, baseRange);
-            else
-                io.Fonts.AddFontDefault(baseCfg);
-
-            var iconData = LoadResource(IconResource);
-            if (iconData != null)
-            {
-                var iconCfg = ImGuiNative.ImFontConfig_ImFontConfig();
-                iconCfg->MergeMode = 1;
-                iconCfg->PixelSnapH = 1;
-                iconCfg->FontDataOwnedByAtlas = 0;
-                iconCfg->GlyphMinAdvanceX = sizePixels;
-                iconCfg->GlyphOffset = new System.Numerics.Vector2(0f, 1f);
-
-                var iconRange = GCHandle.Alloc(new ushort[] { RangeMin, RangeMax, 0 }, GCHandleType.Pinned);
-                _pinned.Add(iconRange);
-                io.Fonts.AddFontFromMemoryTTF(Pin(iconData), iconData.Length, sizePixels, iconCfg,
-                    iconRange.AddrOfPinnedObject());
-            }
-
-            var cjkData = LoadResource(CjkFontResource);
-            if (cjkData != null)
-            {
-                var cjkCfg = ImGuiNative.ImFontConfig_ImFontConfig();
-                cjkCfg->MergeMode = 1;
-                cjkCfg->PixelSnapH = 1;
-                cjkCfg->FontDataOwnedByAtlas = 0;
-
-                var cjkRange = BuildRange(io.Fonts.GetGlyphRangesJapanese(),
-                    io.Fonts.GetGlyphRangesChineseSimplifiedCommon());
-                io.Fonts.AddFontFromMemoryTTF(Pin(cjkData), cjkData.Length, sizePixels, cjkCfg, cjkRange);
-            }
-
-            io.Fonts.Build();
-            Loaded = true;
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            //A system font ImGui cannot read must not take the interface with it.
+            Loaded = Build(true) || Build(false);
+            if (!_announce) return;
+            _announce = false;
+            var atlas = ImGui.GetIO().Fonts;
+            Console.WriteLine($"[fonts] {_language}: {atlas.TexWidth}x{atlas.TexHeight} in {clock.ElapsedMilliseconds} ms");
         }
         catch (Exception e)
         {
@@ -104,10 +159,89 @@ public static class FontSet
         }
     }
 
-    private static byte[]? LoadResource(string name)
+    private static unsafe bool Build(bool cjk)
     {
-        var asm = Assembly.GetExecutingAssembly();
-        using var s = asm.GetManifestResourceStream(name);
+        var atlas = ImGui.GetIO().Fonts;
+        var texture = atlas.TexID; //building forgets it
+        atlas.Clear();
+        foreach (var range in _ranges) range.Free();
+        _ranges.Clear();
+
+        var baseRange = Pin(Ranges(atlas.GetGlyphRangesDefault(), atlas.GetGlyphRangesCyrillic(),
+            atlas.GetGlyphRangesGreek(), atlas.GetGlyphRangesVietnamese()));
+        if (LoadResource(BaseFontResource) is { } baseData)
+            Add(atlas, baseData.Data, baseData.Length, _size, baseRange);
+        else
+            atlas.AddFontDefault();
+
+        if (LoadResource(IconResource) is { } iconData)
+            Add(atlas, iconData.Data, iconData.Length, _size, Pin([RangeMin, RangeMax]), cfg =>
+            {
+                cfg.MergeMode = true;
+                cfg.PixelSnapH = true;
+                cfg.GlyphMinAdvanceX = _size;
+                cfg.GlyphOffset = new System.Numerics.Vector2(0f, 1f);
+            });
+
+        if (cjk) AddCjk(atlas);
+
+        var built = atlas.Build();
+        atlas.SetTexID(texture);
+        if (built) return true;
+        Console.Error.WriteLine($"[fonts] the atlas did not build{(cjk ? " with the system's fonts" : "")}");
+        return false;
+    }
+
+    private static void AddCjk(ImFontAtlasPtr atlas)
+    {
+        var chinese = _language.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+        var japanese = _language.StartsWith("ja", StringComparison.OrdinalIgnoreCase);
+
+        var wanted = Ranges(chinese ? atlas.GetGlyphRangesChineseSimplifiedCommon() :
+            japanese ? atlas.GetGlyphRangesJapanese() : IntPtr.Zero);
+        foreach (var c in _extra)
+        {
+            wanted.Add(c);
+            wanted.Add(c);
+        }
+
+        if (wanted.Count == 0) return;
+
+        //In a language that is neither, the system's own decides whose forms a file
+        //name is drawn in.
+        var chineseFirst = chinese || (!japanese &&
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh");
+        var range = Pin(wanted);
+        foreach (var face in SystemFonts.InOrder(chineseFirst, _extra.Any(c => !Localization.InNames(c))))
+            Add(atlas, face.Data, face.Length, _size * CjkEm * face.PixelsPerEm, range, cfg =>
+            {
+                cfg.MergeMode = true;
+                cfg.PixelSnapH = true;
+                cfg.OversampleH = 1;
+                cfg.FontNo = face.Index;
+            });
+    }
+
+    private static unsafe void Add(ImFontAtlasPtr atlas, IntPtr data, int length, float size, IntPtr range,
+        Action<ImFontConfigPtr>? configure = null)
+    {
+        var cfg = new ImFontConfigPtr(ImGuiNative.ImFontConfig_ImFontConfig());
+        configure?.Invoke(cfg);
+        atlas.AddFontFromMemoryTTF(data, length, size, cfg, range);
+        cfg.Destroy();
+
+        //Added as the atlas's own, or it would copy the whole file, and taken back at
+        //once: the data is a mapping or a resource kept here, and not ImGui's to free.
+        var configs = atlas.NativePtr->ConfigData;
+        ((ImFontConfig*)configs.Data)[configs.Size - 1].FontDataOwnedByAtlas = 0;
+    }
+
+    //Kept for the rebuilds, in memory that does not move.
+    private static (IntPtr Data, int Length)? LoadResource(string name)
+    {
+        if (_resources.TryGetValue(name, out var known)) return known;
+
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
         if (s == null)
         {
             Console.Error.WriteLine($"[fonts] {name} not found");
@@ -116,36 +250,31 @@ public static class FontSet
 
         var bytes = new byte[s.Length];
         s.ReadExactly(bytes);
-        return bytes;
+        var data = Marshal.AllocHGlobal(bytes.Length);
+        Marshal.Copy(bytes, 0, data, bytes.Length);
+        return _resources[name] = (data, bytes.Length);
     }
 
-    private static IntPtr Pin(byte[] bytes)
-    {
-        var ptr = Marshal.AllocHGlobal(bytes.Length);
-        Marshal.Copy(bytes, 0, ptr, bytes.Length);
-        _unmanaged.Add(ptr);
-        return ptr;
-    }
-
-
-    private static unsafe IntPtr BuildRange(params IntPtr[] ranges)
+    private static unsafe List<ushort> Ranges(params IntPtr[] ranges)
     {
         var merged = new List<ushort>();
         foreach (var range in ranges)
         {
-            var cursor = (ushort*)range;
-            while (cursor[0] != 0 || cursor[1] != 0)
+            if (range == IntPtr.Zero) continue;
+            for (var cursor = (ushort*)range; cursor[0] != 0; cursor += 2)
             {
                 merged.Add(cursor[0]);
                 merged.Add(cursor[1]);
-                cursor += 2;
             }
         }
 
-        merged.Add(0);
+        return merged;
+    }
 
-        var handle = GCHandle.Alloc(merged.ToArray(), GCHandleType.Pinned);
-        _pinned.Add(handle);
+    private static IntPtr Pin(List<ushort> ranges)
+    {
+        var handle = GCHandle.Alloc(ranges.Append((ushort)0).ToArray(), GCHandleType.Pinned);
+        _ranges.Add(handle);
         return handle.AddrOfPinnedObject();
     }
 

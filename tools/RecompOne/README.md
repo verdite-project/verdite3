@@ -14,8 +14,9 @@
 > Upstream's `LICENSE` and copyright are unchanged. Two files upstream tracks
 > are left out on purpose: `RecompOne.Recompiler/AutoConfigure/signatures/psyq.json`
 > (15.7 MB, read only by `--autoconfigure`; fetch it from upstream) and
-> `RecompOne.Runtime/Host/Window/Assets/NotoSansCJK-Regular.otf` (16.5 MB, not
-> embedded; see `FontSet.cs`).
+> `RecompOne.Runtime/Host/Window/Assets/NotoSansCJK-Regular.otf` (16.5 MB;
+> Japanese and Chinese are drawn with the system's own fonts, see
+> `SystemFonts.cs`).
 >
 > `docs/RECOMPONE_PATCHES.md` is the record of every change the fork makes to
 > upstream, numbered `0001` onward; the source cites those numbers. `patches/`

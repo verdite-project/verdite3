@@ -383,9 +383,9 @@ Four files in the directory have no entry below:
   RecompOne `aaf7be0`, which our pin `870c5ba` predates — so `Icons` becomes
   `FontSet`, Noto Sans is embedded and merged with the Font Awesome range, and
   the size goes 13 → 16 px. **Upstream's CJK face is deliberately not carried**:
-  it is a second 16.5 MB resource, and every string in the runtime's three
-  languages (en, pt-BR, es-419) is Latin, so it would cost 16 MB in every release
-  artifact to render nothing anyone can select. Cyrillic, Greek and Vietnamese are
+  it is a second 16.5 MB resource in every release artifact. (This entry said that
+  no language needed it, which stopped being true when `languages.json` gained
+  Japanese and Chinese: `0117`.) Cyrillic, Greek and Vietnamese are
   kept, being Noto's own coverage and only atlas space — they are what a path or a
   mod name falls back to instead of boxes. A missing resource falls back to the
   bitmap font rather than to no text. The font is OFL 1.1
@@ -2048,6 +2048,51 @@ Four files in the directory have no entry below:
   every 2 s from five seconds into the message; after, `wide 125, vram fallback 0`
   for the whole wait. The map item itself not reached by the shell; **not looked
   at.** **No recompile.**
+- `0117-system-cjk-fonts.patch` — on a Japanese Windows every label was `????`:
+  `languages.json` has ja-JP and zh-CN and `Localization` picks them from the
+  system, but no face in the atlas has a kanji. `SystemFonts` (new) finds the
+  system's own (Yu Gothic, Meiryo, MS Gothic; Microsoft YaHei, SimSun; the Noto
+  CJK, IPA and WenQuanYi files on Linux), maps the file rather than reading it, and
+  `FontSet` merges it under Noto Sans: the language's own face first, since a code
+  point is drawn differently in Japan and in China, the other for what it lacks.
+  Nothing is bundled.
+  - **The atlas** holds ImGui's common ranges for the language in use, every
+    character of its strings, and the names of the other languages. Any other
+    character of the basic plane is added when `FontSet.Need` meets it (the path
+    boxes, the disc error, mod names, the crash report's path): the atlas is
+    rebuilt between two frames. Measured 2026-12-29 on Windows 11: 1024x1024 in
+    26-30 ms in English, 1024x2048 in 28-130 ms in Japanese and Chinese, 2048x4096
+    at twice the size, 4096x4096 and 70-85 ms at three times. All 21,000 kanji at
+    once took 2048x4096 and 330 ms, and 4096x16384 (256 MB of texture) at three
+    times the size, for the few a file name holds. The first frame comes some 20-30
+    ms later than before in Japanese, and at the same time in English.
+  - **A change of language** rebuilds it too, so no restart is needed. The first
+    texture is Silk's and has immutable storage: filling it again is refused
+    without a word and every glyph comes out as another one. A rebuild makes its own.
+  - **No usable font:** the language is neither offered nor chosen, and English is
+    used. A font ImGui cannot parse drops all of them, not the interface.
+  - `languages.json`'s `ja-jp` is `ja-JP` (it merged already, the table being
+    case-insensitive) and its one `cn-zh` is `zh-CN`: that was a seventh language,
+    "cn-zh", in the settings list, and the string had lost its `{0}`.
+  - `UiText.CenteredWrapped` broke lines at spaces only, so a Japanese sentence ran
+    out of the notice popup on both sides.
+  - The window's handle is given to ImGui, whose own Win32 code then puts the IME's
+    composition and candidate windows at the caret. Read back with
+    `ImmGetCompositionWindow`: unset before, at the caret after. Not tried with an
+    IME.
+  - **Not covered:** a character outside the basic plane (𠮷, emoji). `ImWchar` is 16
+    bits in this cimgui, and a path holding one is damaged by clicking into its
+    text box; choosing the file with Browse is not affected.
+  UI only — **no recompile**.
+- `0118-cue-text-encoding.patch` — a cue sheet was read as UTF-8, so one written by
+  a ripper on a Japanese or Chinese Windows (Shift-JIS, GBK) named a `.bin` that
+  does not exist, and the disc check said "No SYSTEM.CNF on this disc". `CueText`
+  (new) honours a byte order mark, else tries UTF-8, the system's code page, 932,
+  936, 950, 949 and 1252, strictly, and takes the first reading whose files are all
+  there. `CueBinImage.Open` now refuses a cue whose data file is missing, by name.
+  Measured with one disc under Japanese, Chinese and accented names: Shift-JIS, GBK
+  and 1252 cues refused before, accepted after; UTF-8 with and without a mark,
+  UTF-16 and ASCII as before. **No recompile.**
 
 ## Package bumps
 

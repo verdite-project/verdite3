@@ -873,6 +873,15 @@ public static class HostWindow
 
         _imgui = new ImGuiController(_gl, _window, input, null, ConfigureImGui);
 
+        // 0117. ImGui puts the IME's composition and candidate windows at the caret
+        // itself, once it knows which window that is; Silk never says. Without it
+        // they open in a corner of the window.
+        if (_window.Native?.Win32 is { } win32)
+        {
+            var viewport = ImGui.GetMainViewport();
+            viewport.PlatformHandleRaw = win32.Hwnd;
+        }
+
         PanelManager.Register(new OutputPanel());
         PanelManager.Register(new VramViewerPanel());
         PanelManager.Register(new TextureInspectorPanel());
@@ -1096,11 +1105,30 @@ public static class HostWindow
         _imguiResized(size);
     }
 
+    // 0117. The rebuilt atlas in a texture of its own: Silk's for the first one has
+    // immutable storage, so it can be neither resized nor filled again.
+    private static unsafe void UploadFonts(GL gl)
+    {
+        var fonts = ImGui.GetIO().Fonts;
+        fonts.GetTexDataAsRGBA32(out byte* pixels, out var width, out var height, out _);
+        gl.GetInteger(GetPName.TextureBinding2D, out var bound);
+        var texture = CreateTexture(gl);
+        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)GLEnum.Linear);
+        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)GLEnum.Linear);
+        gl.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba, (uint)width, (uint)height, 0,
+            PixelFormat.Rgba, PixelType.UnsignedByte, pixels);
+        gl.BindTexture(TextureTarget.Texture2D, (uint)bound);
+        gl.DeleteTexture((uint)fonts.TexID);
+        fonts.SetTexID((IntPtr)texture);
+        fonts.ClearTexData();
+    }
+
     private static void OnRender(double dt)
     {
         var gl = _gl!;
         var update = Profiler.Begin(Profiler.ImGuiUpdate);
         SyncImGuiSize();
+        if (FontSet.Refresh()) UploadFonts(gl);
         _imgui!.Update((float)dt);
         Profiler.End(update);
 

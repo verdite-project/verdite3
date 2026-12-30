@@ -85,6 +85,9 @@ public sealed class ModsPopup : Popup
 
         StatusDot(mod);
         ImGui.SameLine(0f, 6f);
+        FontSet.Need(mod.Info.Name);
+        FontSet.Need(mod.Info.Author);
+        FontSet.Need(mod.Info.Description);
         ImGui.TextUnformatted(string.IsNullOrWhiteSpace(mod.Info.Name) ? mod.Info.Id : mod.Info.Name);
 
         ImGui.SetCursorPosX(textX);

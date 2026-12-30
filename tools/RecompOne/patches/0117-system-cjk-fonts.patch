@@ -1,0 +1,957 @@
+diff --git a/RecompOne.Runtime/Host/Window/Assets/languages.json b/RecompOne.Runtime/Host/Window/Assets/languages.json
+index 0142296..3540a42 100644
+--- a/RecompOne.Runtime/Host/Window/Assets/languages.json
++++ b/RecompOne.Runtime/Host/Window/Assets/languages.json
+@@ -172,79 +172,79 @@
+       "en": "Input",
+       "pt-BR": "Controle",
+       "es-419": "Control",
+-      "ja-jp": "入力"
++      "ja-JP": "入力"
+     },
+     "menu.debug.input.record": {
+       "en": "Record",
+       "pt-BR": "Gravar",
+       "es-419": "Grabar",
+-      "ja-jp": "録画"
++      "ja-JP": "録画"
+     },
+     "menu.debug.input.stop_record": {
+       "en": "Stop Recording",
+       "pt-BR": "Parar Gravação",
+       "es-419": "Detener Grabación",
+-      "ja-jp": "録画を停止"
++      "ja-JP": "録画を停止"
+     },
+     "menu.debug.input.play": {
+       "en": "Play",
+       "pt-BR": "Reproduzir",
+       "es-419": "Reproducir",
+-      "ja-jp": "再生"
++      "ja-JP": "再生"
+     },
+     "menu.debug.input.empty": {
+       "en": "no recordings",
+       "pt-BR": "nenhuma gravação",
+       "es-419": "sin grabaciones",
+-      "ja-jp": "録画なし"
++      "ja-JP": "録画なし"
+     },
+     "menu.debug.input.idle": {
+       "en": "idle",
+       "pt-BR": "parado",
+       "es-419": "inactivo",
+-      "ja-jp": "待機中"
++      "ja-JP": "待機中"
+     },
+     "menu.debug.input.recording": {
+       "en": "recording {0} - {1} frames",
+       "pt-BR": "gravando {0} - {1} frames",
+       "es-419": "grabando {0} - {1} frames",
+-      "ja-jp": "録画中 {0} - {1} フレーム"
++      "ja-JP": "録画中 {0} - {1} フレーム"
+     },
+     "menu.debug.input.playing": {
+       "en": "playing {0} - {1}/{2}",
+       "pt-BR": "reproduzindo {0} - {1}/{2}",
+       "es-419": "reproduciendo {0} - {1}/{2}",
+-      "ja-jp": "再生中 {0} - {1}/{2}"
++      "ja-JP": "再生中 {0} - {1}/{2}"
+     },
+     "panel.input_roll": {
+       "en": "Input Roll",
+       "pt-BR": "Rolo de Input",
+       "es-419": "Rollo de Entrada",
+-      "ja-jp": "入力ロール"
++      "ja-JP": "入力ロール"
+     },
+     "panel.input_roll.stop": {
+       "en": "Stop",
+       "pt-BR": "Parar",
+       "es-419": "Detener",
+-      "ja-jp": "停止"
++      "ja-JP": "停止"
+     },
+     "panel.input_roll.window": {
+       "en": "%d frames",
+       "pt-BR": "%d frames",
+       "es-419": "%d frames",
+-      "ja-jp": "%d フレーム"
++      "ja-JP": "%d フレーム"
+     },
+     "panel.input_roll.follow": {
+       "en": "Follow",
+       "pt-BR": "Seguir",
+       "es-419": "Seguir",
+-      "ja-jp": "追従"
++      "ja-JP": "追従"
+     },
+     "panel.input_roll.pad2": {
+       "en": "Pad 2",
+       "pt-BR": "Pad 2",
+       "es-419": "Pad 2",
+-      "ja-jp": "パッド2"
++      "ja-JP": "パッド2"
+     },
+     "menu.debug.system": {
+       "en": "System",
+@@ -540,7 +540,7 @@
+       "en": "Show FPS",
+       "pt-BR": "Mostrar FPS",
+       "es-419": "Mostrar FPS",
+-      "ja-jp": "FPSを表示"
++      "ja-JP": "FPSを表示"
+     },
+     "theme.blue": {
+       "en": "Blue",
+@@ -880,31 +880,31 @@
+       "en": "Controller type",
+       "pt-BR": "Tipo de controle",
+       "es-419": "Tipo de control",
+-      "ja-jp": "コントローラの種類"
++      "ja-JP": "コントローラの種類"
+     },
+     "settings.input.kind.digital": {
+       "en": "Digital Pad",
+       "pt-BR": "Digital Pad",
+       "es-419": "Digital Pad",
+-      "ja-jp": "デジタルパッド"
++      "ja-JP": "デジタルパッド"
+     },
+     "settings.input.kind.analog": {
+       "en": "DualShock (Analog)",
+       "pt-BR": "DualShock (Analógico)",
+       "es-419": "DualShock (Analógico)",
+-      "ja-jp": "DualShock (アナログ)"
++      "ja-JP": "DualShock (アナログ)"
+     },
+     "settings.input.kind.digital.hint": {
+       "en": "ID 41h, buttons only",
+       "pt-BR": "ID 41h, apenas botões",
+       "es-419": "ID 41h, solo botones",
+-      "ja-jp": "ID 41h、ボタンのみ"
++      "ja-JP": "ID 41h、ボタンのみ"
+     },
+     "settings.input.kind.analog.hint": {
+       "en": "ID 73h, adds both sticks and L3/R3",
+       "pt-BR": "ID 73h, adiciona os dois analógicos e L3/R3",
+       "es-419": "ID 73h, añade ambos sticks y L3/R3",
+-      "ja-jp": "ID 73h、両スティックとL3/R3を追加"
++      "ja-JP": "ID 73h、両スティックとL3/R3を追加"
+     },
+     "settings.input.keyboard": {
+       "en": "Keyboard",
+@@ -1195,15 +1195,15 @@
+       "en": "Failed to open the native picker: {0}",
+       "pt-BR": "Falha ao abrir o seletor nativo: {0}",
+       "es-419": "No se pudo abrir el selector nativo: {0}",
+-      "ja-jp": "ネイティブのファイル選択ダイアログを開けませんでした: {0}",
+-      "cn-zh": "无法打开native picker",
++      "ja-JP": "ネイティブのファイル選択ダイアログを開けませんでした: {0}",
++      "zh-CN": "无法打开系统文件选择窗口：{0}",
+       "fr-FR": "Impossible d'ouvrir le sélecteur natif: {0}"
+     },
+     "settings.input.sticks": {
+       "en": "Analog sticks",
+       "pt-BR": "Analógicos",
+       "es-419": "Sticks analógicos",
+-      "ja-jp": "アナログスティック"
++      "ja-JP": "アナログスティック"
+     }
+   }
+ }
+\ No newline at end of file
+diff --git a/RecompOne.Runtime/Host/Window/FontSet.cs b/RecompOne.Runtime/Host/Window/FontSet.cs
+index 5c8d1f8..e25af55 100644
+--- a/RecompOne.Runtime/Host/Window/FontSet.cs
++++ b/RecompOne.Runtime/Host/Window/FontSet.cs
+@@ -6,27 +6,34 @@ namespace RecompOne.Runtime.Host.Window;
+ 
+ /// <summary>
+ /// The interface's fonts: a scalable sans for the text, Font Awesome merged over
+-/// it for the icons.
++/// it for the icons, and the system's own Japanese and Chinese faces merged under
++/// both (<see cref="SystemFonts"/>).
+ ///
+-/// One deviation from upstream, and it is in the csproj rather than here: **the
+-/// CJK resource is not embedded.** NotoSansCJK-Regular.otf is 16.5 MB, and every
+-/// string in the runtime's three languages (en, pt-BR, es-419) is Latin, so it
+-/// would cost 16 MB in the assembly and in every release artifact to render
+-/// nothing anyone can select. The load below is left exactly as upstream wrote
+-/// it -- LoadResource returns null for a resource that is not embedded, so the
+-/// block is inert -- which keeps this file identical to upstream and so out of
+-/// every future merge. Re-embedding the .otf in the csproj is the whole of
+-/// turning it back on. Cyrillic, Greek and Vietnamese are kept, being Noto
+-/// Sans's own coverage and only atlas space.
++/// 0117. **Upstream's CJK resource is not embedded**: NotoSansCJK-Regular.otf is
++/// 16.5 MB in the assembly and in every release artifact, and every system set to
++/// Japanese or Chinese has a face already. Without one, a language is not offered
++/// and never chosen automatically (<see cref="Draws"/>).
++///
++/// The atlas holds the common characters of the language in use, the names of the
++/// others, and whatever else was asked for with <see cref="Need"/>: a file name can
++/// hold any of the 21,000 kanji and only the few in it are added, by a rebuild
++/// between two frames (<see cref="Refresh"/>). Cyrillic, Greek and Vietnamese are
++/// always in, being Noto Sans's own coverage and only atlas space.
+ /// </summary>
+ public static class FontSet
+ {
+     private const string IconResource = "RecompOne.Runtime.Host.Window.Assets.fa-solid-900.ttf";
+     private const string BaseFontResource = "RecompOne.Runtime.Host.Window.Assets.NotoSans-Regular.ttf";
+-    private const string CjkFontResource = "RecompOne.Runtime.Host.Window.Assets.NotoSansCJK-Regular.otf";
+     private const ushort RangeMin = 0xE005;
+     private const ushort RangeMax = 0xF8FF;
+ 
++    //Noto Sans covers what is below this. Private-use codes are the icons'.
++    private const char CjkMin = '\u2000';
++
++    //A kanji is denser than a Latin letter, so its em is a little larger than the
++    //11.75 pixels Noto Sans has at 16.
++    private const float CjkEm = 14f / 16f;
++
+     public const string Gear = "";
+     public const string Ellipsis = "";
+     public const string Folder = "";
+@@ -43,60 +50,108 @@ public static class FontSet
+     public const string Download = "";
+     public const string Info = ""; //need to pull the rest later?
+ 
+-    private static readonly List<GCHandle> _pinned = [];
+-    private static readonly List<IntPtr> _unmanaged = [];
++    private static readonly List<GCHandle> _ranges = [];
++    private static readonly Dictionary<string, (IntPtr Data, int Length)> _resources = [];
++
++    private static readonly SortedSet<char> _extra = [];
++    private static readonly System.Collections.BitArray _asked = new(0x10000);
++
++    private static float _size;
++    private static string _language = "";
++    private static int _textVersion = -1;
++    private static bool _stale;
++    private static bool _announce = true;
+ 
+     public static bool Loaded { get; private set; }
+ 
+-    public static unsafe void Load(float sizePixels)
++    public static void Load(float sizePixels)
+     {
+-        try
++        _size = sizePixels;
++        _language = Localization.Wanted;
++        foreach (var text in Localization.Texts) Ask(text);
++        foreach (var name in Localization.Names) Ask(name);
++        _stale = false;
++        Build();
++    }
++
++    /// <summary>
++    /// Have these characters in the atlas from the next frame on. For text that is
++    /// not the interface's own: a path, a mod's name. Costs a scan of the string, so
++    /// it can be called every frame beside the widget that draws it.
++    /// </summary>
++    public static void Need(string? text)
++    {
++        if (Loaded && text != null) Ask(text);
++    }
++
++    /// <summary>Whether every character of this text has a glyph.</summary>
++    public static unsafe bool Draws(string text)
++    {
++        foreach (var c in text)
+         {
+-            var io = ImGui.GetIO();
+-
+-            var baseCfg = ImGuiNative.ImFontConfig_ImFontConfig();
+-            baseCfg->SizePixels = sizePixels;
+-            baseCfg->FontDataOwnedByAtlas = 0;
+-
+-            var baseRange = BuildRange(io.Fonts.GetGlyphRangesDefault(), io.Fonts.GetGlyphRangesCyrillic(),
+-                io.Fonts.GetGlyphRangesGreek(), io.Fonts.GetGlyphRangesVietnamese());
+-            var baseData = LoadResource(BaseFontResource);
+-            if (baseData != null)
+-                io.Fonts.AddFontFromMemoryTTF(Pin(baseData), baseData.Length, sizePixels, baseCfg, baseRange);
+-            else
+-                io.Fonts.AddFontDefault(baseCfg);
+-
+-            var iconData = LoadResource(IconResource);
+-            if (iconData != null)
+-            {
+-                var iconCfg = ImGuiNative.ImFontConfig_ImFontConfig();
+-                iconCfg->MergeMode = 1;
+-                iconCfg->PixelSnapH = 1;
+-                iconCfg->FontDataOwnedByAtlas = 0;
+-                iconCfg->GlyphMinAdvanceX = sizePixels;
+-                iconCfg->GlyphOffset = new System.Numerics.Vector2(0f, 1f);
+-
+-                var iconRange = GCHandle.Alloc(new ushort[] { RangeMin, RangeMax, 0 }, GCHandleType.Pinned);
+-                _pinned.Add(iconRange);
+-                io.Fonts.AddFontFromMemoryTTF(Pin(iconData), iconData.Length, sizePixels, iconCfg,
+-                    iconRange.AddrOfPinnedObject());
+-            }
++            if (!IsCjk(c)) continue;
++            if (!Loaded || ImGui.GetIO().Fonts.Fonts[0].FindGlyphNoFallback(c).NativePtr == null) return false;
++        }
+ 
+-            var cjkData = LoadResource(CjkFontResource);
+-            if (cjkData != null)
+-            {
+-                var cjkCfg = ImGuiNative.ImFontConfig_ImFontConfig();
+-                cjkCfg->MergeMode = 1;
+-                cjkCfg->PixelSnapH = 1;
+-                cjkCfg->FontDataOwnedByAtlas = 0;
+-
+-                var cjkRange = BuildRange(io.Fonts.GetGlyphRangesJapanese(),
+-                    io.Fonts.GetGlyphRangesChineseSimplifiedCommon());
+-                io.Fonts.AddFontFromMemoryTTF(Pin(cjkData), cjkData.Length, sizePixels, cjkCfg, cjkRange);
+-            }
++        return true;
++    }
++
++    /// <summary>
++    /// Between two frames: rebuild the atlas if the language changed or a character
++    /// it lacks was asked for. True when it was rebuilt, and its texture is out of date.
++    /// </summary>
++    public static bool Refresh()
++    {
++        if (!Loaded || ImGui.GetIO().Fonts.Locked) return false;
+ 
+-            io.Fonts.Build();
+-            Loaded = true;
++        if (_language != Localization.CurrentCode)
++        {
++            _language = Localization.CurrentCode;
++            _stale = _announce = true;
++        }
++
++        //The common ranges are not all a translation uses, and a port merges its
++        //own strings after the first build.
++        if (_textVersion != Localization.Version)
++        {
++            _textVersion = Localization.Version;
++            foreach (var text in Localization.Texts) Ask(text);
++        }
++
++        if (!_stale) return false;
++        _stale = false;
++        Build();
++        return true;
++    }
++
++    private static bool IsCjk(char c)
++    {
++        return c >= CjkMin && !char.IsSurrogate(c) && c is < '\uE000' or > '\uF8FF';
++    }
++
++    private static void Ask(string text)
++    {
++        foreach (var c in text)
++        {
++            if (!IsCjk(c) || _asked[c]) continue;
++            _asked[c] = true;
++            if (Loaded && Draws(c.ToString())) continue;
++            _extra.Add(c);
++            _stale = true;
++        }
++    }
++
++    private static void Build()
++    {
++        try
++        {
++            var clock = System.Diagnostics.Stopwatch.StartNew();
++            //A system font ImGui cannot read must not take the interface with it.
++            Loaded = Build(true) || Build(false);
++            if (!_announce) return;
++            _announce = false;
++            var atlas = ImGui.GetIO().Fonts;
++            Console.WriteLine($"[fonts] {_language}: {atlas.TexWidth}x{atlas.TexHeight} in {clock.ElapsedMilliseconds} ms");
+         }
+         catch (Exception e)
+         {
+@@ -104,10 +159,89 @@ public static class FontSet
+         }
+     }
+ 
+-    private static byte[]? LoadResource(string name)
++    private static unsafe bool Build(bool cjk)
+     {
+-        var asm = Assembly.GetExecutingAssembly();
+-        using var s = asm.GetManifestResourceStream(name);
++        var atlas = ImGui.GetIO().Fonts;
++        var texture = atlas.TexID; //building forgets it
++        atlas.Clear();
++        foreach (var range in _ranges) range.Free();
++        _ranges.Clear();
++
++        var baseRange = Pin(Ranges(atlas.GetGlyphRangesDefault(), atlas.GetGlyphRangesCyrillic(),
++            atlas.GetGlyphRangesGreek(), atlas.GetGlyphRangesVietnamese()));
++        if (LoadResource(BaseFontResource) is { } baseData)
++            Add(atlas, baseData.Data, baseData.Length, _size, baseRange);
++        else
++            atlas.AddFontDefault();
++
++        if (LoadResource(IconResource) is { } iconData)
++            Add(atlas, iconData.Data, iconData.Length, _size, Pin([RangeMin, RangeMax]), cfg =>
++            {
++                cfg.MergeMode = true;
++                cfg.PixelSnapH = true;
++                cfg.GlyphMinAdvanceX = _size;
++                cfg.GlyphOffset = new System.Numerics.Vector2(0f, 1f);
++            });
++
++        if (cjk) AddCjk(atlas);
++
++        var built = atlas.Build();
++        atlas.SetTexID(texture);
++        if (built) return true;
++        Console.Error.WriteLine($"[fonts] the atlas did not build{(cjk ? " with the system's fonts" : "")}");
++        return false;
++    }
++
++    private static void AddCjk(ImFontAtlasPtr atlas)
++    {
++        var chinese = _language.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
++        var japanese = _language.StartsWith("ja", StringComparison.OrdinalIgnoreCase);
++
++        var wanted = Ranges(chinese ? atlas.GetGlyphRangesChineseSimplifiedCommon() :
++            japanese ? atlas.GetGlyphRangesJapanese() : IntPtr.Zero);
++        foreach (var c in _extra)
++        {
++            wanted.Add(c);
++            wanted.Add(c);
++        }
++
++        if (wanted.Count == 0) return;
++
++        //In a language that is neither, the system's own decides whose forms a file
++        //name is drawn in.
++        var chineseFirst = chinese || (!japanese &&
++            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh");
++        var range = Pin(wanted);
++        foreach (var face in SystemFonts.InOrder(chineseFirst, _extra.Any(c => !Localization.InNames(c))))
++            Add(atlas, face.Data, face.Length, _size * CjkEm * face.PixelsPerEm, range, cfg =>
++            {
++                cfg.MergeMode = true;
++                cfg.PixelSnapH = true;
++                cfg.OversampleH = 1;
++                cfg.FontNo = face.Index;
++            });
++    }
++
++    private static unsafe void Add(ImFontAtlasPtr atlas, IntPtr data, int length, float size, IntPtr range,
++        Action<ImFontConfigPtr>? configure = null)
++    {
++        var cfg = new ImFontConfigPtr(ImGuiNative.ImFontConfig_ImFontConfig());
++        configure?.Invoke(cfg);
++        atlas.AddFontFromMemoryTTF(data, length, size, cfg, range);
++        cfg.Destroy();
++
++        //Added as the atlas's own, or it would copy the whole file, and taken back at
++        //once: the data is a mapping or a resource kept here, and not ImGui's to free.
++        var configs = atlas.NativePtr->ConfigData;
++        ((ImFontConfig*)configs.Data)[configs.Size - 1].FontDataOwnedByAtlas = 0;
++    }
++
++    //Kept for the rebuilds, in memory that does not move.
++    private static (IntPtr Data, int Length)? LoadResource(string name)
++    {
++        if (_resources.TryGetValue(name, out var known)) return known;
++
++        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+         if (s == null)
+         {
+             Console.Error.WriteLine($"[fonts] {name} not found");
+@@ -116,36 +250,31 @@ public static class FontSet
+ 
+         var bytes = new byte[s.Length];
+         s.ReadExactly(bytes);
+-        return bytes;
+-    }
+-
+-    private static IntPtr Pin(byte[] bytes)
+-    {
+-        var ptr = Marshal.AllocHGlobal(bytes.Length);
+-        Marshal.Copy(bytes, 0, ptr, bytes.Length);
+-        _unmanaged.Add(ptr);
+-        return ptr;
++        var data = Marshal.AllocHGlobal(bytes.Length);
++        Marshal.Copy(bytes, 0, data, bytes.Length);
++        return _resources[name] = (data, bytes.Length);
+     }
+ 
+-
+-    private static unsafe IntPtr BuildRange(params IntPtr[] ranges)
++    private static unsafe List<ushort> Ranges(params IntPtr[] ranges)
+     {
+         var merged = new List<ushort>();
+         foreach (var range in ranges)
+         {
+-            var cursor = (ushort*)range;
+-            while (cursor[0] != 0 || cursor[1] != 0)
++            if (range == IntPtr.Zero) continue;
++            for (var cursor = (ushort*)range; cursor[0] != 0; cursor += 2)
+             {
+                 merged.Add(cursor[0]);
+                 merged.Add(cursor[1]);
+-                cursor += 2;
+             }
+         }
+ 
+-        merged.Add(0);
++        return merged;
++    }
+ 
+-        var handle = GCHandle.Alloc(merged.ToArray(), GCHandleType.Pinned);
+-        _pinned.Add(handle);
++    private static IntPtr Pin(List<ushort> ranges)
++    {
++        var handle = GCHandle.Alloc(ranges.Append((ushort)0).ToArray(), GCHandleType.Pinned);
++        _ranges.Add(handle);
+         return handle.AddrOfPinnedObject();
+     }
+ 
+diff --git a/RecompOne.Runtime/Host/Window/HostWindow.cs b/RecompOne.Runtime/Host/Window/HostWindow.cs
+index 70e45c7..e2b8bdc 100644
+--- a/RecompOne.Runtime/Host/Window/HostWindow.cs
++++ b/RecompOne.Runtime/Host/Window/HostWindow.cs
+@@ -873,6 +873,15 @@ public static class HostWindow
+ 
+         _imgui = new ImGuiController(_gl, _window, input, null, ConfigureImGui);
+ 
++        // 0117. ImGui puts the IME's composition and candidate windows at the caret
++        // itself, once it knows which window that is; Silk never says. Without it
++        // they open in a corner of the window.
++        if (_window.Native?.Win32 is { } win32)
++        {
++            var viewport = ImGui.GetMainViewport();
++            viewport.PlatformHandleRaw = win32.Hwnd;
++        }
++
+         PanelManager.Register(new OutputPanel());
+         PanelManager.Register(new VramViewerPanel());
+         PanelManager.Register(new TextureInspectorPanel());
+@@ -1096,11 +1105,30 @@ public static class HostWindow
+         _imguiResized(size);
+     }
+ 
++    // 0117. The rebuilt atlas in a texture of its own: Silk's for the first one has
++    // immutable storage, so it can be neither resized nor filled again.
++    private static unsafe void UploadFonts(GL gl)
++    {
++        var fonts = ImGui.GetIO().Fonts;
++        fonts.GetTexDataAsRGBA32(out byte* pixels, out var width, out var height, out _);
++        gl.GetInteger(GetPName.TextureBinding2D, out var bound);
++        var texture = CreateTexture(gl);
++        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)GLEnum.Linear);
++        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)GLEnum.Linear);
++        gl.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba, (uint)width, (uint)height, 0,
++            PixelFormat.Rgba, PixelType.UnsignedByte, pixels);
++        gl.BindTexture(TextureTarget.Texture2D, (uint)bound);
++        gl.DeleteTexture((uint)fonts.TexID);
++        fonts.SetTexID((IntPtr)texture);
++        fonts.ClearTexData();
++    }
++
+     private static void OnRender(double dt)
+     {
+         var gl = _gl!;
+         var update = Profiler.Begin(Profiler.ImGuiUpdate);
+         SyncImGuiSize();
++        if (FontSet.Refresh()) UploadFonts(gl);
+         _imgui!.Update((float)dt);
+         Profiler.End(update);
+ 
+diff --git a/RecompOne.Runtime/Host/Window/Localization.cs b/RecompOne.Runtime/Host/Window/Localization.cs
+index 9d107aa..e90177d 100644
+--- a/RecompOne.Runtime/Host/Window/Localization.cs
++++ b/RecompOne.Runtime/Host/Window/Localization.cs
+@@ -27,12 +27,44 @@ public static class Localization
+ 
+     public static string CurrentCode { get; private set; } = FallbackCode;
+ 
++    /// <summary>0117. Goes up when the strings in use change, for the fonts to follow.</summary>
++    internal static int Version { get; private set; }
++
++    /// <summary>The strings in use, or before any language is set those that will be.</summary>
++    internal static IEnumerable<string> Texts =>
++        (_active.Count > 0 ? _active : _tables.GetValueOrDefault(Wanted) ?? []).Values;
++
++    internal static IEnumerable<string> Names
++    {
++        get
++        {
++            EnsureBase();
++            return _names.Values;
++        }
++    }
++
++    internal static bool InNames(char c) => _names.Values.Any(name => name.Contains(c));
++
++    /// <summary>
++    /// The language the settings and the system ask for, before it is known whether
++    /// the fonts can draw it: what <see cref="FontSet.Load"/> builds its atlas for.
++    /// </summary>
++    internal static string Wanted
++    {
++        get
++        {
++            EnsureBase();
++            return Pick(Config.ConfigManager.View.Language, _codes);
++        }
++    }
++
++    /// <summary>The languages that can be chosen: those whose name the fonts can draw.</summary>
+     public static IReadOnlyList<Language> Languages
+     {
+         get
+         {
+             var list = new List<Language>(_codes.Count);
+-            foreach (var code in _codes)
++            foreach (var code in Drawable())
+                 list.Add(new Language(code, _names.TryGetValue(code, out var name) ? name : code));
+             return list;
+         }
+@@ -98,7 +130,9 @@ public static class Localization
+ 
+     public static void SetLanguage(string? code)
+     {
+-        var resolved = Resolve(code) ?? Resolve(CultureInfo.CurrentUICulture.Name) ?? FallbackCode;
++        var resolved = Pick(code, Drawable());
++        if (Pick(code, _codes) is var wanted && wanted != resolved)
++            Console.Error.WriteLine($"[Localization] no font on this system draws {wanted}, using {resolved}");
+         if (resolved == CurrentCode && _active.Count > 0) return;
+ 
+         CurrentCode = resolved;
+@@ -162,17 +196,28 @@ public static class Localization
+         _active = _tables.TryGetValue(CurrentCode, out var active) ? active : [];
+         _fallback = _tables.TryGetValue(FallbackCode, out var fallback) ? fallback : [];
+         _warned.Clear();
++        Version++;
++    }
++
++    private static List<string> Drawable()
++    {
++        return _codes.FindAll(code => !_names.TryGetValue(code, out var name) || FontSet.Draws(name));
++    }
++
++    private static string Pick(string? code, List<string> codes)
++    {
++        return Resolve(code, codes) ?? Resolve(CultureInfo.CurrentUICulture.Name, codes) ?? FallbackCode;
+     }
+ 
+-    private static string? Resolve(string? code)
++    private static string? Resolve(string? code, List<string> codes)
+     {
+         if (string.IsNullOrWhiteSpace(code)) return null;
+-        foreach (var known in _codes)
++        foreach (var known in codes)
+             if (string.Equals(known, code, StringComparison.OrdinalIgnoreCase))
+                 return known;
+ 
+         var prefix = code.Split('-')[0];
+-        foreach (var known in _codes)
++        foreach (var known in codes)
+             if (string.Equals(known.Split('-')[0], prefix, StringComparison.OrdinalIgnoreCase))
+                 return known;
+ 
+diff --git a/RecompOne.Runtime/Host/Window/Popups/CrashPopup.cs b/RecompOne.Runtime/Host/Window/Popups/CrashPopup.cs
+index 39bac94..0acd31a 100644
+--- a/RecompOne.Runtime/Host/Window/Popups/CrashPopup.cs
++++ b/RecompOne.Runtime/Host/Window/Popups/CrashPopup.cs
+@@ -34,6 +34,7 @@ public sealed class CrashPopup : Popup
+         {
+             UiText.CenteredWrapped(Localization.T("crash.saved"));
+             ImGui.Spacing();
++            FontSet.Need(_report);
+             ImGui.TextWrapped(_report);
+         }
+         else
+diff --git a/RecompOne.Runtime/Host/Window/Popups/DiscPickerPopup.cs b/RecompOne.Runtime/Host/Window/Popups/DiscPickerPopup.cs
+index c8f0600..2a945a0 100644
+--- a/RecompOne.Runtime/Host/Window/Popups/DiscPickerPopup.cs
++++ b/RecompOne.Runtime/Host/Window/Popups/DiscPickerPopup.cs
+@@ -28,12 +28,14 @@ public sealed class DiscPickerPopup : Popup
+         var spacing = ImGui.GetStyle().ItemSpacing.X;
+         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - browse - spacing);
+         ImGui.InputText("##disc-path", ref _path, 1024);
++        FontSet.Need(_path);
+         ImGui.SameLine();
+         if (ImGui.Button(Localization.T("common.browse"), new Vector2(browse, 0f))) Browse();
+ 
+         if (_error.Length > 0)
+         {
+             ImGui.Spacing();
++            FontSet.Need(_error);
+             ImGuiEx.TextWrappedColored(new Vector4(1f, 0.38f, 0.38f, 1f), _error);
+         }
+ 
+diff --git a/RecompOne.Runtime/Host/Window/Popups/ModsPopup.cs b/RecompOne.Runtime/Host/Window/Popups/ModsPopup.cs
+index 08d2398..7a62f3c 100644
+--- a/RecompOne.Runtime/Host/Window/Popups/ModsPopup.cs
++++ b/RecompOne.Runtime/Host/Window/Popups/ModsPopup.cs
+@@ -85,6 +85,9 @@ public sealed class ModsPopup : Popup
+ 
+         StatusDot(mod);
+         ImGui.SameLine(0f, 6f);
++        FontSet.Need(mod.Info.Name);
++        FontSet.Need(mod.Info.Author);
++        FontSet.Need(mod.Info.Description);
+         ImGui.TextUnformatted(string.IsNullOrWhiteSpace(mod.Info.Name) ? mod.Info.Id : mod.Info.Name);
+ 
+         ImGui.SetCursorPosX(textX);
+diff --git a/RecompOne.Runtime/Host/Window/Settings/Sections/PathsSettingsSection.cs b/RecompOne.Runtime/Host/Window/Settings/Sections/PathsSettingsSection.cs
+index 77c2dd1..186b493 100644
+--- a/RecompOne.Runtime/Host/Window/Settings/Sections/PathsSettingsSection.cs
++++ b/RecompOne.Runtime/Host/Window/Settings/Sections/PathsSettingsSection.cs
+@@ -36,7 +36,10 @@ internal sealed class PathsSettingsSection : ISettingsSection
+         }
+ 
+         if (_discError.Length > 0)
++        {
++            FontSet.Need(_discError);
+             ImGuiEx.TextWrappedColored(new Vector4(1f, 0.38f, 0.38f, 1f), _discError);
++        }
+ 
+         ImGui.Spacing();
+         ImGui.SeparatorText(Localization.T("settings.paths.memory_cards"));
+@@ -83,6 +86,8 @@ internal sealed class PathsSettingsSection : ISettingsSection
+             changed = true;
+         }
+ 
++        FontSet.Need(buffer);
++
+         ImGui.SameLine();
+         if (ImGui.Button($"{Localization.T("common.browse")}{id}", new Vector2(browse, 0f)))
+         {
+diff --git a/RecompOne.Runtime/Host/Window/SystemFonts.cs b/RecompOne.Runtime/Host/Window/SystemFonts.cs
+new file mode 100644
+index 0000000..90225ac
+--- /dev/null
++++ b/RecompOne.Runtime/Host/Window/SystemFonts.cs
+@@ -0,0 +1,169 @@
++using System.Buffers.Binary;
++using System.IO.MemoryMappedFiles;
++
++namespace RecompOne.Runtime.Host.Window;
++
++/// <summary>
++/// 0117. The CJK faces the system already has, which is where the interface takes
++/// Japanese and Chinese from: a face of its own would be 16.5 MB in every release,
++/// and the ones Windows ships may not be redistributed. The first file present is
++/// taken for each script. A file is mapped, not read, so only the pages of the
++/// glyphs actually drawn are ever touched, and it stays mapped: ImGui keeps
++/// pointers into it.
++/// </summary>
++internal static unsafe class SystemFonts
++{
++    /// <summary>A mapped font file. <see cref="PixelsPerEm"/> is how tall ImGui must be
++    /// asked to draw the face for its em to be one pixel.</summary>
++    internal sealed record Face(string Path, int Index, IntPtr Data, int Length, float PixelsPerEm);
++
++    private readonly record struct Candidate(string File, int Index);
++
++    //Yu Gothic is on every Windows 10 and 11, whatever its language; Meiryo comes
++    //with the Japanese one and older versions. In a Noto CJK collection face 0 is
++    //Japanese, 1 Korean, 2 Simplified and 3 Traditional Chinese.
++    private static readonly Candidate[] Japanese =
++    [
++        new("YuGothM.ttc", 0), new("YuGothR.ttc", 0), new("meiryo.ttc", 0), new("msgothic.ttc", 0),
++        new("NotoSansCJK-Regular.ttc", 0), new("NotoSansCJKjp-Regular.otf", 0), new("NotoSansJP-Regular.otf", 0),
++        new("ipagp.ttf", 0), new("ipag.ttf", 0), new("TakaoPGothic.ttf", 0), new("VL-Gothic-Regular.ttf", 0)
++    ];
++
++    private static readonly Candidate[] Simplified =
++    [
++        new("msyh.ttc", 0), new("msyh.ttf", 0), new("simsun.ttc", 0), new("simhei.ttf", 0),
++        new("NotoSansCJK-Regular.ttc", 2), new("NotoSansCJKsc-Regular.otf", 0), new("NotoSansSC-Regular.otf", 0),
++        new("wqy-microhei.ttc", 0), new("wqy-zenhei.ttc", 0), new("DroidSansFallbackFull.ttf", 0)
++    ];
++
++    private static readonly Candidate[] Traditional =
++    [
++        new("msjh.ttc", 0), new("msjh.ttf", 0), new("mingliu.ttc", 0), new("NotoSansCJK-Regular.ttc", 3)
++    ];
++
++    private static readonly Candidate[] Korean =
++    [
++        new("malgun.ttf", 0), new("NotoSansCJK-Regular.ttc", 1), new("NanumGothic.ttf", 0)
++    ];
++
++    private static readonly Dictionary<Candidate[], Face?> _faces = [];
++    private static readonly Dictionary<string, (IntPtr Data, int Length)> _mapped = [];
++    private static readonly List<MemoryMappedViewAccessor> _views = []; //held, so that nothing unmaps them
++    private static Dictionary<string, string>? _installed;
++
++    /// <summary>
++    /// The faces in the order glyphs are looked for. One code point is drawn
++    /// differently in Japan and in China (han unification), so the language's own
++    /// face comes first and the other fills in what it lacks. The last two are only
++    /// for text the interface did not write: a file name.
++    /// </summary>
++    public static IEnumerable<Face> InOrder(bool chineseFirst, bool everyScript)
++    {
++        Candidate[][] scripts = chineseFirst
++            ? [Simplified, Japanese, Traditional, Korean]
++            : [Japanese, Simplified, Traditional, Korean];
++        foreach (var script in everyScript ? scripts : scripts[..2])
++            if (Find(script) is { } face)
++                yield return face;
++    }
++
++    private static Face? Find(Candidate[] script)
++    {
++        if (_faces.TryGetValue(script, out var known)) return known;
++
++        Face? found = null;
++        foreach (var candidate in script)
++        {
++            if (Locate(candidate.File) is not { } path) continue;
++            try
++            {
++                found = Open(path, candidate.Index);
++            }
++            catch (Exception e)
++            {
++                Console.Error.WriteLine($"[fonts] {path} not used: {e.Message}");
++            }
++
++            if (found != null) break;
++        }
++
++        return _faces[script] = found;
++    }
++
++    private static string? Locate(string file)
++    {
++        if (OperatingSystem.IsWindows())
++        {
++            var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), file);
++            return File.Exists(path) ? path : null;
++        }
++
++        return (_installed ??= Installed()).GetValueOrDefault(file);
++    }
++
++    //Every distribution has its own folders under these, so they are listed once.
++    private static Dictionary<string, string> Installed()
++    {
++        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
++        string[] roots =
++        [
++            "/usr/share/fonts", "/usr/local/share/fonts", Path.Combine(home, ".local/share/fonts"),
++            Path.Combine(home, ".fonts")
++        ];
++        var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true };
++        var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
++        foreach (var root in roots)
++            if (Directory.Exists(root))
++                foreach (var path in Directory.EnumerateFiles(root, "*", options))
++                    files.TryAdd(Path.GetFileName(path), path);
++        return files;
++    }
++
++    private static Face Open(string path, int index)
++    {
++        var (data, length) = Map(path);
++        var font = new ReadOnlySpan<byte>((void*)data, length);
++
++        uint U32(ReadOnlySpan<byte> at, int offset) => BinaryPrimitives.ReadUInt32BigEndian(at[offset..]);
++
++        var start = 0;
++        if (U32(font, 0) == 0x74746366) //"ttcf", a collection
++        {
++            if (index >= U32(font, 8)) throw new InvalidDataException($"no face {index}");
++            start = (int)U32(font, 12 + index * 4);
++        }
++
++        int head = 0, hhea = 0;
++        var tables = BinaryPrimitives.ReadUInt16BigEndian(font[(start + 4)..]);
++        for (var i = 0; i < tables; i++)
++        {
++            var entry = start + 12 + i * 16;
++            var tag = U32(font, entry);
++            if (tag == 0x68656164) head = (int)U32(font, entry + 8);
++            else if (tag == 0x68686561) hhea = (int)U32(font, entry + 8);
++        }
++
++        if (head == 0 || hhea == 0) throw new InvalidDataException("no head or hhea table");
++
++        //ImGui scales a face so that ascent to descent is the size asked for, and
++        //the CJK faces differ there by half (Meiryo's is 1.5 em, MS Gothic's 1).
++        var em = BinaryPrimitives.ReadUInt16BigEndian(font[(head + 18)..]);
++        var ascent = BinaryPrimitives.ReadInt16BigEndian(font[(hhea + 4)..]);
++        var descent = BinaryPrimitives.ReadInt16BigEndian(font[(hhea + 6)..]);
++        if (em == 0 || ascent <= descent) throw new InvalidDataException("no usable metrics");
++        return new Face(path, index, data, length, (ascent - descent) / (float)em);
++    }
++
++    private static (IntPtr Data, int Length) Map(string path)
++    {
++        if (_mapped.TryGetValue(path, out var known)) return known;
++
++        var length = checked((int)new FileInfo(path).Length);
++        using var file = MemoryMappedFile.CreateFromFile(path, FileMode.Open, null, 0, MemoryMappedFileAccess.Read);
++        var view = file.CreateViewAccessor(0, length, MemoryMappedFileAccess.Read);
++        _views.Add(view);
++        byte* data = null;
++        view.SafeMemoryMappedViewHandle.AcquirePointer(ref data);
++        return _mapped[path] = ((IntPtr)(data + view.PointerOffset), length);
++    }
++}
+diff --git a/RecompOne.Runtime/Host/Window/UiText.cs b/RecompOne.Runtime/Host/Window/UiText.cs
+index 5beca50..919cd17 100644
+--- a/RecompOne.Runtime/Host/Window/UiText.cs
++++ b/RecompOne.Runtime/Host/Window/UiText.cs
+@@ -5,6 +5,9 @@ namespace RecompOne.Runtime.Host.Window;
+ 
+ internal static class UiText
+ {
++    //Closing marks do not start a line; they hang over the end of the one before.
++    private const string NeverFirst = "、。，．：；！？）」』】";
++
+     public static void CenteredWrapped(string text)
+     {
+         var avail = ImGui.GetContentRegionAvail().X;
+@@ -19,6 +22,26 @@ internal static class UiText
+             var line = new StringBuilder();
+             foreach (var word in para.Split(' '))
+             {
++                //Japanese and Chinese have no spaces: a sentence is one "word", and is
++                //broken between any two characters instead.
++                if (ImGui.CalcTextSize(word).X > avail)
++                {
++                    if (line.Length > 0) line.Append(' ');
++                    foreach (var c in word)
++                    {
++                        if (line.Length > 0 && !NeverFirst.Contains(c) && !char.IsLowSurrogate(c) &&
++                            ImGui.CalcTextSize(line.ToString() + c).X > avail)
++                        {
++                            DrawLine(line.ToString(), avail);
++                            line.Clear();
++                        }
++
++                        line.Append(c);
++                    }
++
++                    continue;
++                }
++
+                 var test = line.Length == 0 ? word : line + " " + word;
+                 if (line.Length > 0 && ImGui.CalcTextSize(test).X > avail)
+                 {
+diff --git a/RecompOne.Runtime/RecompOne.Runtime.csproj b/RecompOne.Runtime/RecompOne.Runtime.csproj
+index 68e0aef..19b56cc 100644
+--- a/RecompOne.Runtime/RecompOne.Runtime.csproj
++++ b/RecompOne.Runtime/RecompOne.Runtime.csproj
+@@ -19,8 +19,9 @@
+         <EmbeddedResource Include="Host\Window\Assets\fa-solid-900.ttf"/>
+         <EmbeddedResource Include="Host\Window\Assets\NotoSans-Regular.ttf"/>
+         <!-- Upstream also embeds NotoSansCJK-Regular.otf. Deliberately not
+-             carried: a second 16.5 MB resource in every release artifact, to
+-             render strings none of the runtime's three languages contain. -->
++             carried, being a second 16.5 MB resource in every release artifact:
++             Japanese and Chinese are drawn with the system's own fonts
++             (Host/Window/SystemFonts.cs, 0117). -->
+         <EmbeddedResource Include="Host\Window\Assets\languages.json"/>
+     </ItemGroup>
+ 
