@@ -90,6 +90,12 @@ public sealed class GameplaySection : ISettingsSection
         // The save states' slots and the earlier saves (docs/SAVE_STATES.md).
         SaveStatesPage.Draw();
 
+        // A map in a corner of the picture (docs/MINIMAP.md).
+        PortSettings.Draw(PortSettings.MinimapCorner);
+        ImGui.Indent();
+        PortSettings.Draw(PortSettings.MinimapWhole);
+        ImGui.Unindent();
+
         // Verdite2's GearCompare: every stat an equip or a purchase would change.
         PortSettings.Draw(PortSettings.GearCompareOn);
 

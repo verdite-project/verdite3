@@ -45,7 +45,7 @@ store that touches the dictionary only on the host thread.
 | file | what |
 |---|---|
 | `tools/verdite-core/src/Settings/PortSetting.cs` | one setting: key, variables, both labels, page, the steps Left/Right moves through and their text, default, live getter and setter, how the key is stored (`Int`/`Float`, the text `SetInt`/`SetFloat` write), how the Settings window draws it, usable-when |
-| `patches/PortSettings.cs` | the list (42 settings), the game page's sixteen rows on four pages (DISPLAY, GRAPHICS, WORLD, GAMEPLAY), seven of them combined rows, checked at start-up, the boot check, and the Settings window's row drawer |
+| `patches/PortSettings.cs` | the list (44 settings), the game page's sixteen rows on four pages (DISPLAY, GRAPHICS, WORLD, GAMEPLAY), seven of them combined rows, checked at start-up, the boot check, and the Settings window's row drawer |
 | `tools/verdite-core/src/Settings/WindowMode.cs` | windowed, fullscreen or borderless for the page: the runtime's two keys, applied on the host thread |
 | `tools/verdite-core/src/Settings/SettingsStore.cs` | the one writer: `Write` (the Settings window), `Submit` (any thread; queued off the host), a pump that writes the queue on the host's next frame |
 | `tools/verdite-core/src/Settings/SettingsSession.cs` | the page without its drawing: open, step, reset, save, discard |
@@ -156,6 +156,7 @@ grouped by subject, a page short of six rows being fine, on the user's word,
 | | WATER | ORIGINAL, ENHANCED, FULL | `kf3.murk`, `kf3.waves`, `kf3.planar`: ENHANCED the swell, FULL the reflections too; murk off in all three until it is good enough to ship (the user, 2026-10-08) |
 | GAMEPLAY | LANGUAGE | ENGLISH, JAPANESE, RESTART | `verdite.language` (`ja`, or no key for English): the Japanese text, videos and pad buttons from the player's own Japanese disc, at the next start (`docs/JAPANESE.md`, `docs/INPUT.md`); locked by `KF3_LANGUAGE` |
 | | RELOAD ON DEATH | ON, OFF | |
+| | MINIMAP | OFF, TOP LEFT … BOTTOM RIGHT | `kf3.minimap` (`docs/MINIMAP.md`); the whole area or the rooms entered stays in the Settings window |
 | | COMPARE GEAR | ON, OFF | `kf3.gearcompare.enabled` |
 | | ENEMY TURN | ORIGINAL, X1.25 … X8 | `kf3.enemyturn` (GAME_INTERNALS, "Enemies turn faster"); tracking while standing stays in the Settings window |
 | CONTROLS | CONTROLS | 2D, 2D ACCEL, 3D | `kf3.controls` and `kf3.analog.accel`: setup's turning page as a row; 3D clears the acceleration, as setup's tank option does (`docs/INPUT.md`, "2D and 3D controls") |

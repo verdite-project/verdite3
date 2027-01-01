@@ -45,6 +45,7 @@ before starting anything, then the one or two documents the task touches:
 | `docs/SETTINGS.md` | port settings: the shared list, the store, the in-game menu page |
 | `docs/JAPANESE.md` | the Japanese text and videos over the US disc (`KF3_LANGUAGE=ja`): what stays US, the archive and area layout, the conversation opcodes |
 | `docs/SAVE_STATES.md` | save states: the four rules, what a new static field must do, the audit and the exactness check |
+| `docs/MINIMAP.md` | the minimap: walls from the collision shapes, the game's own record of explored rooms |
 | `docs/MODS.md` | the runtime-loaded mods: the debug tools |
 | `docs/PACKAGING.md` | the shipped launcher, the release, the window icon off the disc |
 | `docs/ENV_VARS.md` | every `KF3_*` switch, in one list |

@@ -857,6 +857,9 @@ frames), then `func_80027A70` and `func_80027A40`, which waits for the release.
 
 **Select** is not a map here: its handler `func_80019F58(3)` is an empty stub.
 
+**What the map shows** is the record of rooms entered, `0x801B56CC`, and the tile and room
+tables behind it are in [MINIMAP.md](MINIMAP.md).
+
 **The port's map key** (`patches/MapKey.cs`, `KF3_MAPKEY`): M, or the touchpad
 (SDL button 20) of a DualShock 4 or DualSense. It is taken from a post-hook on
 stage 4 on a world tick, and acts only when a character is present (max HP

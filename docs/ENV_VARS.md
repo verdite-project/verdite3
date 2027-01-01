@@ -33,6 +33,9 @@ kept.
 | `KF3_ENEMYTURN_TRACK` | `0`: an engaged creature standing still is not turned at the player each tick; inert at x1. Gameplay ▸ Track you while standing, kept as `kf3.enemyturn.track` | on |
 | `KF3_ENEMYTURN_ALL` | `1`: scale every creature turn, wandering too; a comparison only | off |
 | `KF3_ENEMYTURN_PROBE` | `1`: every 5 s, a census of `func_8004E928`'s callers; `2`: also a line a tick for each awake creature within 12000 (action, rule, HP, facing off the player, turned / tracked / standing) | off |
+| `KF3_MINIMAP` | `0` to `4`: the minimap off, or top left, top right, bottom left, bottom right. Settings ▸ Gameplay, kept as `kf3.minimap`; the variable wins (`docs/MINIMAP.md`) | off |
+| `KF3_MINIMAP_WHOLE` | `1`: the whole area, not only the rooms entered. Kept as `kf3.minimap.whole` | off |
+| `KF3_MINIMAP_PROBE` | `1`: a line a second: tiles, walls and save points shown, and what was drawn under the player on each frame; `2`: the plan too, in text | off |
 | `KF3_MAPKEY` | `0`: M and the pad's touchpad do nothing. On, they open the map of the area the player is in when its item is held (PIXY'S MAP, else MAP OF VERDITE in areas 0..11); `docs/GAME_INTERNALS.md`, "The maps" | on |
 | `KF3_MAPKEY_TEST` | `seconds`: open the map that long into the first area, as a press would; a test, not for play | none |
 | `KF3_FPS` | frame pacing: the picture's rate, or `off` for uncapped; unset is the kept rate (`kf3.fps`), else 144. Pacing is turned off only in Settings ▸ Testing (kept as `kf3.pacing=0`) | 144 (2026-10-06) |

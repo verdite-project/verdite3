@@ -168,6 +168,12 @@ Kf3.EnemyTurn.Install();
 Kf3.MapKey.Configure(Environment.GetEnvironmentVariable("KF3_MAPKEY"),
                      Environment.GetEnvironmentVariable("KF3_MAPKEY_TEST"));
 Kf3.MapKey.Install();
+
+// The map in a corner of the picture, off until chosen (docs/MINIMAP.md).
+Kf3.Minimap.Configure(Environment.GetEnvironmentVariable("KF3_MINIMAP"),
+                      Environment.GetEnvironmentVariable("KF3_MINIMAP_WHOLE"),
+                      Environment.GetEnvironmentVariable("KF3_MINIMAP_PROBE"));
+Kf3.Minimap.Install();
 Kf3.StageProbe.Install();
 Kf3.GeometryProbe.Install();
 Kf3.SceneCensus.Install();
