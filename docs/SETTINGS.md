@@ -161,7 +161,7 @@ grouped by subject, a page short of six rows being fine, on the user's word,
 | | COMPARE GEAR | ON, OFF | `kf3.gearcompare.enabled` |
 | | ENEMY TURN | ORIGINAL, X1.25 … X8 | `kf3.enemyturn` (GAME_INTERNALS, "Enemies turn faster"); tracking while standing stays in the Settings window |
 | CONTROLS | CONTROLS | 2D, 2D ACCEL, 3D | `kf3.controls` and `kf3.analog.accel`: setup's turning page as a row; 3D clears the acceleration, as setup's tank option does (`docs/INPUT.md`, "2D and 3D controls") |
-| | INVERTED CAMERA | OFF, ON | `kf3.analog.invertpitch`: the right stick's up and down reversed, as a flight stick, dimmed in 3D (`docs/INPUT.md`, "Inverted camera") |
+| | INVERT LOOK Y | OFF, STICK, MOUSE, BOTH | `kf3.analog.invertpitch` and `kf3.mouse.inverty`: looking up and down reversed, as a flight stick (`docs/INPUT.md`, "Inverted camera") |
 | | STICK SENS | X0.5 … X3 | `kf3.analog.turn` and `kf3.analog.pitch` together; X1 is the D-pad's rate; a pair set apart in the Settings window shows CUSTOM |
 | | MOUSE SENS | X0.25 … X5 | `kf3.mouse.turn` and `kf3.mouse.look` together, dimmed while mouse look is off |
 | | GYRO | ON, OFF | `kf3.itemturn.gyro` and `kf3.gyroaim.on`: the pad's gyroscope turns a picked-up item and aims a drawn bow (`docs/INPUT.md`) |

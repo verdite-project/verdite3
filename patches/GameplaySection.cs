@@ -72,9 +72,10 @@ public sealed class GameplaySection : ISettingsSection
         // 2D or 3D controls (Analog.Tank): twin sticks, or one stick that turns.
         PortSettings.Draw(PortSettings.Controls);
 
-        // The right stick's up and down reversed (Analog.InvertPitch), dimmed in 3D,
-        // where the right stick does not look.
+        // Up and down reversed: the right stick's (Analog.InvertPitch), dimmed in 3D,
+        // where it does not look, and the mouse's, dimmed while mouse look is off.
         PortSettings.Draw(PortSettings.InvertedCamera);
+        PortSettings.Draw(PortSettings.InvertedMouse);
 
         // Dimmed rather than hidden while mouse look is off, as Verdite2's
         // AutoReloadPage dims its slot.
