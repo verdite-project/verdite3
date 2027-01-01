@@ -38,7 +38,7 @@ was taken for the game's defaults. The face presets only ever swap the pairs
 | `0x8008187A` | 9 | look one way | L2 `0x0001` | L2 |
 | `0x8008187C` | 10 | strafe right | R1 `0x0008` | R1 |
 | `0x8008187E` | 11 | look the other way | R2 `0x0002` | R2 |
-| `0x80081880` | 12 | the map, **inferred** | Select `0x0100` | Select |
+| `0x80081880` | 12 | cast or use the Select slot (`func_8002FE1C`) | Select `0x0100` | Select |
 | `0x80081882` | 13 | the card / options menu | Start `0x0800` | Start |
 
 **Settled in play, not by reading** (2026-10-03, slot 1, preset 3, the `press`
@@ -60,8 +60,9 @@ It is Verdite2's: Space attack, Q magic, F examine, Tab the menu. Versions 1 and
 magic too; both are migrated once. A player who picks
 another preset in the game's own screen moves the pad's verbs and not the keys'.
 
-Select is **inferred** to be the map screen — its handler `func_80019F58(3)` is
-an empty stub in this build and the body begins at `func_80019F60`. The maps are
+Select casts or uses what the equipment menu's last row holds, in the player's tick
+(`func_8002FE1C`; see `docs/QUICK_SLOTS.md`). It is not the map: `func_80019F58(3)` is an
+empty stub in this build and the body begins at `func_80019F60`. The maps are
 opened from USE ITEM instead, and the port's M / touchpad key opens them: see "The
 maps" in `docs/GAME_INTERNALS.md`.
 

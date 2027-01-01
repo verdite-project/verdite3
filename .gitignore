@@ -59,4 +59,5 @@ crashes/
 
 # Save states, and the runs scripts/state_check.py makes.
 statecheck/
+quickslots_slot*.txt
 /states/

@@ -44,4 +44,5 @@ code fdat74
 code fdat77
 code fdat80
 code fdat83
+block quickslots 1
 block waves 1
