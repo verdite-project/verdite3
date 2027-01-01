@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using RecompOne.Runtime;
 using RecompOne.Runtime.Memory;
 
@@ -8,7 +9,7 @@ public static partial class MoPose
     /// <summary>The last deferred call's pose, not yet in RAM. It stays pending past a
     /// submit that does not consume it, so it is not a submit's pose unless
     /// <see cref="PendingAt"/> says so.</summary>
-    public static bool Pending { get; private set; }
+    [field: Remembered] public static bool Pending { get; private set; }
 
     /// <summary>
     /// Whether a submit whose vertex base is <paramref name="verts"/> is drawn from the
@@ -26,7 +27,7 @@ public static partial class MoPose
         Stale++;
         return false;
     }
-    static uint _key, _stream, _weight, _count;
+    [Remembered] static uint _key, _stream, _weight, _count;
     /// <summary>Stale: submits that found a pose pending at a base other than the posed
     /// buffer, each offered that pose before the fix.</summary>
     public static long Deferred, Materialized, PoseBuilds, PoseHits, PoseRefused, Stale;

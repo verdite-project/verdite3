@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Diagnostics;
 using System.Reflection;
 using RecompOne.Runtime.Context;
@@ -56,11 +57,11 @@ public static class VBlankPacing
     static bool _probe;
 
     static bool _inGame;
-    static bool _inStage15;
-    static int _depth;
+    [Remembered] static bool _inStage15;
+    [Remembered] static int _depth;
 
     /// <summary>When the next held call may return, in ms. Negative seeds the grid.</summary>
-    static double _due = -1.0;
+    [Remembered] static double _due = -1.0;
 
     // What the vblank hook did, for the probe window.
     static double _windowStart;

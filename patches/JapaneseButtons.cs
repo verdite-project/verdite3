@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Events;
@@ -59,6 +60,7 @@ public static class JapaneseButtons
     public static void Install()
     {
         Event.AddListener(_keepDeviceVerbs);
+        GuestEdits.Register(Withdraw, m => { if (Enabled) WriteWords(m); });
         HookAttach.OnOverlayLoad("japanese buttons", Attach, "The game keeps the save's confirm and examine buttons.");
     }
 
@@ -96,8 +98,35 @@ public static class JapaneseButtons
         if (Enabled) WriteWords(m);
     }
 
+    // The game's own words under ours, so that a save state is made without the swap:
+    // one made in Japanese and loaded in English has the save's buttons.
+    [Remembered] static bool _written;
+    [Remembered] static uint _confirm, _cancel, _confirmIcon, _cancelIcon;
+    [Remembered] static ushort _examine, _menu;
+
+    static void Withdraw(IMemory m)
+    {
+        if (!_written || m.ReadU32(ConfirmMask) != PadCircle) return;
+        m.WriteU32(ConfirmMask, _confirm);
+        m.WriteU32(CancelMask, _cancel);
+        m.WriteU32(ConfirmIcon, _confirmIcon);
+        m.WriteU32(CancelIcon, _cancelIcon);
+        m.WriteU16(ExamineActionMask, _examine);
+        m.WriteU16(MenuActionMask, _menu);
+    }
+
+    static bool Ours(IMemory m) =>
+        m.ReadU32(ConfirmMask) == PadCircle && m.ReadU32(CancelMask) == PadCross &&
+        m.ReadU32(ConfirmIcon) == IconCircle && m.ReadU32(CancelIcon) == IconCross &&
+        m.ReadU16(ExamineActionMask) == PadCircle && m.ReadU16(MenuActionMask) == PadCross;
+
     static void WriteWords(IMemory m)
     {
+        if (Ours(m)) return;
+        _written = true;
+        (_confirm, _cancel) = (m.ReadU32(ConfirmMask), m.ReadU32(CancelMask));
+        (_confirmIcon, _cancelIcon) = (m.ReadU32(ConfirmIcon), m.ReadU32(CancelIcon));
+        (_examine, _menu) = (m.ReadU16(ExamineActionMask), m.ReadU16(MenuActionMask));
         m.WriteU32(ConfirmMask, PadCircle);
         m.WriteU32(CancelMask, PadCross);
         m.WriteU32(ConfirmIcon, IconCircle);

@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Globalization;
 using RecompOne.Runtime;
 using RecompOne.Runtime.Events;
@@ -46,6 +47,24 @@ public static class Waves
         WaterWaves.Scale = DefaultRippleSize;
         WaterWaves.Shade = DefaultShade;
         Event.AddListener<OverlayLoadedEvent>(_ => _lastWorld = -1.0);
+        SaveStates.SaveStates.Register(new InStates());
+    }
+
+    /// <summary>Where the waves had got to, in a save state, so the water a load shows is
+    /// the water it was made in front of.</summary>
+    sealed class InStates : IStateCompanion
+    {
+        public string Name => "waves";
+        public int Version => 1;
+
+        public byte[] Capture() => ByteBlock.Write(w => { w.Write(_ticks); w.Write(_lastWorld); w.Write(Time); });
+
+        public void Restore(byte[]? data)
+        {
+            if (data == null) return;
+            using var r = ByteBlock.Read(data);
+            (_ticks, _lastWorld, Time) = (r.ReadInt64(), r.ReadDouble(), r.ReadDouble());
+        }
     }
 
     public static void SetEnabled(bool on)
@@ -55,7 +74,8 @@ public static class Waves
         WaterWaves.Generation++;
     }
 
-    static long _seen = -1, _ticks;
+    [Remembered] static long _seen = -1;
+    static long _ticks;
     static double _lastWorld = -1.0;
 
     /// <summary>From GpuWorld.Begin, the frame begun: the clock, the camera the ripples

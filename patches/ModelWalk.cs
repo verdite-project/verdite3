@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using RecompOne.Runtime;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Memory;
@@ -103,11 +104,11 @@ public static class ModelWalk
     // And above them the rotation BillboardFacing turns a flame or a sprite with.
     const uint FacingFrame = 0xC0u, FacingMatrix = 0xA8u;
     static bool _carry, _facing;
-    static long _billboardTick = -1;
+    [Remembered] static long _billboardTick = -1;
 
     // The record whose submit is next: its table (-1 none), address and identity.
-    static int _table = -1;
-    static uint _rec, _ident;
+    [Remembered] static int _table = -1;
+    [Remembered] static uint _rec, _ident;
     static bool _queued;
     static Action<CpuContext, IMemory>[]? _callees;
 
@@ -803,7 +804,7 @@ public static class ModelWalk
 
     /// <summary>The submit now running draws the item the pickup holds up: its mesh is
     /// measured after it (ItemEye.NoteMesh), for the next frame's centring.</summary>
-    static bool _held;
+    [Remembered] static bool _held;
 
     /// <summary>The record the next submit draws; the walk's own bookkeeping only.</summary>
     static void Record(int table, uint rec, uint baseAddr, uint stride, uint ident)
@@ -813,7 +814,7 @@ public static class ModelWalk
         _ident = ident;
         _slot = (int)((rec - baseAddr) / stride);
     }
-    static int _slot;
+    [Remembered] static int _slot;
 
     /// <summary>Hand the submitter the record's position and rotation interpolated
     /// between its last two ticks, as copies in the walk's frame: the record and

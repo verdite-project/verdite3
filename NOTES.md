@@ -117,6 +117,8 @@ camera, not a second walk. Measured in all nine areas with water, on by default
   the staged session.
 - [docs/SETTINGS_MENU_HANDOFF.md](docs/SETTINGS_MENU_HANDOFF.md) — the slice that built the page in the
   game's own menu (done 2026-10-06; what it found is in SETTINGS.md and GAME_INTERNALS.md).
+- [docs/SAVE_STATES.md](docs/SAVE_STATES.md) — save states: the whole machine, one safe
+  point, what a new static field has to do, and the two checks.
 - [docs/MODS.md](docs/MODS.md) — the mods under `mods/`: the debug tools (noclip,
   invincibility, the character, item and spell editors, area warp).
 - [docs/PACKAGING.md](docs/PACKAGING.md) — the shipped launcher, the release, the card icon off the disc.

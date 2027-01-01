@@ -189,7 +189,7 @@ Since 2026-10-07 there is no capture key by default (`KF3_MOUSE_KEY`, `None`):
 - **An ImGui panel opening releases** (2026-10-08): `Mouse.Watch`, on the same
   PAD_dr listener, counts `PanelManager.Panels` open and lets the pointer go
   when the count rises, logging `mouse: released: a panel opened`. A debug
-  tool's panel on its hotkey (F2) otherwise opened under a hidden pointer.
+  tool's panel on its hotkey (Shift+F2) otherwise opened under a hidden pointer.
   Only the opening releases: a panel left open does not stop a click on the
   picture capturing again, so mouse look works beside it.
 - **A menu releases and gives it back.** `MenuWorld`'s hooks on the framework's

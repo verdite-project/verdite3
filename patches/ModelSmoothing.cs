@@ -122,6 +122,7 @@ public static class ModelSmoothing
     {
         // Installed in every state; Active decides per call, so the Testing tab can switch it.
         Event.AddListener<OverlayLoadedEvent>(_ => Reprime());
+        Event.AddListener<StateRestoredEvent>(_ => Reprime());
         // The clip time is carried only through the C# blender; positions need only the walk.
         MoPose.ClipCarry = CarryClip;
         Console.WriteLine($"[KF3] model smoothing: {(Enabled ? "on" : "off")}");

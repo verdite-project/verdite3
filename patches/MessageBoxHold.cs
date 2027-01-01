@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Diagnostics;
 using System.Reflection;
 using RecompOne.Runtime.Context;
@@ -35,7 +36,7 @@ public static class MessageBoxHold
     };
 
     static bool _probe;
-    static long _seen = -1;
+    [Remembered] static long _seen = -1;
 
     static readonly Stopwatch _clock = Stopwatch.StartNew();
     static double _windowMs;

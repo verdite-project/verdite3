@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using ImGuiNET;
 using RecompOne.Runtime.Context;
@@ -54,7 +55,7 @@ public static class MouseLook
     internal static ModInfo Mod => _self;
     static readonly ModInfo _self = new() { Id = "kf3.mouselook", Name = "Mouse look", Version = "1.0" };
     static bool _queued;
-    static float _fracTurn, _fracPitch;
+    [Remembered] static float _fracTurn, _fracPitch;
 
     /// <summary>The guest memory, for readers outside a hook (the view's lead).</summary>
     internal static IMemory? Memory { get; private set; }

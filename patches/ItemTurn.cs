@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Diagnostics;
 using System.Reflection;
 using RecompOne.Runtime.Context;
@@ -98,11 +99,11 @@ public static class ItemTurn
 
     enum Phase { Idle, FlyIn, Hold, Return }
 
-    static Phase _phase;
-    static uint _record;
-    static float _yaw, _pitch;          // what the player added: yaw on the record's, tilt about the camera's right
-    static long _stepped = -1;          // the drawn frame the input was last taken on
-    static double _lastMs, _turnedMs = double.NegativeInfinity;
+    [Remembered] static Phase _phase;
+    [Remembered] static uint _record;
+    [Remembered] static float _yaw, _pitch;          // what the player added: yaw on the record's, tilt about the camera's right
+    [Remembered] static long _stepped = -1;          // the drawn frame the input was last taken on
+    [Remembered] static double _lastMs, _turnedMs = double.NegativeInfinity;
     static readonly Stopwatch _clock = Stopwatch.StartNew();
 
     static bool _probe, _queued;
@@ -112,7 +113,7 @@ public static class ItemTurn
     static int _test = -1;
     static bool _testing;
     static readonly Stopwatch _testClock = new();
-    static double _holdMs;
+    [Remembered] static double _holdMs;
 
     /// <summary>Inside the pickup, so the mouse is the item's: the view's lead
     /// must not show it (ViewSmoothing).</summary>

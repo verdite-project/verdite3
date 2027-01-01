@@ -7,6 +7,14 @@ using Recompiled;
 
 Verdite.Core.Game.Configure(tag: "KF3");
 Verdite.Core.Kept.BoolsAsInts = true;
+
+// A game nobody watches, for scripts/state_check.py:
+//     KF3_HEADLESS=1         no window and no sound; the GL renderer does not run
+//     KF3_TURBO=1            as fast as the host can step the world, a tick every frame
+//     KF3_HEADLESS_RASTER=1  headless, still rasterize polygons into VRAM
+RecompOne.Runtime.Runtime.Headless = Verdite.Core.Game.Env("HEADLESS")?.Trim() is "1" or "on" or "true";
+RecompOne.Runtime.Gpu.NoRaster = RecompOne.Runtime.Runtime.Headless && Verdite.Core.Game.Env("HEADLESS_RASTER")?.Trim() is not "1";
+
 Kf3.JapaneseDisc.Install(); // KF3_LANGUAGE=ja: the Japanese text and videos over the US disc, before anything reads it
 
 // What a crash, a hook's fault or a hang leaves in crashes/: the runtime's report
@@ -70,6 +78,27 @@ RecompOne.Runtime.Events.Event.AddListener<RecompOne.Runtime.Events.OverlayLoade
     RecompOne.Runtime.Interrupts.CallbackTable = table;
     Console.WriteLine($"[KF3] irq callback table: {e.Name} 0x{table:X8}");
 });
+
+// Save states: F2 holds the whole emulated machine, F4 puts it back. Before every
+// other patch, so that what they remember is dropped before anything of theirs runs.
+// The test clock makes a headless run repeatable, tick for tick, which is how
+// scripts/state_check.py proves a load exact. See docs/SAVE_STATES.md.
+//
+//     KF3_STATES=0          off
+//     KF3_STATES_DIR=PATH   where they are kept (states/ in the data folder)
+//     KF3_STATE_AUDIT=1     check that every patch's state is accounted for, then exit;
+//                           =list prints what is not, to be read and added to the list;
+//                           =layout prints what a state holds, for State/layouts/N.txt
+//     KF3_STATE_TRACE=FILE  a line of hashes a world tick
+//     KF3_STATE_SCRIPT=...  steps at given ticks, for the check
+//     KF3_TESTCLOCK=1       the machine's clock moves a tick a frame, not with the host
+RecompOne.Runtime.State.GuestClock.Virtual = Verdite.Core.Game.Env("TESTCLOCK") == "1";
+Kf3.SaveStates.SaveStates.Configure(Verdite.Core.Game.Env("STATES"));
+Kf3.SaveStates.SaveStates.Install();
+
+// Turbo also turns off the two pacers below that hold a menu and a modal loop to the
+// wall clock; with a tick on every frame they have nothing left to hold to.
+Kf3.FramePacing.ConfigureTurbo(Verdite.Core.Game.Env("TURBO"));
 
 // The agent harness: a state beacon and a command channel. See "Driving the game
 // without a person" in docs/DEVELOPMENT.md.
@@ -200,7 +229,7 @@ Verdite.Core.ProfilerPanel.Configure(() => Kf3.FramePacing.Enabled && !Kf3.Frame
 // VSync calls outside stage 15 wait a real vblank, as the console's did. On by
 // default; KF3_VBLANKPACING=0 compares against the runtime's clock. See "Menus and
 // loading screens wait for a vblank" in docs/DEVELOPMENT.md.
-Kf3.VBlankPacing.Configure(Environment.GetEnvironmentVariable("KF3_VBLANKPACING"),
+Kf3.VBlankPacing.Configure(Kf3.FramePacing.Turbo ? "0" : Environment.GetEnvironmentVariable("KF3_VBLANKPACING"),
                            Environment.GetEnvironmentVariable("KF3_VBLANKPACING_PROBE"));
 Kf3.VBlankPacing.Install();
 
@@ -224,7 +253,7 @@ Kf3.Stage15.Install();
 // Loops entered from a gated stage that call stage 15 themselves run once per
 // world tick, the picture drawn at the render rate. See "Loops that draw their
 // own frames" in docs/SMOOTHING.md.
-Kf3.LoopPacing.Configure(Environment.GetEnvironmentVariable("KF3_LOOPPACING"),
+Kf3.LoopPacing.Configure(Kf3.FramePacing.Turbo ? "0" : Environment.GetEnvironmentVariable("KF3_LOOPPACING"),
                          Environment.GetEnvironmentVariable("KF3_LOOPPACING_PROBE"));
 Kf3.LoopPacing.Install();
 Kf3.ViewSmoothing.Configure(Environment.GetEnvironmentVariable("KF3_SMOOTH"),
@@ -465,6 +494,14 @@ RecompOne.Runtime.Runtime.CanHardReset = false;
 
 Thread.CurrentThread.Name ??= "game";
 var memory = new PSMemory();
+
+// Every field of the port and the runtime that can change, against config/state_census.txt.
+if (Verdite.Core.Game.Env("STATE_AUDIT") is { Length: > 0 } audit)
+{
+    RecompOne.Runtime.Runtime.SetContext(new RecompOne.Runtime.Context.CpuContext(), memory);   // the devices a state's layout is read off
+    return Kf3.SaveStates.StateAudit.Answer(audit) ? 0 : 1;
+}
+
 // The game runs on this thread, so its crash comes out here: a report, and the
 // window kept up with the report's path until the player closes it.
 try

@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Diagnostics;
 using System.Reflection;
 using RecompOne.Runtime;
@@ -97,19 +98,20 @@ public static class MenuWorld
     public static void SetFadeVBlanks(int vblanks) => FadeVBlanks = Math.Clamp(vblanks, 1, MaxFadeVBlanks);
     static bool _probe, _diff;
 
-    static bool _hooked, _queued, _worldSeen, _session;
-    static int _depth;
+    static bool _hooked, _queued;
+    [Remembered] static bool _worldSeen, _session;
+    [Remembered] static int _depth;
     static bool _drawing;
 
     // A menu session's pass region: the frozen frame's store.
-    static uint _store, _storeEnd;
+    [Remembered] static uint _store, _storeEnd;
 
     // The world as the last stage 15 left it, put back for a pass.
     static readonly Gte.State _worldGte = new(), _menuGte = new();
     static readonly uint[] _worldPad = new uint[ScratchpadWords], _menuPad = new uint[ScratchpadWords];
     static readonly uint[] _worldFog = new uint[2], _worldClear = new uint[2];
-    static Camera? _worldView;
-    static double _worldFraction = 1.0;
+    [Remembered] static Camera? _worldView;
+    [Remembered] static double _worldFraction = 1.0;
     static readonly byte[] _camera = new byte[CameraBlock.Bytes];
 
     static readonly Stopwatch _clock = Stopwatch.StartNew();

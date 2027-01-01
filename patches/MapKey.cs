@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Events;
@@ -58,8 +59,8 @@ public static class MapKey
 
     public static bool Enabled { get; private set; } = true;
 
-    static volatile bool _request, _open, _closeHeld;
-    static long _requestedAt;
+    [Remembered] static volatile bool _request, _open, _closeHeld;
+    [Remembered] static long _requestedAt;
     static double _testAt;
     static readonly System.Diagnostics.Stopwatch _testClock = new();
 

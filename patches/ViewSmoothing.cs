@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using RecompOne.Runtime.Events;
 
 namespace Kf3;
@@ -29,14 +30,14 @@ public static class ViewSmoothing
     public static bool Active => Enabled && FramePacing.Enabled && Stage15.InCSharp;
 
     public static bool ProbeOn { get => _probe; set => _probe = value; }
-    static bool _wasActive;
+    [Remembered] static bool _wasActive;
 
     /// <summary>Held off by the shell's fixed <c>view</c>.</summary>
     public static bool Suspended { get; set; }
 
-    static Camera _prev, _cur, _drawn;
-    static bool _primed;
-    static long _tick = -1;
+    [Remembered] static Camera _prev, _cur, _drawn;
+    [Remembered] static bool _primed;
+    [Remembered] static long _tick = -1;
 
     static bool _probe;
     static double _probeAt = -1.0;
@@ -144,7 +145,7 @@ public static class ViewSmoothing
     // Not while a picked-up item is held up: the mouse is turning the item then
     // (ItemTurn), and the look routine is not running to spend it.
     static bool Leading => Mouse.Lead && FramePacing.Enabled && Stage15.InCSharp && !ItemTurn.HoldsMouse && !LeadSuppressed;
-    static int _tickYaw, _tickPitch;
+    [Remembered] static int _tickYaw, _tickPitch;
     static long _ledFrames, _ledTicks;
     static double _ledMiss;
 

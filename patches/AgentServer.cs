@@ -51,6 +51,12 @@ public static class AgentServer
         ["Left"] = Controller.Left, ["Right"] = Controller.Right,
     };
 
+    internal static ushort ButtonBit(string name) => Buttons.GetValueOrDefault(name);
+
+    /// <summary>Verbs a patch of its own answers, on the game thread; each takes the rest
+    /// of the line.</summary>
+    public static readonly ConcurrentDictionary<string, Func<string, string>> FastVerbs = new(StringComparer.Ordinal);
+
     static readonly string[] HelpCommands =
     [
         "state - the player/area snapshot as JSON",
@@ -62,9 +68,13 @@ public static class AgentServer
         "settings [open|save|discard|step <key> <-1|1>|reset <key>] - the game menu's settings session without its page; alone, every setting",
         "setup [open|apply <original|original++|modern> [two more]|preset original|original++|recommended] - the first-run setup: each group's tier now, opened as RUN SETUP does, or tiers or a preset applied live",
         "view [<x> <y> <z> <pitch> <yaw> <roll> | off] - the camera stage 15 drew with; with one, draw from it",
+        Snap.Usage,
         "renderdist <tiles> [fadeTiles] - the retained render distance and its fade (0 the game's, none)",
         "aspect [4:3|16:9|16:10|21:9|<ratio>] - the widescreen aspect, or the current one",
         "scale [1..8] - the render scale, taken at the next present, unsaved; alone, the current one",
+        "goto <x> <y> <z> [yaw] - put the player there, within the loaded area",
+        "pause [on|off] - hold the world still while it goes on being drawn",
+        "states [info|save [slot]|load [slot]|earlier [n]] - save states, as F2 and F4 make and load them",
         "warp <area 0..27> - opt-in scene corpus driver; confirm loaded area with state",
         "scene-yaw <0..4095|off> - opt-in scene corpus driver; hold the guest view yaw the front submit reads, while physics is held",
         "gpu - the retained renderer's cumulative draw and model-mask counters",
@@ -90,6 +100,7 @@ public static class AgentServer
 
     public static void Install()
     {
+        FramePacing.PauseWhen(() => _paused);
         if (Port == 0) return;
 
         Event.AddListener<VSyncEvent>(_ => Drain(_fast));
@@ -194,7 +205,13 @@ public static class AgentServer
         switch (cmd.Name)
         {
             case "state" or "press" or "help" or "peek" or "dump" or "vram" or "settings" or "setup" or "view" or "aspect" or "warp" or "scene-yaw" or "gpu" or "kill" or "hurt" or "poke"
-                or "renderdist" or "murk" or "waves" or "planar" or "scale" or "point":
+                or "renderdist" or "murk" or "waves" or "planar" or "scale" or "point" or "goto" or "pause":
+                Enqueue(_fast, cmd);
+                break;
+            case "snap":
+                Enqueue(_fast, cmd);
+                break;
+            case var verb when FastVerbs.ContainsKey(verb):
                 Enqueue(_fast, cmd);
                 break;
             default:
@@ -210,6 +227,12 @@ public static class AgentServer
     {
         while (queue.TryDequeue(out var cmd))
         {
+            if (cmd.Name == "snap")
+            {
+                // Answered by the present that is read, not here.
+                Snap.Run(string.Join(' ', cmd.Args), r => cmd.Reply.TrySetResult(r));
+                continue;
+            }
             string reply;
             try { reply = Execute(cmd); }
             catch (Exception ex) { reply = "{\"ok\":false,\"cmd\":" + Q(cmd.Name) + ",\"error\":" + Q(ex.Message) + "}"; }
@@ -242,6 +265,8 @@ public static class AgentServer
         "kill" => "{\"ok\":true,\"cmd\":\"kill\",\"status\":" + Q(AutoReload.Simulate()) + "}",
         "hurt" => DoHurt(cmd.Arg1),
         "poke" => DoPoke(cmd.Arg1, cmd.Arg2),
+        "goto" => DoGoto(cmd.Args),
+        "pause" => DoPause(cmd.Arg1),
         "warp" => SceneDriver.Warp(cmd.Arg1),
         "renderdist" => RenderDistance.Shell(cmd.Arg1, cmd.Arg2),
         "murk" => Murk.Shell(cmd.Args),
@@ -269,8 +294,36 @@ public static class AgentServer
                  ",\"toleranceSamples\":[" + string.Join(',', RetainedScene.ToleranceSamples) + "]" +
                  ",\"toleranceBehind\":[" + string.Join(',', RetainedScene.ToleranceBehind) + "]" +
                  "," + RenderDistance.Counters() + "}",
-        _ => Err($"unknown command '{cmd.Name}'; try help"),
+        _ => FastVerbs.TryGetValue(cmd.Name, out var verb) ? verb(string.Join(' ', cmd.Args))
+                                                           : Err($"unknown command '{cmd.Name}'; try help"),
     };
+
+    static bool _paused;
+
+    internal static string DoPause(string arg)
+    {
+        if (arg is "on" or "off") _paused = arg == "on";
+        else if (arg.Length > 0) return Err("pause [on|off]");
+        return "{\"ok\":true,\"cmd\":\"pause\",\"paused\":" + (_paused ? "true" : "false") + "}";
+    }
+
+    const uint PosX = 0x801B25F0, PosY = 0x801B25F4, PosZ = 0x801B25F8, BaseYaw = 0x801B2612;
+
+    /// <summary>The player's place within the loaded area; the next tick walks on from it.</summary>
+    internal static string DoGoto(string[] args)
+    {
+        var m = RecompOne.Runtime.Runtime.Mem;
+        if (m == null) return Err("not running");
+        var n = new int[args.Length];
+        for (int i = 0; i < n.Length; i++)
+            if (!int.TryParse(args[i], out n[i])) n = [];
+        if (n.Length is < 3 or > 4) return Err("goto <x> <y> <z> [yaw]");
+        m.WriteU32(PosX, (uint)n[0]);
+        m.WriteU32(PosY, (uint)n[1]);
+        m.WriteU32(PosZ, (uint)n[2]);
+        if (n.Length == 4) m.WriteU16(BaseYaw, (ushort)(n[3] & 0xFFF));
+        return "{\"ok\":true,\"cmd\":\"goto\",\"pos\":[" + n[0] + "," + n[1] + "," + n[2] + "]}";
+    }
 
     // The planar mirror's switch, unsaved, and its cumulative counters.
     static string DoPlanar(string arg)
