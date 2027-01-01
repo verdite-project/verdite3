@@ -45,7 +45,7 @@ public static class MousePage
                "pixels, so a larger window turns a little slower for the same movement of the hand.");
         ImGui.SetNextItemWidth(200);
         Slider("Look sensitivity", Mouse.LookKey, ref Mouse.LookSens, 0.1f, 5f);
-        Check("Invert look Y", Mouse.InvertKey, ref Mouse.InvertY);
+        PortSettings.Draw(PortSettings.InvertedMouse);
 
         ImGui.Spacing();
         Note("Mouse buttons press pad buttons. By default left is Square (attack), right is " +

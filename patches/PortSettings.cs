@@ -264,12 +264,19 @@ public static class PortSettings
 
     /// <summary>The right stick's look up and down reversed, as a plane's flight stick:
     /// push up to look down. The same key as the Input tab's old "Invert look Y"
-    /// (Analog.InvertPitch), which a picked-up item's turning follows too.</summary>
-    public static readonly PortSetting InvertedCamera = Switch(Analog.InvertPitchKey, "KF3_ANALOG_INVERTY", "Inverted camera",
-        ControlsPage, "INVERTED CAMERA", () => Analog.InvertPitch, v => Analog.InvertPitch = v, false,
+    /// (Analog.InvertPitch), which a picked-up item's turning follows too. A part of
+    /// <see cref="InvertRow"/>.</summary>
+    public static readonly PortSetting InvertedCamera = Switch(Analog.InvertPitchKey, "KF3_ANALOG_INVERTY", "Invert look up and down, right stick",
+        null, null, () => Analog.InvertPitch, v => Analog.InvertPitch = v, false,
         tip: "Reverses the right stick's up and down, like a plane's flight stick: push up to look down, pull back to look up.\n" +
              "2D controls only: in 3D the right stick does not look.",
         usable: () => !Analog.Tank);
+
+    /// <summary>The mouse's, which aiming a bow with the gyroscope follows too (GyroAim).</summary>
+    public static readonly PortSetting InvertedMouse = Switch(Mouse.InvertKey, "KF3_MOUSE_INVERTY", "Invert look up and down, mouse",
+        null, null, () => Mouse.InvertY, v => Mouse.InvertY = v, false,
+        tip: "Move the mouse up to look down, and down to look up. Aiming a bow with the pad's gyroscope follows this too.",
+        usable: () => Mouse.Enabled);
 
     /// <summary>The Japanese text and videos, and with them the Japanese buttons
     /// (patches/JapaneseDisc.cs, patches/JapaneseButtons.cs). Stored as the text
@@ -467,6 +474,12 @@ public static class PortSettings
         get => get(Controls) != 0 ? 2 : get(StickAccel) != 0 ? 1 : 0,
         (v, _) => v >= 2 ? [1, 0] : v >= 1 ? [0, 1] : [0, 0]);
 
+    /// <summary>Both inversions as one row, each on its own or together.</summary>
+    public static readonly PortSetting InvertRow = Combine("row.invert", ControlsPage, "INVERT LOOK Y", [InvertedCamera, InvertedMouse],
+        [0, 1, 2, 3], Named([0, 1, 2, 3], "OFF", "STICK", "MOUSE", "BOTH"),
+        get => get(InvertedCamera) + 2 * get(InvertedMouse),
+        (v, _) => [(int)v & 1, (int)v >> 1]);
+
     /// <summary>A sensitivity, a part of a SENS row: kept as a float, as the Settings
     /// window's slider writes it.</summary>
     static PortSetting Sensitivity(string key, string env, string label, Func<float> get, Action<float> set, double min, double max) => new()
@@ -529,7 +542,7 @@ public static class PortSettings
         TextureFilter, PerPixel, AmbientOcclusion, Shading,
         RenderDistanceRow, Fog, Water,
         Language, AutoReloadOn, MinimapCorner, QuickSlotsMode, GearCompareOn, EnemyTurnSpeed,
-        ControlsRow, InvertedCamera, StickSens, MouseSens, Gyro, RumbleRow,
+        ControlsRow, InvertRow, StickSens, MouseSens, Gyro, RumbleRow,
     ];
 
     /// <summary>Every kept setting; the combined rows keep nothing of their own.</summary>
@@ -538,7 +551,7 @@ public static class PortSettings
         Display, Resolution, Aspect, HudAnchor, Anisotropy, Mipmaps, PerPixel, Ao, NeighbourBlend, Shading, Perspective, Subpixel, ZBuffer, Billboards, MenuWorld,
         Pacing, FrameRate, SmoothCamera, SmoothModels, TexScroll,
         Fog, RenderDist, RenderFade, Planar, MurkyWater, WaterWaves, AoNormals, AoQuality, EnhanceDistance,
-        Controls, StickAccel, InvertedCamera, StickTurn, StickLook, MouseTurn, MouseLookSens, AutoReloadOn, AutoReloadSlot, MinimapCorner, MinimapWhole, QuickSlotsMode, QuickSlotsFade, GearCompareOn, EnemyTurnSpeed, EnemyTurnTrack, FocusPauseOn, MessageFade, MouseLook, InstantMouseLook, MenuPointer,
+        Controls, StickAccel, InvertedCamera, InvertedMouse, StickTurn, StickLook, MouseTurn, MouseLookSens, AutoReloadOn, AutoReloadSlot, MinimapCorner, MinimapWhole, QuickSlotsMode, QuickSlotsFade, GearCompareOn, EnemyTurnSpeed, EnemyTurnTrack, FocusPauseOn, MessageFade, MouseLook, InstantMouseLook, MenuPointer,
         ItemTurnOn, ItemTurnGyro, GyroAimOn, RumbleOn, RumbleHd, Language,
     ];
 

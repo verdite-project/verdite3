@@ -548,12 +548,17 @@ owned on a real pad, since 3D's sideways turn is taken from it; the feel at 60 a
 
 ### Inverted camera
 
-The port setting `kf3.analog.invertpitch` (Settings ▸ Gameplay ▸ Inverted camera, or
-INVERTED CAMERA on the in-game PORT SETTINGS page; `KF3_ANALOG_INVERTY`) reverses the
+INVERT LOOK Y on the in-game PORT SETTINGS page (OFF, STICK, MOUSE, BOTH) is two port
+settings, which Settings ▸ Gameplay shows one under the other.
+
+The stick's, `kf3.analog.invertpitch` (`KF3_ANALOG_INVERTY`), reverses the
 right stick's up and down, as a plane's flight stick: push up to look down. It is
 `Analog.InvertPitch`, which `BeforeLook` and `ItemTurn` already read; it was Input ▸
 Analog's "Invert look Y" checkbox, which is gone so the key has one control. The
-mouse keeps its own `KF3_MOUSE_INVERTY`. Added 2026-10-08; which way the stick looks
+mouse's is `kf3.mouse.inverty` (`KF3_MOUSE_INVERTY`), which a bow aimed with the
+gyroscope follows too; until 2027-01-01 only Input ▸ Mouse had it, so a mouse player
+found a page saying INVERTED CAMERA that did nothing for them (issue #16). The
+stick's was added 2026-10-08; which way the stick looks
 with it off is still the unjudged pitch direction above, so "inverted" is inverted
 from that.
 

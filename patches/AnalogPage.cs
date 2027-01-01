@@ -94,7 +94,7 @@ public static class AnalogPage
             ImGui.Spacing();
             Note("Which way \"+\" points is the game's convention, not the port's — flip an axis " +
                  "here if it runs backwards.");
-            // Look Y is Gameplay's "Inverted camera" (PortSettings.InvertedCamera).
+            // Look Y is Gameplay's "Invert look up and down, right stick" (PortSettings.InvertedCamera).
             Check("Invert turn", Analog.InvertTurnKey, ref Analog.InvertTurn);
             // 3D's left stick does not strafe; L1 and R1 are buttons.
             ImGui.BeginDisabled(tank);
