@@ -38,6 +38,12 @@ Game is playable from start to finish. There may still be some intermittent issu
 
 A dump of the North American PlayStation release (`SLUS-00255`) in `.cue` / `.bin`, or `.chd` format.
 
+## Portable use
+
+To keep everything in the game's own folder, put an empty file named `portable.txt` beside `Verdite3.exe` (on Linux, beside the AppImage). Saves, settings, save states, mods and the built game then go in a `data` folder next to it, and nothing goes in `%LOCALAPPDATA%` or `~/.local/share`.
+
+To bring over what you already have, copy the contents of `%LOCALAPPDATA%\Verdite3` (on Linux, `~/.local/share/verdite3`) into `data`. Use a folder you can write to, so not `Program Files`. If you move the folder and the disc image moved with it, the game asks for the disc again.
+
 ## Credits
 
 Built on [RecompOne](https://github.com/BlackLabelHQ/RecompOne) (MIT). *King's
