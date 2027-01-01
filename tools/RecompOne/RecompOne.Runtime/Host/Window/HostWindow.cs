@@ -142,6 +142,14 @@ public static class HostWindow
         Pgxp.Pgxp.Load();
         Interp.Interp.Load();
 
+        //0112.
+        if (Runtime.Headless)
+        {
+            Console.WriteLine("[Host] headless: no window, no gl context");
+            _headless = true;
+            return;
+        }
+
         foreach (var api in ApiChain())
             try
             {
@@ -165,9 +173,10 @@ public static class HostWindow
                 Console.WriteLine($"[Host] monitor refresh: {Interp.Interp.RefreshRate} hz");
                 _window.Load += OnLoad;
                 _window.Render += OnRender;
-                _window.Closing += OnClosing;
-                _window.Move += OnMove;
-                _window.FocusChanged += OnFocusChanged;
+                // 0133: these run inside GLFW's own calls, so each is contained.
+                _window.Closing += () => Contain("close", OnClosing);
+                _window.Move += at => Contain("move", () => OnMove(at));
+                _window.FocusChanged += focused => Contain("focus", () => OnFocusChanged(focused));
                 HintAppId(AppId);
                 _window.Initialize();
                 if (ConfigManager.View.Fullscreen && ConfigManager.View.Borderless) SetFullscreen(true);
@@ -644,13 +653,38 @@ public static class HostWindow
                 _borderlessActive = true;
             }
         }
+        else if (on)
+        {
+            // 0132. Silk's fullscreen takes the primary monitor whatever the window is
+            // on, so F11 on a second screen filled the first. The window's own monitor
+            // is read while it is still a window, then the fullscreen window is put
+            // there. Not on Wayland, where a window has no position to read it from.
+            var onto = _window.WindowState == WindowState.Fullscreen || IsWayland() ? null : _window.Monitor;
+            _window.WindowState = WindowState.Fullscreen;
+            if (onto != null && onto.Index != _window.Monitor?.Index) FullscreenOn(onto);
+        }
         else
         {
-            _window.WindowState = on ? WindowState.Fullscreen : WindowState.Normal;
+            _window.WindowState = WindowState.Normal;
         }
 
         if (on) SetAutoIconify(false);
         ApplySwapInterval();
+    }
+
+    /// <summary>0132. Move the fullscreen window to <paramref name="monitor"/> at its
+    /// current mode: Silk's monitor setter, which needs the mode's size and rate.</summary>
+    private static void FullscreenOn(IMonitor monitor)
+    {
+        try
+        {
+            _window!.Monitor = monitor;
+            Console.WriteLine($"[Host] fullscreen on {monitor.Name}, the monitor the window was on");
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine($"[Host] fullscreen stays on the primary monitor: {e.Message}");
+        }
     }
 
     /// <summary>The whole of the monitor the window is on. Silk's <c>IMonitor.Bounds</c>
@@ -715,6 +749,18 @@ public static class HostWindow
     // the whole of the reach.
     public static bool IsPadConnected(int pad) => InputManager.IsPadConnected(pad);
 
+    //0123. A pad's own buttons rewritten before they join the keyboard's; see
+    //InputManager.PadButtons. Set once, by the game, before the first poll.
+    public static Func<int, ushort, ushort>? PadButtons
+    {
+        get => InputManager.PadButtons;
+        set => InputManager.PadButtons = value;
+    }
+
+    //0125. The buttons pad port holds this poll only through a stick binding
+    //(active high); valid inside PadButtons. See InputManager.StickButtons.
+    public static ushort PadStickButtons(int port) => InputManager.StickButtons(port);
+
     /// <summary>The first pad button held down right now, or null. Face and
     /// shoulder buttons are their SDL index, the triggers are 100/101 and the
     /// stick directions 102-109 -- the encoding <c>GamepadBindings</c> stores
@@ -750,6 +796,20 @@ public static class HostWindow
     /// <summary>Raised on the window's thread when <see cref="Focused"/>
     /// changes, from inside the host's event pump.</summary>
     public static event Action<bool>? FocusChanged;
+
+    /// <summary>0133. Run a window callback GLFW invokes, keeping an exception
+    /// from reaching native code, where it would abort the process.</summary>
+    private static void Contain(string handler, Action callback)
+    {
+        try
+        {
+            callback();
+        }
+        catch (Exception e)
+        {
+            CrashReport.Contained(handler, e);
+        }
+    }
 
     private static void OnFocusChanged(bool focused)
     {
@@ -850,12 +910,13 @@ public static class HostWindow
 
         var fb = _window!.FramebufferSize;
         _gl.Viewport(0, 0, (uint)fb.X, (uint)fb.Y);
-        _window.FramebufferResize += size => _gl?.Viewport(0, 0, (uint)size.X, (uint)size.Y);
+        _window.FramebufferResize += size => Contain("resize", () => _gl?.Viewport(0, 0, (uint)size.X, (uint)size.Y));
         _displayTex = CreateTexture(_gl);
         _vramTex = CreateTexture(_gl);
         _ramTex = CreateTexture(_gl);
 
         Hle.GlVram.Scale = ConfigManager.View.RenderScale;
+        Hle.GlVram.Downsample = ConfigManager.View.Downsample;
         _glBackend = (Hle.GlCore)Hle.GpuBackendFactory.Create(_gl,
             Hle.GpuBackendFactory.Parse(ConfigManager.View.GpuBackend));
         _glBackend.InitGl();
@@ -1152,12 +1213,21 @@ public static class HostWindow
             if (Hle.GpuHle.Active && _glBackend is { Ready: true } && gpu.DisplayEnabled)
             {
                 var wf = _window!.FramebufferSize;
+                // 0129. The size the Output panel drew the picture at last frame, in
+                // framebuffer pixels, so the downsample brings it up to exactly that
+                // and ImGui then draws it one to one. The window before the first frame.
+                var (outW, outH) = (wf.X, wf.Y);
+                if (OutputView.Valid)
+                {
+                    var px = OutputView.Size * ImGui.GetIO().DisplayFramebufferScale;
+                    (outW, outH) = ((int)MathF.Round(px.X), (int)MathF.Round(px.Y));
+                }
                 var display = Profiler.Begin(Profiler.Display);
                 var (tex, tw, th, aspect) = _glBackend.PresentDisplay(
                     gpu.DisplayX, gpu.DisplayY,
                     gpu.DisplayWidth, gpu.DisplayHeight,
                     gpu.Display24Bit,
-                    wf.X, wf.Y);
+                    outW, outH);
                 Profiler.End(display);
                 if (tex != 0) OutputPanel.SetTexture(tex, tw, th, aspect);
                 gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
