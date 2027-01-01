@@ -141,6 +141,14 @@ place, and not for a press that closed a popup or while Escape is the mouse's
 capture key.
 **L2 and R2 are left unbound**, because pitch is the mouse's and only the mouse's.
 
+**In a menu A and D are left and right** (2027-01-01, issue #15): the warp picker of
+Ichrius' Key, a shop's quantity and every setting read Left and Right, and A and D
+press L1 and R1, so only W and S worked there. `KeyLayout` changes them in what the
+menus' own pad read `func_800279A4` returns, which play never calls, so they still
+strafe. It follows whichever keys are bound to L1 and R1, and only the keyboard: a
+pad's shoulder buttons are untouched, and so is Select with one, which turns an
+item's picture.
+
 **M** (and the touchpad of a DualShock 4 or DualSense) opens the map of the current
 area if its map item is held: a port key outside the binding table
 (`patches/MapKey.cs`, `KF3_MAPKEY`). M again or the touchpad closes it, as does any
