@@ -55,6 +55,22 @@ The launcher's own switches are `VERDITE3_DATA` (the data directory, otherwise
 (`0` off, `force` past the hourly limit) and `VERDITE3_BUILD` (the commit stamped
 into a build made outside a checkout); see `docs/ENV_VARS.md`.
 
+**A portable install** (issue #12). A file named `portable.txt`, its contents not
+read, makes the data directory `data/` beside it: in the install root (the folder
+of the Windows stub, or of the Linux executable) or beside the `.AppImage`.
+`VERDITE3_DATA` still outranks it. The launcher sets `VERDITE_PORTABLE` for the
+game, which then leaves the icon theme alone. It is Verdite Core's
+(`launcher/Build/Paths.cs`). Measured 2027-01-01 on a Linux publish with an empty
+stand-in home folder: the build, the card saves, the settings, the mods, the icon
+and a save state with its history all went into `data/`, and outside it only the
+system's own libraries wrote (a graphics driver's cache, PulseAudio's cookie). The
+folder renamed started without rebuilding. The same publish without the file wrote
+to `~/.local/share/verdite3` and the icon theme, and left `data/` untouched.
+Limits: the disc's path is kept in full, so an image that moves with the folder is
+picked again. A relative `CdPath` typed by hand passes the disc check and then fails
+the build, since the recompiler resolves it against `data/config`. **Not run:**
+the Windows package and the AppImage.
+
 **An install unpacked over an older one** (2026-10-10). A player unpacked 0.1.1
 over 0.1.0 and the build failed with seven errors (CS1501, CS1503, CS0407 in
 `AgentServer.cs`, `InputSection.cs`, `SettingsPage.cs`, `PortSettings.cs`): 0.1.1

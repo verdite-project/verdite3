@@ -176,7 +176,7 @@ See `docs/PACKAGING.md`. The `VERDITE3_*` switches are the shipped launcher's
 | `KF3_JP_PROBE` | `1`: with the Japanese layer on, a `[KF3] japanese title:` line every 60 title draws; log each file's plan (the area rule regions before and after, the sectors changed), and every 5 s a `[KF3] japanese: served` line with the override and video sector totals when either has moved (`patches/MixedDiscImage.cs`); the menu's labels log each string with no Japanese version the first time it is drawn, the duplicate US strings in the tables, the atlas cells, and every 5 s the Japanese and English draw counts (`patches/JapaneseMenu.cs`) | off |
 | `KF3_JP_DRYRUN` | `1`: with `KF3_LANGUAGE=ja`, build the Japanese layer, log its plan and exit before the game starts (0 when it mixes, 1 when it does not); a self-check, not for play | off |
 | `KF3_ICON_INSTALL` | `0`: write nothing into `~/.local/share/icons` or `applications` (the copy a Wayland compositor reads), and point no Windows shortcut at `icon.ico` | on |
-| `VERDITE3_DATA` | the launcher's data directory: saves, settings, the built game | `~/.local/share/verdite3`, `%LOCALAPPDATA%\Verdite3` |
+| `VERDITE3_DATA` | the launcher's data directory: saves, settings, the built game | `~/.local/share/verdite3`, `%LOCALAPPDATA%\Verdite3`; `data/` beside a `portable.txt` (`docs/PACKAGING.md`) |
 | `VERDITE3_SETUP` | `1`: show the first-run setup and the language step even when they are not due (`docs/SETTINGS.md`, "Onboarding"; `docs/JAPANESE.md`) | off |
 | `VERDITE3_UPDATE_CHECK` | `0`: never ask GitHub for a newer release; `force`: ask past the once-an-hour limit | on, hourly |
 | `VERDITE3_BUILD` | the commit a launcher build says it is, for a build made outside a git checkout | the checkout's `HEAD` |
