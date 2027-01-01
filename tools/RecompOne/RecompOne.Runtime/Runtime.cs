@@ -26,6 +26,11 @@ public static class Runtime
 
     public static RunMode Mode { get; private set; } = RunMode.Retail;
 
+    //0112. No window, no GL context and no audio device, asked for rather than
+    //fallen into: the host set it before Initialize, for runs nobody watches
+    //(a fuzzer's). The game, the software GPU and the SPU still run.
+    public static bool Headless;
+
     public static void SetMode(RunMode mode)
     {
         Mode = mode;
@@ -447,6 +452,8 @@ public static class Runtime
         FrameClock.MarkFrame();
         // Upstream throttles in PresentLoop, which this port never enters.
         FrameClock.Throttle();
+        State.GuestClock.Presented();
+        if (State.GuestClock.Virtual) State.VirtualAudio.Frame(Spu);
         var ticks = Diagnostics.Profiler.Begin(Diagnostics.Profiler.Ticks);
         Sdk.LibCd.Tick();
         if (Cpu != null && Mem != null) Sdk.LibMcrd.Tick(Cpu, Mem);

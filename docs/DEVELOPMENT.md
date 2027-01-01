@@ -34,7 +34,7 @@ or an implicit-LOD mip lookup after a `discard` or `return` (undefined; a Window
 driver drew a dark line along every polygon edge on one), then compiles each
 stage with `glslangValidator` (`glslang` on Fedora, `glslang-tools` on Ubuntu). A reviewed
 exception carries `// derivatives-ok: <why>` on its line. The script and its rules
-live in the fork; this game adds no GLSL of its own. At `c79d32f`: 22 stages, 15
+live in the fork; this game adds no GLSL of its own. At `af95e80`: 25 stages, 18
 programs, 0 findings.
 
 Run it from the repository root: the runtime writes `carda.sav`, `cardb.sav`,

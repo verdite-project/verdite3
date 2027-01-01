@@ -222,7 +222,11 @@ public static class LibCd
     {
         var sectors = (int)c.A0;
         var buf = c.A1;
-        _mode = (byte)c.A2;
+        //0118. libcd sizes the copy by the caller's mode but always runs the drive
+        //with ModeSize1, so it can check each sector's header. The drive stays that
+        //way after the read, and a game's own ReadN relies on it.
+        var callerMode = (byte)c.A2;
+        _mode = (byte)(callerMode | ModeSize1);
         var lba = CurrentLba;
 
         _xaActive = false;
@@ -239,7 +243,7 @@ public static class LibCd
             return;
         }
 
-        var size = SectorSize(_mode);
+        var size = SectorSize(callerMode);
         Dispatcher.LoadByLba(lba);
         Log.Sdk($"CdRead sectors={sectors} buf=0x{buf:X8} mode=0x{_mode:X2} lba={lba} size={size}");
 
@@ -423,6 +427,7 @@ public static class LibCd
                     var lba = CurrentLba;
                     _int1Lba = lba;
                     FifoReload(lba);
+                    var setlocs = _setlocCount;
                     if (_cbReady != 0)
                     {
                         c.A0 = DataReady;
@@ -430,7 +435,7 @@ public static class LibCd
                         Dispatcher.Call(c, m, _cbReady);
                     }
 
-                    AdvancePos(1);
+                    if (setlocs == _setlocCount) AdvancePos(1);
                     Dispatcher.LoadByLba(CurrentLba);
                     if (_cbData != 0)
                     {
@@ -689,8 +694,9 @@ public static class LibCd
                 _cdDataPending = false;
                 c.A0 = DataReady;
                 c.A1 = PublishStatus(m);
+                var setlocs = _setlocCount;
                 Dispatcher.Call(c, m, _cbReady);
-                AdvancePos(1);
+                if (setlocs == _setlocCount) AdvancePos(1);
                 Dispatcher.LoadByLba(CurrentLba);
                 if (!_cdDataPending) break;
             }
@@ -705,7 +711,7 @@ public static class LibCd
 
     private static void EnsureXaThread()
     {
-        if (_xaThread is { IsAlive: true }) return;
+        if (State.GuestClock.Virtual || _xaThread is { IsAlive: true }) return;
         _xaRun = true;
         _xaThread = new Thread(XaLoop) { IsBackground = true, Name = "CdXa" };
         _xaThread.Start();
@@ -721,23 +727,51 @@ public static class LibCd
     private static void XaLoop()
     {
         while (_xaRun)
-            if (_cddaPlaying && Runtime.Cd != null)
-            {
-                PumpCdda();
-                _xaWake.Reset();
-                _xaWake.Wait(8);
-            }
-            else if (_xaActive && !LibDs.Active && (_mode & 0x40) != 0 && Runtime.Cd != null)
-            {
-                PumpXa();
-                _xaWake.Reset();
-                _xaWake.Wait(8);
-            }
-            else
-            {
-                _xaWake.Reset();
-                _xaWake.Wait(50);
-            }
+        {
+            var pumped = PumpDiscAudio();
+            _xaWake.Reset();
+            _xaWake.Wait(pumped ? 8 : 50);
+        }
+    }
+
+    //0134. Held while the disc's audio moves on, so a save state can be taken or put
+    //back with this thread standing still.
+    internal static readonly object DiscAudioGate = new();
+
+    private static bool PumpDiscAudio()
+    {
+        lock (DiscAudioGate)
+        {
+            if (Runtime.Cd == null) return false;
+            if (_cddaPlaying) PumpCdda();
+            else if (_xaActive && !LibDs.Active && (_mode & 0x40) != 0) PumpXa();
+            else return false;
+            return true;
+        }
+    }
+
+    /// <summary>0134. The disc audio thread's work, on the caller's: what a run on
+    /// <see cref="State.GuestClock.Virtual"/> has in the thread's place.</summary>
+    internal static void PumpDiscAudioNow() => PumpDiscAudio();
+
+    /// <summary>0134. Why the drive is in the middle of something, or null. Disc audio
+    /// playing is not: its place on the disc is a number.</summary>
+    internal static string? Busy()
+    {
+        if (_inReadCb || _inSyncCb || _inDataCb) return "a disc callback is running";
+        if (_readActive && (_cbReady != 0 || _cbData != 0) && (_mode & 0x40) == 0) return "a disc read is under way";
+        lock (_syncQueue)
+            if (_syncQueue.Count > 0) return "a disc command is finishing";
+        lock (_events)
+            if (_events.Count > 0) return "a disc event is waiting";
+        return null;
+    }
+
+    /// <summary>0134. After a save state is put back: the thread, if its audio plays on.</summary>
+    internal static void AfterRestore()
+    {
+        if (_xaActive || _cddaPlaying) EnsureXaThread();
+        WakeXa();
     }
 
     private const int CddaFrames = 588;
@@ -791,14 +825,13 @@ public static class LibCd
         }
     }
 
-    private static readonly System.Diagnostics.Stopwatch _xaClock = System.Diagnostics.Stopwatch.StartNew();
     private static double _xaLastMs;
     private static double _xaCredit;
     private const double XaBurst = 16.0;
 
     private static void StartXaPacer()
     {
-        _xaLastMs = _xaClock.Elapsed.TotalMilliseconds;
+        _xaLastMs = State.GuestClock.NowMs;
         _xaCredit = XaBurst;
     }
 
@@ -810,7 +843,7 @@ public static class LibCd
         var useFilter = (_mode & 0x08) != 0;
         var scanned = 0;
 
-        var now = _xaClock.Elapsed.TotalMilliseconds;
+        var now = State.GuestClock.NowMs;
         _xaCredit += (now - _xaLastMs) * SectorsPerSecond / 1000.0;
         _xaLastMs = now;
         if (_xaCredit > XaBurst) _xaCredit = XaBurst;
@@ -878,6 +911,10 @@ public static class LibCd
     }
 
     private static int _int1Lba = -1;
+
+    //0119. A sector callback that issues a seek has moved the head; stepping past
+    //the sector it was handed would start the new read one sector late.
+    private static int _setlocCount;
     private static int _fifoLba = -1;
     private static int _fifoOff;
 
@@ -1206,6 +1243,7 @@ public static class LibCd
                         for (var i = 0; i < 4; i++) _pos[i] = m.ReadU8(param + (uint)i);
                     }
 
+                _setlocCount++;
                 _readActive = false;
                 lock (_dataIrqQueue)
                 {
