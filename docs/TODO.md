@@ -177,6 +177,11 @@ recompiled and running, following Verdite2's method but applied to this disc.
 
 ## Open questions
 
+- **King Alfred invisible in the final fight (#17)**: reported on v0.3.0, not
+  reproduced in any setup tried. What was ruled out, and what was not, is in "The
+  final boss" in `docs/GAME_INTERNALS.md`. Wanted: a save state made while he is
+  invisible.
+
 - Where `GAME.EXE` names `0x801E8308` as the module destination: no
   `lui`/`addiu` literal of it exists. The base is scored, and the run confirms
   it, but the loader is not read yet.

@@ -1079,6 +1079,52 @@ Not measured: a shop (none was reached), a ring row, and anything by eye. The
 panel's place against the item's model, the USE/CANCEL boxes and the shop's page
 are for the user to judge.
 
+## The final boss
+
+Area 27 (`fdat83`) is King Alfred: creature 0 at `0x80185DA8`, model `0xE4`, 5000
+HP. Seath is area 25 (`fdat77`), model `0xE5`. The game enters area 27 by a movie:
+with `u8 0x801BA9E5` at 1, the end of any in-game movie calls
+`func_8005C864(12)`, whose start position is in area 27.
+
+**He is see-through while he approaches, by the game's own design.** Target record
+`0x85` (handler slot 17, `0x801E87A0`) sets render mode 7 (additive, a quarter),
+light record 50 and a light blend of -12000, stepped by 64 a tick, so he glows at
+about three times the scene's light instead of standing solid. The fog there runs in a
+straight line from 6000 to 18000 units and ends near black, which adds nothing, so
+far off he cannot be seen at all. Every other record he uses draws him solid.
+
+**His model only just fits.** The model arena at `0x800C8954` is 317,440 bytes and
+his model 296,960, which leaves 20,452. `func_80040830` does nothing when the arena
+has no room and is asked again the next tick. A creature's model is wanted only while
+its tile is in the visibility grid (`0x801AEC84`, 25 x 25), so with him behind the
+player it may be dropped, and it is read from the disc again when he is back in view.
+
+### "First phase of final boss is invisible" (issue #17): not reproduced
+
+Reported on v0.3.0, Steam Deck under Proton. The check (2026-12/2027-01) freezes the
+world, takes the picture from the player's own eyes, sets his lifecycle
+(`0x80185DB1`) to 0, takes it again and counts the pixels that changed.
+With him in front of the player he was there in every sample:
+
+| build | setup | samples |
+|---|---|---|
+| this one | defaults | 61 of 61 |
+| v0.3.0 | defaults | 61 of 61 |
+| v0.3.0 | no Z-buffer, perspective, sub-pixel, smoothing or render distance, 4:3 | 45 of 45 |
+| v0.3.0 | 16:10 at 60 fps | 38 of 38 |
+| v0.3.0 | GL 3.3 backend | 43 of 43 |
+| v0.3.0 | GL 2.1 backend, past one emptying of the retained store | 43 of 43 |
+
+Also ruled out: the object depth pull v0.3.0 shipped (same picture with it off); the
+game's own route through the movie; the menu opened while he loads; and spells 1 to 9
+cast with him in front and behind (none took his model's memory). His light registers
+match the game's formula in 19 of 19 samples.
+
+Not tested: Windows or Proton itself, spells 10 and up, and a whole fight played by
+hand. Two things look like the bug and are not: a warp from the shell holds the pad
+until `release`, and a player who dies reloads into another area.
+**A save state made while he is invisible would settle it**: it holds the whole machine.
+
 ## The ending
 
 Read 2026-10-06 off the recompiled code; Verdite2's "The ending" in its
