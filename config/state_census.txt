@@ -32,6 +32,7 @@ Kf3.GearCompare: Enabled Heads Stats _buying _encoded _fromEnv _have _id _probe 
 Kf3.GeometryProbe: Calls SlotMarkers _byCallee _bySite _clocks _extra _frames _queued _rows _siteRows _stacks _timing _windowStart
 Kf3.GeometryProbe+Slot`1: Row
 # _reset is set on a load, which empties the retained store and the map at the next frame
+Kf3.FloorPlan: _known _walls _wallsArea
 Kf3.GpuWorld: Frames Mode OrderVertices Reasons Retained StoreResets Submissions _arm _attached _frame _hud _preview _reportAt _reset _scene _surfaceProbe
 Kf3.InputSection: BindingActions _installed
 Kf3.ItemEye: Enabled _flyFrames _flyPasses _flyPitches _placeProbeFrames _probe _probeTicks _queued
@@ -57,6 +58,9 @@ Kf3.MenuWorld: Enabled FadeVBlanks FogWords FrameCounters _arena _camera _clock 
 Kf3.MessageBoxHold: Enabled _calls _clock _probe _stepped _windowMs
 # the poses go with the retained store's generation
 Kf3.MoPose: ClipCarry Deferred Materialized PoseBuilds PoseHits PoseRefused Poses Stale _callees _check _mode _poseGeneration _queued _texels _touched
+# _walls is cleared with the area module; _planned is asked again with it
+Kf3.Minimap: _corner _cornerFromEnv _hidden _inWall _offPlan _onFloor _planWhole _planned _probe _probedAt _whole _wholeFromEnv
+Kf3.Minimap+Panel: Instance
 # Reprime on a load
 Kf3.ModelSmoothing: Enabled TableBase TableCount _armCalls _armFrames _backward _carried _clipCalls _clipCalls2 _clipFrames _clips _clock _cp _cr _cw _cx _cy _cz _drawn _drawnBy _id _inSlot _inTable _lengths _pp _pr _primed _probe _probeAt _pw _px _py _pz _reseek _snaps _tick _turns _wraps
 Kf3.ModelWalk: Callees Frames _callees _carry _check _facing _game _mode _queued
@@ -74,7 +78,7 @@ Kf3.Perspective: DrawOTag _copied _forced _frames _hits _misses _probe _roots _w
 Kf3.PlanarMirror: BaseTolerance _area _below _bias _clip _drawsAt _faces _halves _instances _level _mips _mirrorOf _mirrors _missedAt _moves _ms _noWater _own _plane _probe _queued _reportAt _ticks _trisAt _view _waterAt
 # one frame's assembly
 Kf3.PolyAssembler: ArmCalls CullDropped CullKept HudCalls HudEnabled HudModelCalls InArm InHud InPreview LitCalls LitEnabled MapCalls MapEnabled PreviewCalls ScreenAligned ScreenFractional ScreenVertices _cacheDepth _depthQueued _hudCheck _litCheck _litExhausted _litKinds _mapCheck _mapExhausted _mapKinds _mapSeen _mode _queuedHud _queuedLit _queuedMap _rangeSize _zeroFogRange
-Kf3.PortSettings: All AmbientOcclusion Anisotropy Ao AoNormals AoQuality Aspect Aspects AutoReloadOn AutoReloadSlot Bands Billboards Controls ControlsRow Display EnemyTurnSpeed EnemyTurnTrack EnhanceDistance FilterRows FocusPauseOn Fog FrameRate FrameRateRow GearCompareOn Gyro GyroAimOn HudAnchor InstantMouseLook InvertedCamera ItemTurnGyro ItemTurnOn Language Menu MenuPointer MenuWorld MessageFade Mipmaps MouseLook MouseLookSens MouseSens MouseTurn MurkyWater NeighbourBlend Pacing Pages PerPixel Perspective Planar RateRows Rates Reaches RenderDist RenderDistanceRow RenderFade Resolution RumbleHd RumbleOn RumbleRow Scales SceneSwitches Shading SlotSteps SmoothCamera SmoothModels StickAccel StickLook StickSens StickTurn Subpixel Taps TexScroll TextureFilter Water WaterWaves ZBuffer _installed
+Kf3.PortSettings: _installed All AmbientOcclusion Anisotropy Ao AoNormals AoQuality Aspect Aspects AutoReloadOn AutoReloadSlot Bands Billboards Controls ControlsRow Corners Display EnemyTurnSpeed EnemyTurnTrack EnhanceDistance FilterRows FocusPauseOn Fog FrameRate FrameRateRow GearCompareOn Gyro GyroAimOn HudAnchor InstantMouseLook InvertedCamera ItemTurnGyro ItemTurnOn Language Menu MenuPointer MenuWorld MessageFade MinimapCorner MinimapWhole Mipmaps MouseLook MouseLookSens MouseSens MouseTurn MurkyWater NeighbourBlend Pacing Pages PerPixel Perspective Planar RateRows Rates Reaches RenderDist RenderDistanceRow RenderFade Resolution RumbleHd RumbleOn RumbleRow Scales SceneSwitches Shading SlotSteps SmoothCamera SmoothModels StickAccel StickLook StickSens StickTurn Subpixel Taps TexScroll TextureFilter Water WaterWaves ZBuffer
 Kf3.PrimBufferProbe: _capacity _frames _nearStarved _on _peak _ranOut _usedSum _windowStart
 Kf3.ProfilerKnown: Table
 Kf3.RateCensus: _done _framesMark _idle _idleIntervals _prev _prevIdle _seconds _start

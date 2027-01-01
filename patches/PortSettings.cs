@@ -301,6 +301,22 @@ public static class PortSettings
         Usable = () => AutoReload.Enabled, Ui = Ui.Combo,
     };
 
+    static readonly double[] Corners = [Minimap.Off, Minimap.TopLeft, Minimap.TopRight, Minimap.BottomLeft, Minimap.BottomRight];
+
+    public static readonly PortSetting MinimapCorner = new()
+    {
+        Key = Minimap.CornerKey, Envs = ["KF3_MINIMAP"], Label = "Minimap",
+        Tip = "A map of the area in a corner of the picture. N hides and shows it.",
+        Page = Gameplay, MenuLabel = "MINIMAP", Steps = Corners,
+        MenuValue = Named(Corners, "OFF", "TOP LEFT", "TOP RIGHT", "BOTTOM LEFT", "BOTTOM RIGHT"),
+        Names = ["Off", "Top left", "Top right", "Bottom left", "Bottom right"],
+        Default = Minimap.Off, Live = () => Minimap.Corner, Apply = v => Minimap.SetCorner((int)v), Ui = Ui.Combo,
+    };
+
+    public static readonly PortSetting MinimapWhole = Switch(Minimap.WholeKey, "KF3_MINIMAP_WHOLE", "Show the whole area",
+        null, null, () => Minimap.Whole, Minimap.SetWhole, false,
+        tip: "Off, only the rooms you have been in are drawn.", usable: () => Minimap.Corner != Minimap.Off);
+
     public static readonly PortSetting GearCompareOn = Switch(GearCompare.OnKey, "KF3_GEARCOMPARE", "Compare gear",
         Gameplay, "COMPARE GEAR", () => GearCompare.Enabled, GearCompare.SetEnabled, true,
         tip: "Choosing equipment or browsing a shop shows every stat the item would change, now and after.");
@@ -492,7 +508,7 @@ public static class PortSettings
         Display, Resolution, Aspect, HudAnchor, FrameRateRow,
         TextureFilter, PerPixel, AmbientOcclusion, Shading,
         RenderDistanceRow, Fog, Water,
-        Language, AutoReloadOn, GearCompareOn, EnemyTurnSpeed,
+        Language, AutoReloadOn, MinimapCorner, GearCompareOn, EnemyTurnSpeed,
         ControlsRow, InvertedCamera, StickSens, MouseSens, Gyro, RumbleRow,
     ];
 
@@ -502,7 +518,7 @@ public static class PortSettings
         Display, Resolution, Aspect, HudAnchor, Anisotropy, Mipmaps, PerPixel, Ao, NeighbourBlend, Shading, Perspective, Subpixel, ZBuffer, Billboards, MenuWorld,
         Pacing, FrameRate, SmoothCamera, SmoothModels, TexScroll,
         Fog, RenderDist, RenderFade, Planar, MurkyWater, WaterWaves, AoNormals, AoQuality, EnhanceDistance,
-        Controls, StickAccel, InvertedCamera, StickTurn, StickLook, MouseTurn, MouseLookSens, AutoReloadOn, AutoReloadSlot, GearCompareOn, EnemyTurnSpeed, EnemyTurnTrack, FocusPauseOn, MessageFade, MouseLook, InstantMouseLook, MenuPointer,
+        Controls, StickAccel, InvertedCamera, StickTurn, StickLook, MouseTurn, MouseLookSens, AutoReloadOn, AutoReloadSlot, MinimapCorner, MinimapWhole, GearCompareOn, EnemyTurnSpeed, EnemyTurnTrack, FocusPauseOn, MessageFade, MouseLook, InstantMouseLook, MenuPointer,
         ItemTurnOn, ItemTurnGyro, GyroAimOn, RumbleOn, RumbleHd, Language,
     ];
 
