@@ -46,7 +46,7 @@ Kf3.JapaneseMenuText: ChoiceCalls MessageBuilderCalls MessageBuilders SiteGroups
 Kf3.JapaneseMix: StreamPaths TimMagic
 Kf3.JapaneseProgram: CallerSaved
 Kf3.JapaneseTitle: Logo _draws _fileChecked _japanese _probe _queued _titleFile
-Kf3.KeyLayout: Superseded _escHeld
+Kf3.KeyLayout: Superseded _escHeld _menuQueued
 Kf3.LoopPacing: Enabled _bound _calls _capWarned _clock _inRedraw _lostWarned _probe _probeAt _queued _redraws _stage15
 Kf3.MapCoverage: Markers _have _hits _inArm _inHud _installed _names _packets _pending _probe _spans _start _targets _vertices _warnedMap _windowStart
 Kf3.MapCoverage+Slot`1: Id

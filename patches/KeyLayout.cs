@@ -1,7 +1,12 @@
+using System.Reflection;
 using RecompOne.Runtime.Config;
+using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Events;
 using RecompOne.Runtime.Hardware;
+using RecompOne.Runtime.Host;
 using RecompOne.Runtime.Host.Window;
+using RecompOne.Runtime.Memory;
+using RecompOne.Runtime.Modding;
 using Silk.NET.Input;
 using Rt = RecompOne.Runtime.Runtime;
 
@@ -134,7 +139,62 @@ public static class KeyLayout
         KeyLayoutApply.Install();
         Event.AddListener<KeyboardEvent>(OnKey);
         Event.AddListener(_escape);
+        HookAttach.OnOverlayLoad("menu strafe keys", AttachMenu, "A and D do not move left and right in the menus.");
     }
+
+    // ---- The strafe keys in a menu ---------------------------------------------
+    //
+    // A and D are L1 and R1, and the menus read Left and Right: the warp picker's
+    // columns, a shop's quantity, a setting's value. W and S are Up and Down and
+    // worked, so half of W A S D did nothing there. Every menu reads the pad
+    // through one routine and play never does, so the keys are changed in what it
+    // returns. The keyboard's only: a pad's own L1 and R1 stay what they are.
+
+    const uint MenuPadRead = 0x800279A4;    // () -> PadRead's word, 1 = pressed
+
+    // libetc's PadRead bits.
+    const uint PadLeft = 1u << 15, PadRight = 1u << 13, PadL1 = 1u << 2, PadR1 = 1u << 3, PadSelect = 1u << 8;
+
+    static readonly ModInfo _self = new()
+    {
+        Id = "kf3.menustrafekeys",
+        Name = "Strafe keys in menus",
+        Version = "1.0",
+        Author = "Verdite3",
+        Description = "The keys that strafe move left and right in the menus.",
+    };
+
+    static bool _menuQueued;
+
+    static bool AttachMenu()
+    {
+        SymbolRegistry.Build();
+        var read = SymbolRegistry.Resolve("game", null, MenuPadRead);
+        if (read == null) return false;
+        if (!_menuQueued)
+        {
+            _menuQueued = true;
+            HookManager.AddPost(_self, read, typeof(KeyLayout).GetMethod(nameof(AfterMenuPadRead), BindingFlags.Public | BindingFlags.Static)!);
+        }
+        HookManager.Commit();
+        return HookAttach.Installed(read);
+    }
+
+    public static void AfterMenuPadRead(CpuContext c, IMemory m) =>
+        c.V0 = InMenu(c.V0, KeyHeld(ConfigManager.Game.Keys.L1), KeyHeld(ConfigManager.Game.Keys.R1));
+
+    /// <summary>The menus' pad word with a strafe key's shoulder button turned into its
+    /// direction. Select with a shoulder button turns an item's picture, so that
+    /// pair is left alone.</summary>
+    static uint InMenu(uint pad, bool strafeLeft, bool strafeRight)
+    {
+        if ((pad & PadSelect) != 0) return pad;
+        if (strafeLeft && (pad & PadL1) != 0) pad = pad & ~PadL1 | PadLeft;
+        if (strafeRight && (pad & PadR1) != 0) pad = pad & ~PadR1 | PadRight;
+        return pad;
+    }
+
+    static bool KeyHeld(string name) => Enum.TryParse(name, true, out Key key) && HostWindow.IsKeyDown(key);
 
     // ---- Escape, the menu's second key ----------------------------------------
     //
