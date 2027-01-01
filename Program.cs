@@ -174,6 +174,13 @@ Kf3.Minimap.Configure(Environment.GetEnvironmentVariable("KF3_MINIMAP"),
                       Environment.GetEnvironmentVariable("KF3_MINIMAP_WHOLE"),
                       Environment.GetEnvironmentVariable("KF3_MINIMAP_PROBE"));
 Kf3.Minimap.Install();
+
+// Two weapons, two attack spells and five slots for spells and items, off until chosen
+// (docs/QUICK_SLOTS.md).
+Kf3.QuickSlots.QuickSlots.Configure(Environment.GetEnvironmentVariable("KF3_QUICKSLOTS"),
+                                    Environment.GetEnvironmentVariable("KF3_QUICKSLOTS_FADE"),
+                                    Environment.GetEnvironmentVariable("KF3_QUICKSLOTS_PROBE"));
+Kf3.QuickSlots.QuickSlots.Install();
 Kf3.StageProbe.Install();
 Kf3.GeometryProbe.Install();
 Kf3.SceneCensus.Install();

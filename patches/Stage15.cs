@@ -288,6 +288,7 @@ public static class Stage15
         Call(c, mem, Site.SoundService);
         if (real is { } back) CameraBlock.Build(c, mem, back);
         Minimap.WorldDrawn(mem);
+        QuickSlots.QuickSlots.WorldDrawn(mem);
 
         c.RA = mem.ReadU32(sp + 0x34u);
         c.S0 = mem.ReadU32(sp + 0x30u);

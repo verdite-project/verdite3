@@ -78,7 +78,16 @@ Kf3.Perspective: DrawOTag _copied _forced _frames _hits _misses _probe _roots _w
 Kf3.PlanarMirror: BaseTolerance _area _below _bias _clip _drawsAt _faces _halves _instances _level _mips _mirrorOf _mirrors _missedAt _moves _ms _noWater _own _plane _probe _queued _reportAt _ticks _trisAt _view _waterAt
 # one frame's assembly
 Kf3.PolyAssembler: ArmCalls CullDropped CullKept HudCalls HudEnabled HudModelCalls InArm InHud InPreview LitCalls LitEnabled MapCalls MapEnabled PreviewCalls ScreenAligned ScreenFractional ScreenVertices _cacheDepth _depthQueued _hudCheck _litCheck _litExhausted _litKinds _mapCheck _mapExhausted _mapKinds _mapSeen _mode _queuedHud _queuedLit _queuedMap _rangeSize _zeroFogRange
-Kf3.PortSettings: _installed All AmbientOcclusion Anisotropy Ao AoNormals AoQuality Aspect Aspects AutoReloadOn AutoReloadSlot Bands Billboards Controls ControlsRow Corners Display EnemyTurnSpeed EnemyTurnTrack EnhanceDistance FilterRows FocusPauseOn Fog FrameRate FrameRateRow GearCompareOn Gyro GyroAimOn HudAnchor InstantMouseLook InvertedCamera ItemTurnGyro ItemTurnOn Language Menu MenuPointer MenuWorld MessageFade MinimapCorner MinimapWhole Mipmaps MouseLook MouseLookSens MouseSens MouseTurn MurkyWater NeighbourBlend Pacing Pages PerPixel Perspective Planar RateRows Rates Reaches RenderDist RenderDistanceRow RenderFade Resolution RumbleHd RumbleOn RumbleRow Scales SceneSwitches Shading SlotSteps SmoothCamera SmoothModels StickAccel StickLook StickSens StickTurn Subpixel Taps TexScroll TextureFilter Water WaterWaves ZBuffer
+Kf3.PortSettings: All AmbientOcclusion Anisotropy Ao AoNormals AoQuality Aspect Aspects AutoReloadOn AutoReloadSlot Bands Billboards Controls ControlsRow Corners Display EnemyTurnSpeed EnemyTurnTrack EnhanceDistance FilterRows FocusPauseOn Fog FrameRate FrameRateRow GearCompareOn Gyro GyroAimOn HudAnchor InstantMouseLook InvertedCamera ItemTurnGyro ItemTurnOn Language Menu MenuPointer MenuWorld MessageFade MinimapCorner MinimapWhole Mipmaps MouseLook MouseLookSens MouseSens MouseTurn MurkyWater NeighbourBlend Pacing Pages PerPixel Perspective Planar QuickSlotsFade QuickSlotsMode RateRows Rates Reaches RenderDist RenderDistanceRow RenderFade Resolution RumbleHd RumbleOn RumbleRow Scales SceneSwitches Shading SlotModes SlotSteps SmoothCamera SmoothModels StickAccel StickLook StickSens StickTurn Subpixel Taps TexScroll TextureFilter Water WaterWaves ZBuffer _installed
+# which item's picture is kept is decided by the disc, not the game
+Kf3.QuickSlots.Cards: _items _pictureMs _pictures _textures
+Kf3.QuickSlots.Cards+Face: Blank
+Kf3.QuickSlots.Cards+Panel: Instance
+Kf3.QuickSlots.ItemPicture: Lights
+Kf3.QuickSlots.PadSlots: DpadPresses Layouts Scheme _held _next _polledMs _pretended
+# _loadout and _wanted ride in the state (InStates)
+Kf3.QuickSlots.QuickSlots: Hooks _fade _fadeFromEnv _lastAsked _loadout _mode _modeFromEnv _probe _wanted
+Kf3.QuickSlots.SlotKeys: Rows _asking _every _keys
 Kf3.PrimBufferProbe: _capacity _frames _nearStarved _on _peak _ranOut _usedSum _windowStart
 Kf3.ProfilerKnown: Table
 Kf3.RateCensus: _done _framesMark _idle _idleIntervals _prev _prevIdle _seconds _start

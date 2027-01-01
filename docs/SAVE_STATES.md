@@ -45,7 +45,7 @@ A static field that describes the running game must be one of these:
 |---|---|
 | remembered from the game: a position to smooth from, a cached mesh | mark it `[Remembered]`; a load puts it back to its value at boot |
 | the same, but needing more than that | listen for `StateRestoredEvent` |
-| the player's own data the port keeps outside guest RAM | an `IStateCompanion`, a block of its own in the file: the waves' clock |
+| the player's own data the port keeps outside guest RAM | an `IStateCompanion`, a block of its own in the file: the waves' clock, the quick slots |
 | written by the port into guest RAM and left there | `GuestEdits.Register`: withdrawn while a state is made, written again after a load, so a setting changed later finds no stale write in a state |
 
 A time taken from the game's clock must read `GuestClock.NowMs`, which a load moves.

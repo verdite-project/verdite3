@@ -36,6 +36,9 @@ kept.
 | `KF3_MINIMAP` | `0` to `4`: the minimap off, or top left, top right, bottom left, bottom right. Settings ▸ Gameplay, kept as `kf3.minimap`; the variable wins (`docs/MINIMAP.md`) | off |
 | `KF3_MINIMAP_WHOLE` | `1`: the whole area, not only the rooms entered. Kept as `kf3.minimap.whole` | off |
 | `KF3_MINIMAP_PROBE` | `1`: a line a second: tiles, walls and save points shown, and what was drawn under the player on each frame; `2`: the plan too, in text | off |
+| `KF3_QUICKSLOTS` | `0` to `3`: the quick slots off, on, on with R1 and L1 to attack and cast, or with R2 and L2. Settings ▸ Gameplay, kept as `kf3.quickslots`; the variable wins (`docs/QUICK_SLOTS.md`) | off |
+| `KF3_QUICKSLOTS_FADE` | `0`: the cards stay bright when nothing changes. Kept as `kf3.quickslots.fade` | on |
+| `KF3_QUICKSLOTS_PROBE` | `1`: a line for each swap, step, use and slot filled | off |
 | `KF3_MAPKEY` | `0`: M and the pad's touchpad do nothing. On, they open the map of the area the player is in when its item is held (PIXY'S MAP, else MAP OF VERDITE in areas 0..11); `docs/GAME_INTERNALS.md`, "The maps" | on |
 | `KF3_MAPKEY_TEST` | `seconds`: open the map that long into the first area, as a press would; a test, not for play | none |
 | `KF3_FPS` | frame pacing: the picture's rate, or `off` for uncapped; unset is the kept rate (`kf3.fps`), else 144. Pacing is turned off only in Settings ▸ Testing (kept as `kf3.pacing=0`) | 144 (2026-10-06) |

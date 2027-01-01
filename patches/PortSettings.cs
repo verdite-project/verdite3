@@ -317,6 +317,26 @@ public static class PortSettings
         null, null, () => Minimap.Whole, Minimap.SetWhole, false,
         tip: "Off, only the rooms you have been in are drawn.", usable: () => Minimap.Corner != Minimap.Off);
 
+    static readonly double[] SlotModes =
+        [QuickSlots.QuickSlots.Off, QuickSlots.QuickSlots.OriginalPad, QuickSlots.QuickSlots.ShoulderPad, QuickSlots.QuickSlots.TriggerPad];
+
+    public static readonly PortSetting QuickSlotsMode = new()
+    {
+        Key = QuickSlots.QuickSlots.ModeKey, Envs = ["KF3_QUICKSLOTS"], Label = "Quick slots",
+        Tip = "Two weapons, two attack spells and five slots for spells or items, ready without the menu. " +
+              "The equipment menu asks which slot each goes in. On a pad, the d-pad's right and left swap the weapon and " +
+              "the spell, its down and up step through the slots, and Select uses the current one.",
+        Page = Gameplay, MenuLabel = "QUICK SLOTS", Steps = SlotModes,
+        MenuValue = Named(SlotModes, "OFF", "ON", "R1 L1 TO FIGHT", "R2 L2 TO FIGHT"),
+        Names = ["Off", "On", "On, R1 attacks and L1 casts", "On, R2 attacks and L2 casts"],
+        Default = QuickSlots.QuickSlots.Off, Live = () => QuickSlots.QuickSlots.Mode,
+        Apply = v => QuickSlots.QuickSlots.SetMode((int)v), Ui = Ui.Combo,
+    };
+
+    public static readonly PortSetting QuickSlotsFade = Switch(QuickSlots.QuickSlots.FadeKey, "KF3_QUICKSLOTS_FADE", "Fade the slots when idle",
+        null, null, () => QuickSlots.QuickSlots.Fades, QuickSlots.QuickSlots.SetFade, true,
+        usable: () => QuickSlots.QuickSlots.Mode != QuickSlots.QuickSlots.Off);
+
     public static readonly PortSetting GearCompareOn = Switch(GearCompare.OnKey, "KF3_GEARCOMPARE", "Compare gear",
         Gameplay, "COMPARE GEAR", () => GearCompare.Enabled, GearCompare.SetEnabled, true,
         tip: "Choosing equipment or browsing a shop shows every stat the item would change, now and after.");
@@ -508,7 +528,7 @@ public static class PortSettings
         Display, Resolution, Aspect, HudAnchor, FrameRateRow,
         TextureFilter, PerPixel, AmbientOcclusion, Shading,
         RenderDistanceRow, Fog, Water,
-        Language, AutoReloadOn, MinimapCorner, GearCompareOn, EnemyTurnSpeed,
+        Language, AutoReloadOn, MinimapCorner, QuickSlotsMode, GearCompareOn, EnemyTurnSpeed,
         ControlsRow, InvertedCamera, StickSens, MouseSens, Gyro, RumbleRow,
     ];
 
@@ -518,7 +538,7 @@ public static class PortSettings
         Display, Resolution, Aspect, HudAnchor, Anisotropy, Mipmaps, PerPixel, Ao, NeighbourBlend, Shading, Perspective, Subpixel, ZBuffer, Billboards, MenuWorld,
         Pacing, FrameRate, SmoothCamera, SmoothModels, TexScroll,
         Fog, RenderDist, RenderFade, Planar, MurkyWater, WaterWaves, AoNormals, AoQuality, EnhanceDistance,
-        Controls, StickAccel, InvertedCamera, StickTurn, StickLook, MouseTurn, MouseLookSens, AutoReloadOn, AutoReloadSlot, MinimapCorner, MinimapWhole, GearCompareOn, EnemyTurnSpeed, EnemyTurnTrack, FocusPauseOn, MessageFade, MouseLook, InstantMouseLook, MenuPointer,
+        Controls, StickAccel, InvertedCamera, StickTurn, StickLook, MouseTurn, MouseLookSens, AutoReloadOn, AutoReloadSlot, MinimapCorner, MinimapWhole, QuickSlotsMode, QuickSlotsFade, GearCompareOn, EnemyTurnSpeed, EnemyTurnTrack, FocusPauseOn, MessageFade, MouseLook, InstantMouseLook, MenuPointer,
         ItemTurnOn, ItemTurnGyro, GyroAimOn, RumbleOn, RumbleHd, Language,
     ];
 

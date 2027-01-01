@@ -855,7 +855,8 @@ main loop stopped.
 **Closing.** The viewer closes on any pad button (`func_800279A4`, after two
 frames), then `func_80027A70` and `func_80027A40`, which waits for the release.
 
-**Select** is not a map here: its handler `func_80019F58(3)` is an empty stub.
+**Select** is not a map here: `func_80019F58(3)` is an empty stub, and Select uses the
+equipment menu's last row (`docs/QUICK_SLOTS.md`).
 
 **What the map shows** is the record of rooms entered, `0x801B56CC`, and the tile and room
 tables behind it are in [MINIMAP.md](MINIMAP.md).

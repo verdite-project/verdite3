@@ -96,6 +96,13 @@ public sealed class GameplaySection : ISettingsSection
         PortSettings.Draw(PortSettings.MinimapWhole);
         ImGui.Unindent();
 
+        // Weapons, spells and items at hand without the menu, and their keys (docs/QUICK_SLOTS.md).
+        PortSettings.Draw(PortSettings.QuickSlotsMode);
+        ImGui.Indent();
+        PortSettings.Draw(PortSettings.QuickSlotsFade);
+        if (QuickSlots.QuickSlots.Mode != QuickSlots.QuickSlots.Off) QuickSlots.SlotKeys.Draw();
+        ImGui.Unindent();
+
         // Verdite2's GearCompare: every stat an equip or a purchase would change.
         PortSettings.Draw(PortSettings.GearCompareOn);
 

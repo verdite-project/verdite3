@@ -157,6 +157,7 @@ grouped by subject, a page short of six rows being fine, on the user's word,
 | GAMEPLAY | LANGUAGE | ENGLISH, JAPANESE, RESTART | `verdite.language` (`ja`, or no key for English): the Japanese text, videos and pad buttons from the player's own Japanese disc, at the next start (`docs/JAPANESE.md`, `docs/INPUT.md`); locked by `KF3_LANGUAGE` |
 | | RELOAD ON DEATH | ON, OFF | |
 | | MINIMAP | OFF, TOP LEFT … BOTTOM RIGHT | `kf3.minimap` (`docs/MINIMAP.md`); the whole area or the rooms entered stays in the Settings window |
+| | QUICK SLOTS | OFF, ON, R1 L1 TO FIGHT, R2 L2 TO FIGHT | `kf3.quickslots` (`docs/QUICK_SLOTS.md`); the fade and the keys stay in the Settings window |
 | | COMPARE GEAR | ON, OFF | `kf3.gearcompare.enabled` |
 | | ENEMY TURN | ORIGINAL, X1.25 … X8 | `kf3.enemyturn` (GAME_INTERNALS, "Enemies turn faster"); tracking while standing stays in the Settings window |
 | CONTROLS | CONTROLS | 2D, 2D ACCEL, 3D | `kf3.controls` and `kf3.analog.accel`: setup's turning page as a row; 3D clears the acceleration, as setup's tank option does (`docs/INPUT.md`, "2D and 3D controls") |

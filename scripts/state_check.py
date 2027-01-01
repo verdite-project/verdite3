@@ -130,6 +130,15 @@ def crossed(rows: list[At], save: int) -> str | None:
         else "never crossed"
 
 
+HANDS = 0x801B25AC   # the slot's spell and item, a byte, and the weapon
+
+
+def swap_waits(rows: list[At], save: int) -> str | None:
+    """A weapon swap was asked for in a swing, waits at the save, and happens after it."""
+    at, end = rows[save].word(HANDS) >> 24, rows[-1].word(HANDS) >> 24
+    return None if (at, end) == (0, 1) else f"weapon {at} at the save and {end} at the end"
+
+
 # How each start is made: environment for a run that ends with a state in slot 0. One with
 # "from" plays on from another start.
 STARTS: dict[str, dict[str, str]] = {
@@ -152,6 +161,11 @@ CASES = [
          watch=tuple(EFFECTS + i * EFFECT_STRIDE for i in range(8)), proves=effect_out),
     Case("classic", "card", inputs="Square,Up", env=(("KF3_WAVES", "0"), ("KF3_MODELWALK", "0"), ("KF3_POLYASM", "0"),
                                                        ("KF3_STAGE15", "0"), ("KF3_GPU_WORLD", "0"))),
+    # Quick slots: a swap that waits for a swing's end, then a step and a use.
+    Case("slots", "card", inputs="", pokes=((1, "poke:800C85E8,01010101"), (1, "quick:weapon=1"), (1, "quick:slot2=item:104"),
+                                            (1, "poke:800C8650,03030303"), (2, "hold:Square"), (4, "hold:"),
+                                            (6, "quick:swapweapon"), (45, "quick:next"), (50, "quick:use")),
+         save=10, watch=(HANDS,), env=(("KF3_QUICKSLOTS", "1"),), proves=swap_waits),
     # A menu opened and closed: the save is of the first tick after it.
     Case("menu", "card", inputs="", pokes=((5, "pulse:Circle"),), save=7, log="back in the loop"),
 ]

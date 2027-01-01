@@ -48,7 +48,7 @@ static class StateShell
         AgentServer.FastVerbs["states"] = Verb;
         foreach (var part in (Verdite.Core.Game.Env("STATE_SCRIPT") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
-            var p = part.Split(':');
+            var p = part.Split(':', 3);
             _script.Enqueue(new Step(long.Parse(p[0], CultureInfo.InvariantCulture), p[1], p.Length > 2 ? p[2] : ""));
         }
         if (Verdite.Core.Game.Env("STATE_TRACE") is { Length: > 0 } path) _trace = new StreamWriter(path);
@@ -160,6 +160,7 @@ static class StateShell
             case "release": SceneDriver.Release(); break;   // from the hold a warp leaves
             case "goto": Console.WriteLine($"[KF3] states: {AgentServer.DoGoto(parts)}"); break;
             case "freeze": AgentServer.DoPause("on"); break;   // for a picture of this tick
+            case "quick": Console.WriteLine($"[KF3] states: {QuickSlots.QuickSlots.Ask(step.Arg)}"); break;
             case "kill": AutoReload.Simulate(); break;
             case "ram": File.WriteAllBytes(step.Arg, ((PSMemory)m).Snapshot()); break;
             case "poke":
