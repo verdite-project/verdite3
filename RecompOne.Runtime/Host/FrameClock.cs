@@ -1,12 +1,8 @@
-using System.Diagnostics;
-
 namespace RecompOne.Runtime.Host;
 
 internal static class FrameClock
 {
     private const int SlipFrames = 8;
-
-    private static readonly Stopwatch _clock = Stopwatch.StartNew();
 
     private static double _due;
     private static long _count;
@@ -32,7 +28,13 @@ internal static class FrameClock
     //game clock hanging off it -- so the host ceiling below must never touch it.
     public static double FrameMs => Sdk.LibGpu.Pal ? 1000.0 / 50.0 : 1000.0 / 60.0;
 
-    public static double Now => _clock.Elapsed.TotalMilliseconds;
+    //0134. The host's own time, for the present and the counters. The vblank grid (_due)
+    //is the machine's and is kept on its clock, which a save state sets back.
+    private static readonly System.Diagnostics.Stopwatch _host = System.Diagnostics.Stopwatch.StartNew();
+
+    public static double Now => _host.Elapsed.TotalMilliseconds;
+
+    private static double GuestNow => State.GuestClock.NowMs;
 
     public static long Count => _count;
 
@@ -40,7 +42,7 @@ internal static class FrameClock
 
     public static int Catch()
     {
-        var now = Now;
+        var now = GuestNow;
 
         if (_due <= 0.0)
         {
@@ -60,14 +62,14 @@ internal static class FrameClock
 
     public static void Force()
     {
-        var now = Now;
+        var now = GuestNow;
         _count++;
         _due = now + FrameMs;
     }
 
     public static void Resync()
     {
-        _due = Now + FrameMs;
+        _due = GuestNow + FrameMs;
         _nextFrameMs = Now;
     }
 
@@ -146,7 +148,9 @@ internal static class FrameClock
     {
         var now = Now;
 
-        var frameMs = CeilingMs;
+        //0112. Turbo already forces the vblank wait; the present's own ceiling
+        //would otherwise still hold it to the target rate.
+        var frameMs = Interrupts.Turbo ? 0.0 : CeilingMs;
         if (frameMs <= 0.0)
         {
             //Off. Keep the grid on the present, so that turning it back on does
