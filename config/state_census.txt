@@ -1,0 +1,261 @@
+# Every static field of the port, Verdite Core and the runtime that can change and is neither
+# [Remembered] nor in a class a save state holds whole. KF3_STATE_AUDIT=1 fails on one that is
+# missing here. Before adding a line, answer: does it describe the running game? If so it is
+# [Remembered], or rides in the state (IStateCompanion), or a StateRestoredEvent listener deals
+# with it and the line says so. What has no note is a setting, a hook's bookkeeping, a probe's
+# counters, host input or window state, or scratch used up within one frame.
+# See "The audit" in docs/SAVE_STATES.md. KF3_STATE_AUDIT=list prints what is not here yet.
+
+# the newest module's name: a load that changes the area raises its load event
+Kf3.AgentBeacon: _lastEmit _loopMs _on _overlay
+Kf3.AgentServer: Buttons FastVerbs HelpCommands Port _fast _paused _pressBits _pressUntil
+Kf3.Analog: AnalogLook AnalogMove CameraInstantStop Enabled InvertForward InvertPitch InvertStrafe InvertTurn LastLook LastMouse LastMove LookAccel LookAccelMax LookAccelTime LookCurve LookDeadzone LookFrames MoveCurve MoveDeadzone MoveFrames MoveSens PitchSens StickEase Tank TurnSens _fromEnv _queued
+Kf3.AnalogProbe: BitNames MaskNames On Seconds _dumped _frames _fromEnv _lastPitch _lastTick _lastYaw _lookSeen _mousePitchSum _mouseTicks _mouseTurnSum _moveSeen _pitchStepSum _queued _windowStart _yawStepSum _yawSteps
+# _sawAlive is set by its own listener: a state always holds a character
+Kf3.AutoReload: Deaths Delay Enabled Reloads Slot Status _onFromEnv _sawAlive _slotFromEnv _warnedNoSave
+Kf3.AutoStart: NewGame Slot Status _done _inject _overlay
+Kf3.BillboardFacing: Flames Sprites _setting
+Kf3.BootExe: _ending _spent
+Kf3.Bow: Reads
+Kf3.CameraBlock: _check _mode _queued
+Kf3.CrossProbe: _after _before _clock _draws _gpuFrames _last _loadAt _loaded _on _prims _print1 _print2 _retained _submitted _tinted _tris
+# one frame's classification
+Kf3.CullCone: Enabled Factor _added _behind _cos _epilogue _forced _forcedFactor _frames _last _lit _map _measure _mem _oracle _s5 _s5w _sin _stackBase _stock _trigCtx _wide _windowStart
+Kf3.EndingHold: Enabled ExitToTitle _movie
+Kf3.EnemyTurn: Multiplier Track _all _fromEnv _hooked _probe _queued _sites _stageHooked _trace _trackFromEnv _windowStart
+# restarted by RestartOnTick after every load
+Kf3.FramePacing: Boundary DrawOTag Enabled Frozen FrozenFraction LogicHz Measured Stages TargetFps Ticks Turbo VSyncThunk _clock _due _fallbackNextMs _fallbackSaid _fallbackTicks _frames _gateHooked _hostFps _inGame _iterationTicks _lastBoundaryMs _logicClockMs _logicCredit _otHooked _packetsIdle _packetsIdleFrames _packetsTick _packetsTickFrames _pauseWhen _paused _probe _sites _stageHooked _tickThisFrame _vsHooked _vsyncCalls _wdStart _windowFrames _windowPresentsMark _windowStageRuns _windowStageSkips _windowStart _windowTicks
+Kf3.FullCard: Enabled
+Kf3.GameplaySection: _installed
+# an open menu's, and none is open at the safe point
+Kf3.GearCompare: Enabled Heads Stats _buying _encoded _fromEnv _have _id _probe _row _rows _slot
+Kf3.GeometryProbe: Calls SlotMarkers _byCallee _bySite _clocks _extra _frames _queued _rows _siteRows _stacks _timing _windowStart
+Kf3.GeometryProbe+Slot`1: Row
+# _reset is set on a load, which empties the retained store and the map at the next frame
+Kf3.GpuWorld: Frames Mode OrderVertices Reasons Retained StoreResets Submissions _arm _attached _frame _hud _preview _reportAt _reset _scene _surfaceProbe
+Kf3.InputSection: BindingActions _installed
+Kf3.ItemEye: Enabled _flyFrames _flyPasses _flyPitches _placeProbeFrames _probe _probeTicks _queued
+Kf3.ItemTurn: Enabled UseGyro _clock _drawn _fromEnv _gyroFrames _mouseFrames _probe _probeAt _queued _stickFrames _test _testClock _testing _undone
+Kf3.JapaneseButtons: _mouseWasCaptured _queued
+Kf3.JapaneseDisc: _active _choice _dryRun _japanese _jpDiscPath _jpFiles _plan _planTried _probe _storeReady _usFiles
+Kf3.JapaneseFontAtlas: UsBlanks
+# the atlas's cells and the messages dropped by its own listener; the rest is one call's
+Kf3.JapaneseMenu: AttributeIconReturns SpellListKinds _atlas _buffers _built _choice _clock _englishDraws _greyCall _iconsLeftOut _japaneseDraws _map _nextReportMs _probe _program _queued _reportedDraws _translated _untranslated _vblank
+Kf3.JapaneseMenuText: ChoiceCalls MessageBuilderCalls MessageBuilders SiteGroups Tables WordTables
+Kf3.JapaneseMix: StreamPaths TimMagic
+Kf3.JapaneseProgram: CallerSaved
+Kf3.JapaneseTitle: Logo _draws _fileChecked _japanese _probe _queued _titleFile
+Kf3.KeyLayout: Superseded _escHeld
+Kf3.LoopPacing: Enabled _bound _calls _capWarned _clock _inRedraw _lostWarned _probe _probeAt _queued _redraws _stage15
+Kf3.MapCoverage: Markers _have _hits _inArm _inHud _installed _names _packets _pending _probe _spans _start _targets _vertices _warnedMap _windowStart
+Kf3.MapCoverage+Slot`1: Id
+Kf3.MapKey: Enabled _testAt _testClock
+# an open menu's, and none is open at the safe point
+Kf3.MenuMouse: Enabled _backOut _cancelled _cancels _chCancel _chConfirmed _chCursorIn _chLast _chSel _chooserFresh _chooserHooked _clickLeft _clickRight _clock _confirms _drawnAfter _drawnCursor _fake _fakeLeft _fakeRight _fromEnv _gameX _gameY _haveChooser _haveStepper _hover _hovers _inPicture _injects _lastCount _lastDesc _lastDrawn _lastPos _leftWas _listHooked _live _movedAt _moves _padHooked _padOwns _padReadAt _probe _promptHooked _pushedFrom _pushes _reads _rightWas _rowCount _rows _samples _scConfirmed _scCursorIn _scDesc _scItems _scrolls _steppedAt _stepperHooked _values _what _wheel _windowMs
+# the last frame behind a menu, not used until _worldSeen says there is one
+Kf3.MenuWorld: Enabled FadeVBlanks FogWords FrameCounters _arena _camera _clock _compared _diff _drawing _hooked _inStage15Frame _lastFrame _menuGte _menuPad _messages _messagesRefused _overflows _passes _peak _probe _queued _refused _testAt _testClock _tests _windowMs _worldClear _worldFog _worldGte _worldPad
+Kf3.MessageBoxHold: Enabled _calls _clock _probe _stepped _windowMs
+# the poses go with the retained store's generation
+Kf3.MoPose: ClipCarry Deferred Materialized PoseBuilds PoseHits PoseRefused Poses Stale _callees _check _mode _poseGeneration _queued _texels _touched
+# Reprime on a load
+Kf3.ModelSmoothing: Enabled TableBase TableCount _armCalls _armFrames _backward _carried _clipCalls _clipCalls2 _clipFrames _clips _clock _cp _cr _cw _cx _cy _cz _drawn _drawnBy _id _inSlot _inTable _lengths _pp _pr _primed _probe _probeAt _pw _px _py _pz _reseek _snaps _tick _turns _wraps
+Kf3.ModelWalk: Callees Frames _callees _carry _check _facing _game _mode _queued
+Kf3.MouseLook: Game Memory TickMs _queued
+Kf3.NativeScene: Addresses Bodies Calls Checks Markers Queued _mode _verifyDepth _verifyFunctions
+Kf3.NativeScene+Slot`1: Id
+Kf3.NativeSceneVerification: Markers Names Native Reference _calls _order _phase _queued _registers _report _stack
+Kf3.NativeSceneVerification+Site`1: Id
+Kf3.NearPath: MapCalls MapEnabled ModelCalls ModelsEnabled _mapCheck _mode _modelsCheck _queuedMap _queuedModels
+# _width is written by each frame before it is read
+Kf3.NearScreen: Enabled _bottom _corner _faces _left _probe _rescued _right _sz _top _width _windowStart
+Kf3.NoDither: DrawOTag ProbeOn PutDrawEnv _envHits _frames _otE1 _otHits _stat _windowStart
+Kf3.Perspective: DrawOTag _copied _forced _frames _hits _misses _probe _roots _windowStart
+# one frame's mirror
+Kf3.PlanarMirror: BaseTolerance _area _below _bias _clip _drawsAt _faces _halves _instances _level _mips _mirrorOf _mirrors _missedAt _moves _ms _noWater _own _plane _probe _queued _reportAt _ticks _trisAt _view _waterAt
+# one frame's assembly
+Kf3.PolyAssembler: ArmCalls CullDropped CullKept HudCalls HudEnabled HudModelCalls InArm InHud InPreview LitCalls LitEnabled MapCalls MapEnabled PreviewCalls ScreenAligned ScreenFractional ScreenVertices _cacheDepth _depthQueued _hudCheck _litCheck _litExhausted _litKinds _mapCheck _mapExhausted _mapKinds _mapSeen _mode _queuedHud _queuedLit _queuedMap _rangeSize _zeroFogRange
+Kf3.PortSettings: All AmbientOcclusion Anisotropy Ao AoNormals AoQuality Aspect Aspects AutoReloadOn AutoReloadSlot Bands Billboards Controls ControlsRow Display EnemyTurnSpeed EnemyTurnTrack EnhanceDistance FilterRows FocusPauseOn Fog FrameRate FrameRateRow GearCompareOn Gyro GyroAimOn HudAnchor InstantMouseLook InvertedCamera ItemTurnGyro ItemTurnOn Language Menu MenuPointer MenuWorld MessageFade Mipmaps MouseLook MouseLookSens MouseSens MouseTurn MurkyWater NeighbourBlend Pacing Pages PerPixel Perspective Planar RateRows Rates Reaches RenderDist RenderDistanceRow RenderFade Resolution RumbleHd RumbleOn RumbleRow Scales SceneSwitches Shading SlotSteps SmoothCamera SmoothModels StickAccel StickLook StickSens StickTurn Subpixel Taps TexScroll TextureFilter Water WaterWaves ZBuffer _installed
+Kf3.PrimBufferProbe: _capacity _frames _nearStarved _on _peak _ranOut _usedSum _windowStart
+Kf3.ProfilerKnown: Table
+Kf3.RateCensus: _done _framesMark _idle _idleIntervals _prev _prevIdle _seconds _start
+# one frame's reach
+Kf3.RenderDistance: FadeTiles InWalk ModelFadeOut Tiles _added _addedMax _allAdded _allChecked _allCreaturesFaded _allDepth _allFrames _allModels _allRefused _allWalked _camX _camZ _checkPending _checked _creaturesFaded _creaturesOut _cx _cz _deep _edge _edges _frames _frustum _gameEdge _gameMiss _maxDepth _mineList _modelDepth _modelSerial _models _modelsPast _modelsRefused _overlap _ox _oz _probe _radius _reportAt _t5 _walk _walkList _walked
+# the meshes go with the retained store's generation
+Kf3.RetainedAssets: MeshBuilds MeshHits MeshMutations Meshes Rigid RigidBuilds RigidHits _generation
+# Invalidate, from GpuWorld's reset; what is left is compared with the game's memory before use
+Kf3.RetainedMap: ChunkBuilds Chunks FogMixed Halves LightMixed MapUpdates MeshReach MeshYMax MeshYMin ModelSignatures Models Ready RecordUpdates Records Seen SettleMs Signatures _all _builtRgbc _changedAt _lights _mixedHalves _mixedRecords _rgbc _waited _water
+Kf3.RetainedModels: ClipBillboardClipped ClipBillboardFaces ClipFaces ClipProbe Clipped ClutOffsetDraws ProbeMatrix _facing _facingAt
+Kf3.RetainedNear: ByCommand ByLevel Calls DepthEligible Dropped Enabled Faces ReferenceSkip Rejects _windowStart
+Kf3.SaveStates.CardWatch: _queued _used
+Kf3.SaveStates.Forgetting: _resets
+Kf3.SaveStates.GuestEdits: _edits
+Kf3.SaveStates.SafePoint: InGame _atLoopTop _lastMs _queued
+Kf3.SaveStates.SaveStates: CaptureMs Enabled Failures LastUsed Loads RestoreMs Saves Slot Status Store _companions _load _save _waitingFor
+Kf3.SaveStates.StateCensus: Ours
+Kf3.SaveStates.StateHeader: _disc
+Kf3.SaveStates.StateShell: _afterLoad _away _held _loopFrame _pulse _pulseFrame _queued _reads _script _tick _trace _warp _watch
+Kf3.SaveStates.TitleLoad: _queued _starting
+Kf3.SaveStatesPage: _earlier _full _pick _readAt _slots
+Kf3.SceneCensus: Addresses Markers Names Queued Ranges Rows Stack _arm _draws _hud _nextReport _on _preview
+Kf3.SceneCensus+Slot`1: Id
+Kf3.SceneDriver: _enabled
+Kf3.SceneFeatures: _quality
+Kf3.SettingsPage: Opened _encoded _open _page _probe
+Kf3.Setup: TierNames Window _last _opening _popup _spec
+Kf3.Snap: _last _lastBuffer _lastH _lastHash _lastW
+Kf3.SpriteAnim: Enabled _clock _paired _probe _savedCel _savedId _stepped _walks _windowMs
+Kf3.Stage15: Calls Followers Frames GaugeCarried NeedleCarried OnHanded _callees _mode _needleHeld _queued
+# one comparison's
+Kf3.Stage15+Verifier: Recording Replaying _bad _before _calls _entry _entryPad _entryRam _exit _exitPad _exitRam _final _finalPad _hooked _incomplete _nested _next _nseq _open _padBefore _padNow _reportAt _samples _seq _stray _taken
+Kf3.StageProbe: Stages _before _calls _otWrites _presents _stack _vsAt _windowStart
+Kf3.Subpixel: Cull DrawOTag _copied _forced _frames _hits _misses _probe _roots _windowStart
+Kf3.TestingSection: RoutineNames Routines Switches _at0 _fps _frames0 _installed _ticks0 _tps
+Kf3.TextureScroll: _calls _carried _mode _moveImage _probe _probeAt _queued _ran
+Kf3.TintProbe: _frame _frameTicked _frameTinted _frames _on _strip _tickFrames _tinted _tintedTick _windowStart
+Kf3.VBlankPacing: Enabled _clock _exempt _heldByMode _inGame _probe _stageHooked _vsHooked _waitMs _windowStart
+Kf3.ViewSmoothing: Enabled LeadSuppressed Suspended _frames _ledFrames _ledMiss _ledTicks _moved _placements _probe _probeAt _samples _snaps
+# dropped by its own listener, read again each frame
+Kf3.WaterRects: Key N _rects
+# built again when the map's hash (RetainedMap._water) differs
+Kf3.WaterSwell: BuildMs Builds ChunkHash Generation RimPositions SharedPositions WaterPositions _free _published
+# the clock rides in the state (waves)
+Kf3.Waves: Enabled Speed Swell SwellSize Time _batchesAt _lastWorld _probe _reportAt _ticks
+# a HUD record is moved and put back within its drawer's call
+Kf3.Widescreen: AnchorHud Aspect HudTables Presets StretchEffects _forced _forcedEffects _forcedHud _hudQueued _inside _listWide _margin _measure _seenWide _stretched _windowStart
+Kf3.ZBuffer: DrawOTag ProbeOn _forced _frames _threshold _windowStart
+RecompOne.Runtime.AoGeometry: Dropped Enabled Passes Triangles
+RecompOne.Runtime.Assets.AssetPack: Json
+RecompOne.Runtime.Assets.AssetReplacerManager: _instance
+RecompOne.Runtime.Assets.PngWriter: CrcTable Signature
+RecompOne.Runtime.Assets.Textures.TextureDumper: Pages Tiles _clutRoot _clutWritten _dropped _failed _idxWritten _offered _pageRoot _queue _root _seen _worker _written
+RecompOne.Runtime.Assets.Textures.TextureRegistry: Enabled _clock _everSeen _everSeenArt _orphanTextures _seen
+RecompOne.Runtime.Assets.Textures.TextureResolver: Enabled KeyOnFaceRect KeyOnUpload Observer Scroll ScrollHits ScrollMisses _memo _pages _scrollAssets _statCalls _statHashed _statMemo _statNoTexture _statRejectDirty _statRejectSize _version
+# Reset on a load
+RecompOne.Runtime.Assets.Xa.XaRouter: _accepted _channel _entry _exhausted _file _frames _lastLba _lastSectorTick _outRate _outStereo _startLba _stream _tailDeadline
+RecompOne.Runtime.Bios.KromFont: Font1 Font2 Table
+RecompOne.Runtime.BlendOrder: Deferred Enabled Flushes OpaqueSamples OverModel OverTile Passed Probe TranslucentSamples Walks _nearest _opaque _queue _queued
+RecompOne.Runtime.Cdrom.Chd.ChdCodecSet: SyncHeader
+RecompOne.Runtime.Cdrom.Chd.ChdEcc: High Low POffsets QOffsets
+RecompOne.Runtime.Cdrom.DiscImage: Decorate
+RecompOne.Runtime.Config.ConfigManager: Game View _opts _pendingImGuiIni
+RecompOne.Runtime.Diagnostics.ConsoleMirror: _installed _lines _pending _version
+RecompOne.Runtime.Diagnostics.Coverage: Hits On
+RecompOne.Runtime.Diagnostics.CrashReport: DumpRam Folder Keep MaxPerSession Title _contained _installed _sections _writing _written
+RecompOne.Runtime.Diagnostics.GpuTimes: Complete Dropped Enabled Issued Names Ns Presents Resolved Supported
+RecompOne.Runtime.Diagnostics.Profiler: Enabled FrameCompleted Trace _alloc _byName _calls _count _depth _filled _frameIndex _frameStart _gc0 _gc1 _gc2 _gcPause _groups _head _history _incl _jit _jitMethods _labels _names _open _rootChild _self _stChild _stId _stStart _thread _touched _touchedCount _touchedIds
+RecompOne.Runtime.Diagnostics.Watchdog: HangSeconds Paused _frames _stack _thread _wanted
+# the active overlays ride in the state; Dispatcher.Restore
+RecompOne.Runtime.Dispatch.Dispatcher: Tolerant _active _funcMap _lbaToName _overlayEvent _pending _recent _recentAt _registry _reported
+RecompOne.Runtime.DistanceFade: Order
+RecompOne.Runtime.Events.Event: _anyId _byId
+RecompOne.Runtime.Events.Event+Bag`1: Handlers
+RecompOne.Runtime.GteDepth: Anisotropy AnisotropyLive AoBias AoCamX AoCamY AoCamZ AoCentreX AoCentreY AoCoverage AoCoveragePct AoGeoNormalPct AoHeight AoHeightBlockers AoHeightGen AoMap AoMaxDepth AoMean AoMin AoNoTarget AoNormalBadPct AoNormalMap AoNormalMaxDeg AoNormalMeanDeg AoNormals AoPasses AoProbe AoRadius AoResolution AoSamples AoShadedPct AoStrength AoViewR AoWallHeight AoWorld AoWorldFrames AoWorldRadius AoWorldReady AoWorldStale AoWorldStrength AoWorldUnready CensusFlipped CensusMixed CensusPolys CensusTiny DepthBias DepthClearThreshold DepthMap DepthSlope Fluid FluidLive FluidN Generation Hits MipDecodes MipEntries MipEvictions MipFull MipShare MipVerify Mipmaps MipmapsLive Misses Offset OffsetCount OffsetMax OtEntry OtLength OtSlot PlainDepth PlainDepthLive PositionFallback Probe ProjCx ProjCy ProjDqa ProjDqb ProjH ProjSeen RadialFog Recorded Refined Rejected RepFilterSets Saturated TriCensus TrueColor WantAoMap WantDepthMap ZBatchRt ZBatchVram ZClears ZDropMax ZDrops ZPrepasses ZRejects ZRtRecreated ZSkipped ZTris _ao _census _censusCount _censusDropped _censusOrder _enabled _seq _slots _ssr _subpixel _zbuffer
+RecompOne.Runtime.GteLightMap: Enabled Generations Hits Misses Recorded Supported _base _bk _count _discard _gen _lcm _recs
+RecompOne.Runtime.GtePacketDepth: Enabled Hits Misses Recorded _base _count _discard _recs
+RecompOne.Runtime.GteTexRect: Hits Recorded _base _count _discard _recs
+# Forget on a load
+RecompOne.Runtime.GteVertexMap: Active Hits Misses Propagated Roots TraceBound TracePublished TraceRepublished TraceScans _map _mark _newestPendingTick _pending _pendingHead _pendingValueBits _ramMask _tick
+RecompOne.Runtime.Hardware.Controller: Analog Analog2 Connected2 Gyro GyroX GyroY GyroZ HdRumble LeftX LeftX2 LeftY LeftY2 RightX RightX2 RightY RightY2 Rumble State State2 WantGyro WantHdRumble
+RecompOne.Runtime.Hle.GlCore: CubeFaces LightAttribs NoShadows PlaneBias ViewNames _snapHit _snapMiss _snapMissH _snapMissW _snapRefused _snapRefusedH _snapRefusedW _snapWindow
+RecompOne.Runtime.Hle.GlShaders: PrimAttribs
+RecompOne.Runtime.Hle.GlVram: Crt Downsample MaxScale Requested Scale SnapshotProbe Snapshots
+RecompOne.Runtime.Hle.GpuBackendFactory: Selected
+RecompOne.Runtime.Hle.GpuGlAccess: Gl TargetFbo TargetHeight TargetMargin TargetOriginX TargetOriginY TargetWidth
+RecompOne.Runtime.Hle.GpuHle: Active Backend DisplayFlip LastDisplayH LastDisplayW OutputAspect PortWidenedPrim PresentFallback PresentPlain PresentProbe PresentVerdictProbe PresentWide PresentWindowStart RectVersion SourceAspect TargetAspect WideAspect _frozen _frozenVersion _holding _lastNotifiedX _lastNotifiedY _rects _stamp
+RecompOne.Runtime.Hle.GpuPrims: OtBase OtLength _entries _heads _n _tails _used
+RecompOne.Runtime.Hle.GpuTrace: Sink
+RecompOne.Runtime.Hle.PostFx: Error Name _paramVersion _params _source _version
+RecompOne.Runtime.Host.Audio: _al _alc _buffers _context _device _masterVolume _mixerThread _running _sampleBuf _source _spu
+RecompOne.Runtime.Host.AudioStats: DeviceRate Resampler Stalls Underruns
+RecompOne.Runtime.Host.GpuJobs: _owner _queue _spare
+RecompOne.Runtime.Host.HostWindow: AppId FocusChanged Focused _borderlessActive _closed _cpuVSync _displayTex _dpiScale _gl _glBackend _gpu _headless _imgui _imguiResized _imguiResizedMissing _layoutPending _pendingIcons _presentedAt _pumpClock _pumpedAt _ramBack _ramFrame _ramFront _ramReady _ramTask _ramTex _redockCooldown _renderedAt _rgbDisplay _rgbVram _swapMode _swapPending _vblankFailed _vramTex _vramView _window _windowedPosition _windowedSize
+RecompOne.Runtime.Host.InputManager: PadButtons _devices _fullscreenToggle _gyroOn _gyroPad _hd _hdCount _hdTried _keyboard _mouse _mouseCaptured _mouseDx _mouseDy _mousePos _mouseSeen _mouseWheel _pad0 _pad1 _rumblePad _rumbleSent _rumbleSentMs _sdl _stickOnly _topBarToggle
+RecompOne.Runtime.Host.PadHaptics: _audioInit _block _dev _high _low _phaseHigh _phaseLow
+RecompOne.Runtime.Host.Window.CpuStatePanel: GprNames
+RecompOne.Runtime.Host.Window.CrashPopup: _report _wanted
+RecompOne.Runtime.Host.Window.DisplaySettingsSection: Backends
+RecompOne.Runtime.Host.Window.FontSet: Loaded _pinned _unmanaged
+RecompOne.Runtime.Host.Window.GlDebug: _pollErrors _proc _seen
+RecompOne.Runtime.Host.Window.InputSettingsSection: AxisNames PadKindKeys _axisRows _rows
+RecompOne.Runtime.Host.Window.Localization: Changed CurrentCode _active _baseLoaded _codes _fallback _names _tables _warned
+RecompOne.Runtime.Host.Window.MainMenuBar: _registered _rightItems
+RecompOne.Runtime.Host.Window.MemoryEditorPanel: _asciiSb
+RecompOne.Runtime.Host.Window.MenuRegistry: RightAligned _dirty _draw _roots
+RecompOne.Runtime.Host.Window.ModLoadingPopup: _active _current _name _total
+RecompOne.Runtime.Host.Window.ModsPopup: _anim _iconTried _icons
+RecompOne.Runtime.Host.Window.NoticePopup: _pending
+RecompOne.Runtime.Host.Window.OutputPanel: IsDocked _aspect _texH _texId _texW
+RecompOne.Runtime.Host.Window.OutputView: Covered DockId GameH GameW Hovered Max Min Valid
+RecompOne.Runtime.Host.Window.PanelManager: _panels
+RecompOne.Runtime.Host.Window.PopupManager: _registered _stack
+RecompOne.Runtime.Host.Window.RamMapPanel: _texId
+RecompOne.Runtime.Host.Window.SettingsRegistry: _dirty _extensions _sections
+RecompOne.Runtime.Host.Window.SpuViewerPanel: _flagsSb
+RecompOne.Runtime.Host.Window.StartupNoticePopup: _ackKey _message _title
+RecompOne.Runtime.Host.Window.Theme: Accent Accents Background Backgrounds _havePristine _pristine
+RecompOne.Runtime.Host.Window.ToastNotifications: _nextId _toasts
+RecompOne.Runtime.Host.Window.VBlankWait: _adapter _open _source
+RecompOne.Runtime.Host.Window.VramViewerPanel: _texH _texId _texW
+RecompOne.Runtime.Interp.Interp: Backend RefreshRate Shown Steps TargetFps VSync _loaded
+RecompOne.Runtime.Interp.VideoRate: Rate _cursor _factors
+RecompOne.Runtime.Log: BiosOn CdOn DmaOn GpuOn IrqOn MdecOn SdkOn SpuOn VSyncOn
+RecompOne.Runtime.Memory.PSMemory: CdTraced SoftFaults UnmappedAccess _junk
+RecompOne.Runtime.Memory.RamLogger: TrackReads TrackWrites
+RecompOne.Runtime.Memory.RamProbe: Pages
+RecompOne.Runtime.Modding.HookManager: Faulted SigBasic SigOrig _faults _hooks _turnedOff
+RecompOne.Runtime.Modding.ModCompiler: _references
+RecompOne.Runtime.Modding.ModLoader: Root _cacheDir _dirty _dirtyAt _json _loaded _mods _watcher
+RecompOne.Runtime.Modding.SymbolRegistry: _built _byAddress _byName
+RecompOne.Runtime.NeighbourBlend: Generation Halves Mode Tile Uploads
+RecompOne.Runtime.PacketOpacity: Drawn _any _recs
+RecompOne.Runtime.Pgxp.Pgxp: CacheW CpuHooksArmed CpuTracking Culling Enabled MemoryTracking Shown TextureCorrection Tolerance VertexCache _loaded
+RecompOne.Runtime.Pgxp.PgxpCpu: _gpr _hi _lo
+RecompOne.Runtime.Pgxp.PgxpGpu: _alternates _cache _generation _mode
+RecompOne.Runtime.Pgxp.PgxpGte: _count _data _sxy0 _sxy1 _sxy2
+RecompOne.Runtime.Pgxp.PgxpMemory: _mask _shadow
+RecompOne.Runtime.Pgxp.PgxpStats: Asked Disagree DisagreeMax FromCache FromMemory NoDepth Refused Resolved
+RecompOne.Runtime.PlanarReflections: Captures Capturing Cleared ClipPlane ComparedPct ControlDiff Dropped FogCensus LevelAxis LevelFog MirrorDiff PlanarPct Probe Read RestHeight Ripple Serial Supported Tolerance ViewPlane WantFogCensus WaterRested WaterTilted WaterTris _bins _camX _camY _camZ _camera _hasPlane _key _on _plane _rx0 _rx1 _rx2 _ry0 _ry1 _ry2 _rz0 _rz1 _rz2 _sum _weight
+RecompOne.Runtime.PresentSnap: _dispY _patience _pending _skip
+RecompOne.Runtime.RemasterUniforms: Enabled FogBatches FogColour FogGeneration FogMax FogOn FogPower Generation LightCol LightCount LightDir LightPos LightShadow LightWorldDir LightWorldPos LitBatches ShadowBias ShadowCasters ShadowFrame ShadowLight ShadowModelRenders ShadowModelTriangles ShadowOffset ShadowRenders ShadowSize ShadowSoft ShadowTriangles ShadowsReady SkyColour Supported ToWorld Uploads
+RecompOne.Runtime.RetainedScene: ArmCalls ArmCut ArmDrawer ArmDraws ArmMissed ArmSerial ArmSlot ArmX0 ArmX1 ArmY0 ArmY1 BackPixels BlendDepth BlendDrawn BlendNormalInstances BlendNoted BlendOnly BlendRuns BlendShown BlendSorted Bury ChunkBlendMax ChunkBlendMin ChunkCap ChunkCount ChunkFogOf ChunkFogQ ChunkMax ChunkMin ChunkStart ChunkUsed ChunksDrawn ChunksTested Cube CubeDraws CubeGpuNs CubeSize CubeSteps CullBack DepthCapPixels DepthStageProbe Found FrontPixels HalfGate InstanceCorners InstanceVertices InstancesDrawn Lit LitGlow LitLights MainBlend MainDrawer MainDraws MainFogFromZ MainMapPrepasses MainMissed MainModelGroups MainModelNormalTriangles MainModelTriangles MainModelsShown MainNear MainNormalTriangles MainSerial MainSlot MainSurfaces MainTicks MainTriangles MainView MainWater MainWaterDeferred MainWaterEmpty MainWaterNoted MainWaterRuns MainWaterSlices MainWaterSortTicks MainWaterSorted MainWaterTriangles MapSlacks MaskAhead MaskBatches MaskBehind MaskFrames MaskSamples MeshCornerCount MeshCorners MeshGeneration MipTableUploads MipTicks Mips MipsFound MipsKeys MirrorBlendDrawn MirrorBlendNoted MirrorDraws MirrorInstancesDrawn MirrorMissed MirrorModelTriangles MirrorSerial MirrorShown MirrorTriangles MirrorWater MirrorWaterTriangles Missed ModelMask ModelMaskProbe ModelNearClip ModelSamples ModelUnderMap ModelUnderPulled ModelUnderSlack OldCullKeep OldCullVisible Planar PlanarDraws PlanarGpuNs PoseStore PoseTexels PoseTexelsUploaded Probe ProbeDepth ProbeDepthAbsent ProbeFrame ProbePairFboMatch ProbePairFboMismatch ProbePairRuns ProbePairSerialMatch ProbePairSerialMismatch ProbeRuns ProbeSamples ProbeSurfaceAbsent ProbeSurfaceIds ProbeSurfaceStale ProbeTargetAbsent ProbeTargetFbo ProbeTargetH ProbeTargetSerial ProbeTargetW RecordGeneration RecordUploads Records ShadowModels ShadowsWanted SkyDrawn SkyFacesDrawn SkyMissed SkyShown StaticCount StaticEvictions StaticGeneration StaticKeep StaticPatchUploads StaticRestores StaticRevision StaticStart Supported SurfaceAhead SurfaceBehind SurfaceCheck SurfaceChecks SurfaceDepthPixels SurfaceIds SurfaceMissing ToleranceBehind ToleranceCaps ToleranceProbe ToleranceSamples Triangles UnderProbe UnderSamples UnderShown UnderSlots UnderTriangles UnderWorld UndrawnPixels WaterDrawer WaterPending _chunkDirty _chunkPlainOf _chunkPlainQ _chunkRecords _count _dirty _dirtyBase _frames _generations _kept _keptClock _keys _on _probeArmed _probeAt _put _serial _spare _static _staticCount _staticOwned
+RecompOne.Runtime.Runtime: CanHardReset CardA CardB Cd Cpu DiscValidator Gpu Headless Mdec Mem Mode OverlayLog RamLog RamSize Spu Timers _crashReport _crashed _defaults _gameDone _hardResetPending _hostReady _idleMark _nextPresentMs _presentWatch
+RecompOne.Runtime.ScreenReflections: FogCurve HitFoggedPct HitKeep HitLuma HitPct LastH LastInfo LastW Map MapSerial MaxDistance MeanWeight MipBuilds NoTarget OverlayPct PassedPct Passes Probe ReflectivePct Resolution Sky SkyColour SkyPct Steps Thickness WantMap _march
+# not linked by this game; a state is refused while one is open
+RecompOne.Runtime.Sdk.LibDs: ComNames _calls _cbData _cbRead _cbReady _cbSync _daIndex _daMode _daTracks _debug _headerBytes _inCallback _lastPos _nextId _open _pumping _queue _readBroken _readBuf _readFailed _readLeft _readMode _reading _readyIntr _readySysFunc _readySysMode _readySysOn _readySysRetry _results _scratch _sectorLba _sectorOff _shellOpen _streaming
+RecompOne.Runtime.SincKernel: Bands Cutoffs
+RecompOne.Runtime.SpuReverb: DiffuserL DiffuserR Spread
+# rides in the state
+RecompOne.Runtime.State.GuestClock: Virtual VirtualFrameMs _baseMs _host _virtualMs
+RecompOne.Runtime.State.MachineState: Whole _parts
+RecompOne.Runtime.State.StateCodec: _fields
+RecompOne.Runtime.State.StateShape: _scalars
+RecompOne.Runtime.State.StateUpgrades: Steps
+RecompOne.Runtime.State.VirtualAudio: FrameHash _mix
+RecompOne.Runtime.SurfaceMaterial: AnyEmissive AnyOcclusion AnyRoughness AnySpecular Blended ByMaterial Emissive EmissiveAdditive EmissiveUnfogged F0 FromPacket FromRect Generation Metalness Occlusion Overlays PreHudCopies RectN Rects Reflectivity RefusedByBlend RefusedByPalette RefusedByPort Roughness Specular TexturedVeils Uploads Veils
+RecompOne.Runtime.WaterMurk: B Distance G MaxTilt R UpX UpY UpZ _on
+RecompOne.Runtime.WaterWaves: Batches CamX CamY CamZ Distort Enabled Generation R RectN Rects Scale Shade Supported Time Tx Ty Tz
+Verdite.Core.BindingTable: _keys _rows
+Verdite.Core.CrashReports: _after _clock _mode _owner _stage
+Verdite.Core.DesktopEntry: Comment CrcTable GenericName Name
+Verdite.Core.DiscFinder: JapaneseFolders
+Verdite.Core.ExeInterpreter: CallerSaved
+Verdite.Core.FocusPause: Enabled _away _fromEnv _quiet
+Verdite.Core.FrameProfiler: KeepRecording Paused _console _csv _csvFlushAt _csvPath _envOn _frameMs _funcs _known _labelled _openPanel _spikeMs _sumSelf _winAlloc _winGc _winGpu _winGpuAt _winGpuMs _winGpuPresents _winGpuPresentsAt _winJit _winStart _winWait _winWork
+Verdite.Core.Game: Tag
+Verdite.Core.GpuFrames: _first _index _issuedAt _last _ns _open _written
+Verdite.Core.GyroAim: Enabled _bow _clock _fromEnv _gated _lastMs _pitch _probe _probeAt _spentPitch _spentTurn _takenMs _ticks _turn
+Verdite.Core.Kept: BoolsAsInts
+Verdite.Core.KeyLayoutApply: Extras _announce _extra _extraAt _forced _getApplied _layout _setApplied _superseded _version _wanted
+Verdite.Core.LanguageChoice: _japanese _listening _storeReady
+Verdite.Core.Mouse: CaptureKey CaptureKeys Captured Enabled InvertY Lead LeftButton LookSens MiddleButton PadButtons RightButton Suspended TurnSens _checked _fromEnv _game _panels _pendPitch _pendTurn _pitchBefore _polled _resume _sharePitch _shareTurn _spentPitch _spentTurn _swallow _taken _takenFrame _yawBefore
+Verdite.Core.Onboarding: Json LiveApply WindowKeys _monitor _monitorRead
+Verdite.Core.OnboardingPopup: PadKeys TierKeys _focusId _lastFocusId
+Verdite.Core.Prejit: Done Enabled Prepared Threads _batchPrepared _clock _finished _labels _left _next _portNamespace _prepared _probe _refused _remaining _threads _work
+Verdite.Core.ProfilerPanel: GroupNames Instance Legend PassColours Sides _defaultProbe _stages _target
+Verdite.Core.Rumble: Enabled Hd Nock _bow _clock _drawing _drawnMs _fromEnv _grain _grainLevel _grainMs _loosedMs _phase _power _probe _probeAt _tension _test _testAt _waves
+Verdite.Core.SettingsSession: Current
+Verdite.Core.SettingsStore: Writes _hostThread _queue _work
+Verdite.Core.SettingsStore+Pump: Instance
+Verdite.Core.StateFile: Magic
+Verdite.Core.WindowIcon: Sizes
+Verdite.Core.WindowMode: _mode _seen

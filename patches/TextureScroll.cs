@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Memory;
@@ -30,14 +31,14 @@ public static class TextureScroll
     enum Mode { Off, Hold, Carry }
     static Mode _mode = Mode.Carry;
     static bool _queued;
-    static long _seen = -1;
+    [Remembered] static long _seen = -1;
     static Action<CpuContext, IMemory>? _moveImage;
 
     // Per record: the phase at the last two ticks, the tick of the last sample,
     // and the phase last put in VRAM.
-    static readonly short[] _prev = new short[Count], _cur = new short[Count], _shown = new short[Count];
-    static readonly short[] _height = new short[Count];
-    static readonly long[] _tick = [-1, -1];
+    [Remembered] static readonly short[] _prev = new short[Count], _cur = new short[Count], _shown = new short[Count];
+    [Remembered] static readonly short[] _height = new short[Count];
+    [Remembered] static readonly long[] _tick = [-1, -1];
 
     static bool _probe;
     static double _probeAt = -1.0;

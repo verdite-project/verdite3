@@ -56,3 +56,7 @@ exports/
 mods/.cache/
 ratecensus.txt
 crashes/
+
+# Save states, and the runs scripts/state_check.py makes.
+statecheck/
+/states/

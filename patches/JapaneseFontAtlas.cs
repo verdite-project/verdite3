@@ -47,6 +47,15 @@ internal sealed class JapaneseFontAtlas
     /// <summary>The Japanese font's cells: 16 across, 14 px apart, 15 px rows.</summary>
     const int GlyphColumns = 16;
 
+    /// <summary>Which glyph is in which cell is no longer known: a save state brought its
+    /// own video memory. Each use checks its pixels, so nothing is written needlessly.</summary>
+    public void Forget()
+    {
+        _cellOf.Clear();
+        Array.Fill(_glyphAt, -1);
+        Array.Fill(_usedAt, long.MinValue);
+    }
+
     /// <summary>A cell drawn within this many vblanks may still be waiting in the frame's primitives.</summary>
     const long ProtectedVblanks = 3;
 

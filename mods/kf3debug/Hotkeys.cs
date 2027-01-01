@@ -30,7 +30,9 @@ namespace Kf3.Mods.Debug;
 /// walk and the strafes, the arrows for turn and walk, F, Q, Tab, Enter and Right
 /// Shift; Page Up and Page Down are free in both the shipped layout and
 /// RecompOne's stock one, and Left Shift is too (only the right one is bound), so
-/// those are the flight keys. The toggles stay on F2..F8, which no layout touches.
+/// those are the flight keys. The toggles stay on F2..F8, which no layout touches;
+/// F2 and F4 alone are the port's save states (docs/SAVE_STATES.md), so the panel
+/// and invincibility take Shift with them.
 /// V, which no layout touches either, is film mode: the cinematic camera, enemies
 /// that ignore you and noclip, together. The pad's mute key does the same.
 ///
@@ -121,7 +123,10 @@ internal static class Hotkeys
     {
         if (!Enabled) return;
 
-        if (Pressed(TogglePanel))
+        // F2 and F4 alone are the port's save states.
+        bool shift = Down(Key.ShiftLeft) || Down(Key.ShiftRight);
+
+        if (Pressed(TogglePanel) && shift)
             DebugPanel.Instance.IsOpen = !DebugPanel.Instance.IsOpen;
 
         if (Pressed(ToggleNoclip))
@@ -130,7 +135,7 @@ internal static class Hotkeys
             Notify("Noclip", Noclip.Enabled);
         }
 
-        if (Pressed(ToggleGodMode))
+        if (Pressed(ToggleGodMode) && shift)
         {
             Cheats.Invincible = !Cheats.Invincible;
             Notify("Invincibility", Cheats.Invincible);

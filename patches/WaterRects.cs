@@ -41,6 +41,7 @@ public static class WaterRects
         SurfaceMaterial.F0[SurfaceMaterial.Water] = 0.12f;
         SurfaceMaterial.Changed();
         Event.AddListener<OverlayLoadedEvent>(_ => { N = 0; SurfaceMaterial.RectN = 0; WaterWaves.RectN = 0; });
+        Event.AddListener<StateRestoredEvent>(_ => { N = 0; SurfaceMaterial.RectN = 0; WaterWaves.RectN = 0; });
     }
 
     /// <summary>Once a frame, from GpuWorld.Begin before the map is updated: the rects,

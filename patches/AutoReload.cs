@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Events;
@@ -97,10 +98,12 @@ public static class AutoReload
 
     static bool _onFromEnv, _slotFromEnv;
 
-    static long _deadSince;      // TickCount64 at the death edge, 0 when alive
-    static bool _fired;          // one reload per death
-    static bool _deferred;       // this death is the DRAGON CRYSTAL's
+    [Remembered] static long _deadSince;      // NowMs at the death edge, 0 when alive
+    [Remembered] static bool _fired;          // one reload per death
+    [Remembered] static bool _deferred;       // this death is the DRAGON CRYSTAL's
     static bool _warnedNoSave;
+
+    static long NowMs => (long)RecompOne.Runtime.State.GuestClock.NowMs;
 
     // A death is a transition from alive. Cleared whenever GAME.EXE is loaded,
     // since that is a new character or none.
@@ -155,6 +158,9 @@ public static class AutoReload
             _fired = _deferred = _sawAlive = false;
         });
 
+        // A state always holds a character. One made during the death sequence goes on dying.
+        Event.AddListener<StateRestoredEvent>(_ => _sawAlive = true);
+
         // Attached whether or not the setting is on, so it can be turned on later.
         HookAttach.OnOverlayLoad("autoreload", Attach,
             "A death will cost the menu, whatever the setting says. See \"Auto reload\" in docs/GAME_INTERNALS.md.");
@@ -180,6 +186,10 @@ public static class AutoReload
             : "[KF3] autoreload: the stage 4 hook did not install");
         return ok;
     }
+
+    /// <summary>Whether the character has hit points left: a state made without any is
+    /// nothing to go back to on death.</summary>
+    internal static bool Alive(IMemory m) => m.ReadU16(Hp) != 0;
 
     /// <summary>
     /// Kill the player the way the game does: HP to zero and the death latch
@@ -226,7 +236,7 @@ public static class AutoReload
         if (_deadSince == 0)
         {
             if (!_sawAlive || _deferred) return;
-            _deadSince = Environment.TickCount64;
+            _deadSince = NowMs;
             Deaths++;
             if (m.ReadU8(Inventory + DragonCrystal) != 0)
             {
@@ -248,7 +258,7 @@ public static class AutoReload
         // before this clamps it back.
         if (m.ReadU16(DeathFrames) > HoldAt) m.WriteU16(DeathFrames, HoldAt);
 
-        if (Environment.TickCount64 - _deadSince < (long)(Delay * 1000f)) return;
+        if (NowMs - _deadSince < (long)(Delay * 1000f)) return;
 
         // Released either way: a failed reload hands the death back to the game.
         _fired = true;
@@ -303,6 +313,20 @@ public static class AutoReload
 
     static void Reload(CpuContext c, IMemory m)
     {
+        // The newer of the card and the save states, unless a card slot is pinned. The load
+        // happens at the next loop top; if its file turns out unreadable, LastUsed is
+        // dropped and the card is tried after the same delay.
+        if (Slot == 0 && SaveStates.SaveStates.LastUsed is { } place)
+        {
+            _fired = false;
+            _deadSince = NowMs;
+            Reloads++;
+            Status = $"loading {place}";
+            Console.WriteLine($"[KF3] autoreload: going back to {place}");
+            SaveStates.SaveStates.RequestLoad(place);
+            return;
+        }
+
         byte slot = Slot != 0 ? (byte)Slot : m.ReadU8(CurrentSlot);
         if (slot == 0)
         {

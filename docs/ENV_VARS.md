@@ -102,7 +102,17 @@ kept.
 | `KF3_DEBUG_NOCLIP`, `KF3_DEBUG_GODMODE`, `KF3_DEBUG_INFINITEMP`, `KF3_DEBUG_PEACEFUL` | `1`: the debug mod (`mods/kf3debug`, enabled in the Mods panel) starts with noclip, invincibility, infinite MP or enemies ignoring you on; see `docs/MODS.md` | off |
 | `KF3_DEBUG_NOCLIP_SPEED` | noclip's flight speed, units a second | 7000 |
 | `KF3_DEBUG_SPEED` | the speed multiplier's factor (the switch itself is in the panel) | 2 |
-| `KF3_DEBUG_HOTKEYS` | `0`: the debug mod's F2-F8 and flight keys off | on |
+| `KF3_HEADLESS` | `1`: no window, no GL context, no audio device; the game, the C# patches and the software GPU all run | off |
+| `KF3_HEADLESS_RASTER` | `1`: headless, still rasterize in the software GPU (skipped by default) | off |
+| `KF3_TURBO` | `1`: every frame a tick and nothing waits; for checks, never for play | off |
+| `KF3_TESTCLOCK` | `1`: the game's clock moves only when the game does, so a run repeats exactly; for checks | off |
+| `KF3_STATES` | `0`: no save states: no keys, no page, no hook (`docs/SAVE_STATES.md`, as all of these) | on |
+| `KF3_STATES_DIR` | where they are kept | `states/` in the data folder |
+| `KF3_STATE_AUDIT` | `1`: check that every static field is accounted for after a load and that older states still load, then exit (0 or 1), from the repository's root; `list` prints the fields that are not, `layout` what a state holds | off |
+| `KF3_STATE_LOAD` | a slot to load from the title at boot | none |
+| `KF3_STATE_TRACE`, `KF3_STATE_WATCH` | a file for a line of hashes of the whole machine each world tick, and hex addresses of words to add as they are | none |
+| `KF3_STATE_SCRIPT` | `"0:hold:Up 90:savenow:1 200:end"`: steps at given ticks, for `scripts/state_check.py`: save load savenow loadnow hold pulse spell warp release goto kill poke ram freeze end | none |
+| `KF3_DEBUG_HOTKEYS` | `0`: the debug mod's Shift+F2, F3, Shift+F4, F5-F8 and flight keys off | on |
 | `KF3_DEBUG_ITEMS_PROBE` | `1`: print the item table, counts and equipment once an area is up; `2` also gives one of everything | off |
 | `KF3_DEBUG_MAGIC_PROBE` | `1`: print the spell book once an area is up; `2` also learns every spell | off |
 | `KF3_NEARSCREEN` | the near assemblers' polygon-division screen block (the u32 at block+4, the game's 320) widened to the aspect; `0` leaves it at 320 | follows aspect |

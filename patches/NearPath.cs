@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using RecompOne.Runtime;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Memory;
@@ -47,7 +48,7 @@ public static partial class NearPath
     /// <summary>The SZ an RTPT produced for a subdivided corner, kept beside the
     /// 0x18-byte stack record it wrote that corner's screen word into. Host-side
     /// only; the records themselves are never touched.</summary>
-    static readonly Dictionary<uint, NearSz> _sz = new();
+    [Remembered] static readonly Dictionary<uint, NearSz> _sz = new();
 
     /// <summary>Records only while the Z-buffer is on and this routine is the C# one.</summary>
     static bool DepthRecording => _mode == Mode.On && GtePacketDepth.Active;
@@ -61,8 +62,8 @@ public static partial class NearPath
 
     /// <summary>The full SZ3 of each vertex the two vertex passes cached, by its screen
     /// word: the cache itself keeps only the otz, <c>SZ3 &gt;&gt; 2</c>.</summary>
-    static readonly Dictionary<uint, uint> _cacheSz = new();
-    static uint _cacheSxy;
+    [Remembered] static readonly Dictionary<uint, uint> _cacheSz = new();
+    [Remembered] static uint _cacheSxy;
 
     static void NoteCacheSz(uint sxy, uint sz3)
     {

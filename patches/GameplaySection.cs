@@ -54,6 +54,7 @@ public sealed class GameplaySection : ISettingsSection
         Event.AddListener<RuntimeReadyEvent>(_ =>
         {
             Localization.Merge(Names);
+            Localization.Merge(SaveStatesPage.Strings);
             MenuWorld.SetFadeVBlanks(int.TryParse(Environment.GetEnvironmentVariable("KF3_MESSAGE_FADE"), out int fade)
                 ? fade : Rt.View.GetInt(MenuWorld.FadeKey, 1));
             SettingsRegistry.Register(new GameplaySection());
@@ -85,6 +86,9 @@ public sealed class GameplaySection : ISettingsSection
         ImGui.Indent();
         PortSettings.Draw(PortSettings.AutoReloadSlot);
         ImGui.Unindent();
+
+        // The save states' slots and the earlier saves (docs/SAVE_STATES.md).
+        SaveStatesPage.Draw();
 
         // Verdite2's GearCompare: every stat an equip or a purchase would change.
         PortSettings.Draw(PortSettings.GearCompareOn);

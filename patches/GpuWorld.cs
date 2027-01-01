@@ -68,6 +68,7 @@ public static class GpuWorld
         // nothing, a black frame at every crossing. The reset waits for the next
         // frame's table clear (Begin), and this frame draws what it was built with.
         Event.AddListener<OverlayLoadedEvent>(_ => _reset = true);
+        Event.AddListener<StateRestoredEvent>(_ => _reset = true);
         HookAttach.OnOverlayLoad("GPU scene lifetime", () =>
         {
             SymbolRegistry.Build();

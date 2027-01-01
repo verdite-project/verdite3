@@ -415,6 +415,7 @@ public static class JapaneseMenu
             _program = new JapaneseProgram(jpExe);
             _atlas = JapaneseFontAtlas.Plan(usFdat, jpFdat);
             Event.AddListener<VSyncEvent>(vsync => _vblank = vsync.Frame);
+            Event.AddListener<StateRestoredEvent>(_ => { _atlas?.Forget(); _buffers.Clear(); });
             Console.WriteLine($"[KF3] japanese menu: {_map.LabelCount} label(s) in Japanese, {_map.Skipped.Count} left out; {_atlas.FreeCount} free atlas cell(s)");
             if (!_probe) return;
             foreach (var duplicate in _map.Duplicates)

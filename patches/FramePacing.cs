@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
@@ -42,7 +43,7 @@ public static class FramePacing
     // The libgpu DrawOTag and libetc VSync each executable binds (config/kf3.json).
     static readonly (string Overlay, uint Addr)[] DrawOTag =
         [("open", 0x800166CC), ("game", 0x8007A104), ("end", 0x80014428)];
-    static readonly (string Overlay, uint Addr)[] VSyncThunk =
+    internal static readonly (string Overlay, uint Addr)[] VSyncThunk =
         [("open", 0x8001FE6C), ("game", 0x8007910C), ("end", 0x8001C208)];
 
     const uint FrameGate = 0x80019614;       // spins VSync(0) while VBlankCount < 4
@@ -70,12 +71,15 @@ public static class FramePacing
     // NPC near the entrance (John Creel) stayed asleep. Kept across such iterations.
     const uint ArrivalFlag = 0x801B24F2;
     const uint ClearSite = 0x80014F5C + 8;   // stage 7's, the first after the store
-    static byte _arrivalFlag;
+    [Remembered] static byte _arrivalFlag;
 
     internal static ModInfo Mod => _self;
     static readonly ModInfo _self = new() { Id = "kf3.framepacing", Name = "Frame pacing", Version = "1.0" };
 
     static readonly Stopwatch _clock = Stopwatch.StartNew();
+
+    /// <summary>The host's clock, or the test clock when a check runs on it.</summary>
+    static double NowMs => RecompOne.Runtime.State.GuestClock.Virtual ? RecompOne.Runtime.State.GuestClock.NowMs : _clock.Elapsed.TotalMilliseconds;
     static double _due;
     static long _frames;
     static int _vsyncCalls;
@@ -159,7 +163,7 @@ public static class FramePacing
         {
             if (Frozen) return FrozenFraction;
             if (!Enabled || _lastBoundaryMs < 0.0) return 1.0;
-            if (_clock.Elapsed.TotalMilliseconds - _lastBoundaryMs > BoundaryDeadMs) return 1.0;
+            if (NowMs - _lastBoundaryMs > BoundaryDeadMs) return 1.0;
             return Math.Clamp(_logicCredit, 0.0, 1.0);
         }
     }
@@ -232,6 +236,38 @@ public static class FramePacing
         if (hz == LogicHz) return;
         LogicHz = hz;
         _fallbackNextMs = -1.0;
+    }
+
+    /// <summary>
+    /// <c>KF3_TURBO=1</c>: every frame is a tick and nothing waits, for runs nobody
+    /// watches (<c>scripts/state_check.py</c>). The world runs as fast as the host can
+    /// step it.
+    /// </summary>
+    public static bool Turbo { get; private set; }
+
+    public static void ConfigureTurbo(string? on)
+    {
+        Turbo = on?.Trim().ToLowerInvariant() is "1" or "on" or "true" or "yes";
+        if (!Turbo) return;
+        RecompOne.Runtime.Interrupts.Turbo = true;
+        Console.WriteLine("[KF3] pacing: turbo -- a tick every frame, nothing waits");
+    }
+
+    /// <summary>Raised on the game thread at each frame of GAME.EXE's, menus included,
+    /// after the tick is decided, whether pacing is on or off.</summary>
+    public static event Action? Boundary;
+
+    /// <summary>The world has been replaced by one held on a tick: this frame is that
+    /// tick, and the next is owed a whole tick later. See docs/SAVE_STATES.md.</summary>
+    public static void RestartOnTick()
+    {
+        double now = NowMs;
+        _logicCredit = 0.0;
+        _logicClockMs = now;
+        _tickThisFrame = true;
+        _due = now;   // the test clock goes back with the state
+        _fallbackNextMs = -1.0;
+        if (_lastBoundaryMs >= 0.0) _lastBoundaryMs = now;
     }
 
     public static bool ProbeOn { get => _probe; set => _probe = value; }
@@ -315,11 +351,17 @@ public static class FramePacing
     /// <summary>The frame boundary: the ordering table drawn after a VSync call.</summary>
     public static void AfterDrawOTag(CpuContext c, IMemory m)
     {
-        if (!Enabled || _vsyncCalls == 0 || !_inGame) return;
+        if (_vsyncCalls == 0 || !_inGame) return;
         _vsyncCalls = 0;
+        if (Enabled) EndFrame(m);
+        Boundary?.Invoke();
+    }
+
+    static void EndFrame(IMemory m)
+    {
         _frames++;
 
-        double now = _clock.Elapsed.TotalMilliseconds;
+        double now = NowMs;
         _lastBoundaryMs = now;
 
         if (_probe) Probe(m, now);
@@ -331,6 +373,15 @@ public static class FramePacing
 
     static void AdvanceLogicClock(double nowMs)
     {
+        if (Turbo)
+        {
+            _logicClockMs = nowMs;
+            _logicCredit = 0.0;
+            _tickThisFrame = !_paused;
+            if (_tickThisFrame) { _windowTicks++; Ticks++; }
+            return;
+        }
+
         bool first = _logicClockMs < 0.0;
         double dt = first ? 0.0 : nowMs - _logicClockMs;
         _logicClockMs = nowMs;
@@ -355,7 +406,7 @@ public static class FramePacing
         {
             if (Enabled)
             {
-                double now = _clock.Elapsed.TotalMilliseconds;
+                double now = NowMs;
                 bool live = _lastBoundaryMs >= 0.0 && now - _lastBoundaryMs <= BoundaryDeadMs;
                 _iterationTicks = live ? _tickThisFrame : FallbackTick(now);
             }
@@ -399,14 +450,15 @@ public static class FramePacing
 
     static void Floor(double min)
     {
-        double now = _clock.Elapsed.TotalMilliseconds;
+        if (Turbo) return;
+        double now = NowMs;
         if (_due < now - min) _due = now;
         if (now < _due)
         {
             int profile = RecompOne.Runtime.Diagnostics.Profiler.Begin(FloorWait);
             double sleepUntil = _due - SpinMs;
             if (now < sleepUntil && (int)(sleepUntil - now) is > 0 and var ms) Thread.Sleep(ms);
-            while (_clock.Elapsed.TotalMilliseconds < _due) Thread.SpinWait(48);
+            while (NowMs < _due) Thread.SpinWait(48);
             RecompOne.Runtime.Diagnostics.Profiler.End(profile);
         }
         _due += min;
@@ -463,7 +515,7 @@ public static class FramePacing
     static void WatchdogProbe()
     {
         if (!_probe) return;
-        double now = _clock.Elapsed.TotalMilliseconds;
+        double now = NowMs;
         if (_wdStart < 0) { _wdStart = now; return; }
         if (now - _wdStart < 1000.0) return;
         if (_fallbackTicks > 0)

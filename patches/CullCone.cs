@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Memory;
@@ -66,9 +67,9 @@ public static class CullCone
     /// <summary>RenderDistance's, from the last classifier run: the draw radius squared
     /// (T5, with the cos scale) and the half-angle the cone was lit with (S5, widened
     /// when the factor is over 1); <see cref="FrameCount"/> counts the runs.</summary>
-    public static int FrameT5 { get; private set; }
-    public static int FrameAngle { get; private set; }
-    public static long FrameCount { get; private set; }
+    [field: Remembered] public static int FrameT5 { get; private set; }
+    [field: Remembered] public static int FrameAngle { get; private set; }
+    [field: Remembered] public static long FrameCount { get; private set; }
 
     // KF3_WIDESCREEN_CULL: "0"/"off" switches off, "1"/"on" follows the aspect,
     // a positive number pins the factor.

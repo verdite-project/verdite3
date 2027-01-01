@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Diagnostics;
 using System.Reflection;
 using RecompOne.Runtime.Context;
@@ -55,9 +56,9 @@ public static class LoopPacing
     /// <summary>A redraw of this class's own is under way: a hook on stage 15 that
     /// acts once per pass of the loop (ItemTurn) skips these.</summary>
     internal static bool InRedraw => _inRedraw;
-    static bool _modal;
-    static uint _arg0, _arg1;
-    static uint _callerRa;
+    [Remembered] static bool _modal;
+    [Remembered] static uint _arg0, _arg1;
+    [Remembered] static uint _callerRa;
 
     /// <summary>Stage 15 as a callable, bound on first use through the detours every
     /// patch has committed by then.</summary>

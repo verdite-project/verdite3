@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using RecompOne.Runtime;
 using RecompOne.Runtime.Context;
@@ -85,21 +86,21 @@ public static class Stage15
 
     /// <summary>The mode as the Testing tab sets it: 0 recompiled, 1 C#, 2 verify.</summary>
     public static int Setting { get => (int)_mode; set => _mode = (Mode)Math.Clamp(value, 0, 2); }
-    static long _needleTick = -1;
+    [Remembered] static long _needleTick = -1;
     static bool _needleHeld = true;
 
     // The needle's yaw at the last two ticks, drawn between them while the view is carried.
-    static short _needlePrev, _needleCur;
-    static long _needleSampled = -1;
-    static uint _needleA, _needleB;
-    static bool _needleDrawn;
+    [Remembered] static short _needlePrev, _needleCur;
+    [Remembered] static long _needleSampled = -1;
+    [Remembered] static uint _needleA, _needleB;
+    [Remembered] static bool _needleDrawn;
 
     // The gauges' eased HP and MP followers, stepped by stage 4 on the tick: their last
     // two tick samples, the tick of the last, and whether this frame wrote a carried one.
     static readonly uint[] Followers = [0x801B2502u, 0x801B2506u];
-    static readonly ushort[] _followPrev = new ushort[2], _followCur = new ushort[2];
-    static long _followTick = -1, _followSampled = -1;
-    static bool _followDrawn;
+    [Remembered] static readonly ushort[] _followPrev = new ushort[2], _followCur = new ushort[2];
+    [Remembered] static long _followTick = -1, _followSampled = -1;
+    [Remembered] static bool _followDrawn;
 
     /// <summary>Frames a gauge was drawn between its tick samples, for the view probe.</summary>
     public static long GaugeCarried;
@@ -120,10 +121,10 @@ public static class Stage15
 
     /// <summary>A camera to draw the frame from instead of the one stage 15 is handed,
     /// or null for the game's. Needs the C# routine; the recompiled one ignores it.</summary>
-    public static Camera? ViewOverride { get; set; }
+    [field: Remembered] public static Camera? ViewOverride { get; set; }
 
     /// <summary>The camera the main loop handed stage 15 last, override or not.</summary>
-    public static Camera? Handed { get; private set; }
+    [field: Remembered] public static Camera? Handed { get; private set; }
 
     /// <summary>Called with each camera handed to stage 15.</summary>
     public static Action<Camera>? OnHanded { get; set; }

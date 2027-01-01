@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Diagnostics;
 using System.Reflection;
 using RecompOne.Runtime.Context;
@@ -48,12 +49,12 @@ public static class SpriteAnim
     static bool _paired;
 
     /// <summary>Decided by the pre so the post knows whether it saved anything.</summary>
-    static bool _held;
+    [Remembered] static bool _held;
 
     /// <summary>The tick of the last stepping walk; later walks in it are held.</summary>
-    static long _seen = -1;
+    [Remembered] static long _seen = -1;
 
-    static uint _savedClock;
+    [Remembered] static uint _savedClock;
     static readonly ushort[] _savedId = new ushort[Count];
     static readonly byte[] _savedCel = new byte[Count];
 

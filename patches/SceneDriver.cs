@@ -1,3 +1,4 @@
+using Kf3.SaveStates;
 using System.Reflection;
 using RecompOne.Runtime.Context;
 using RecompOne.Runtime.Memory;
@@ -13,9 +14,10 @@ public static class SceneDriver
     // The composed view yaw the front submit (8003F304) compares its bearing
     // against; stage 4 recomposes it, so it only holds while physics is held.
     const uint GuestYaw = 0x801B260A;
-    static int _target = -1;
-    static int _yaw = -1;   // held guest yaw, -1 when the driver is not overriding it
-    static bool _requested, _enabled, _holdingPlayer;
+    [Remembered] static int _target = -1;
+    [Remembered] static int _yaw = -1;   // held guest yaw, -1 when the driver is not overriding it
+    static bool _enabled;
+    [Remembered] static bool _requested, _holdingPlayer;
     static readonly ModInfo Self = new() { Id = "kf3.scene-driver", Name = "Scene verification driver", Version = "1.0" };
     public static void Install()
     {
@@ -81,6 +83,9 @@ public static class SceneDriver
             _requested = true;
         }
     }
+    /// <summary>Let the player walk again after a warp, which holds them.</summary>
+    public static void Release() => _holdingPlayer = false;
+
     public static void AfterPlayer(CpuContext c, IMemory m)
         => BeforePlayer(c, m);
     public static void PlayerStep(Action<CpuContext, IMemory> original, CpuContext c, IMemory m)
